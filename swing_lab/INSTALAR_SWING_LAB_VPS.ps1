@@ -1,8 +1,9 @@
 # Instala dependencias y programa TMAD Swing Lab en el VPS (lunes a viernes, despues del postmarket_deep).
 # Uso: powershell -ExecutionPolicy Bypass -File .\INSTALAR_SWING_LAB_VPS.ps1 [-At "14:30"] [-RunNow]
-# -At es hora del VPS (Pacifico): 14:30 = 23:30 Madrid, despues del cierre y del postmarket_deep.
+# -At es hora del VPS (Pacifico): 20:00 = 05:00 Madrid. El postmarket_deep empieza ~22:10 Madrid pero tarda 2,7-3,8 h
+# (termina entre 01:00 y 03:00); a las 23:30 el dia aun no estaba y las listas salian con una sesion de retraso.
 param(
-    [string]$At = "14:30",
+    [string]$At = "20:00",
     [string]$TaskName = "Trumppetta_TMAD_Swing_Lab_Paper",
     [string]$Python = "python",
     [switch]$RunNow

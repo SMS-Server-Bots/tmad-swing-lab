@@ -149,12 +149,17 @@ def run(eod: pd.DataFrame, px: pd.DataFrame, out_dir: str = "out", date: str | N
     L = LB.add_labels(s, px)
     dates = sorted(s.trade_date.unique())
     d = date or dates[-1]
+    stale = ""
+    if date is None and px.date.max() > d:
+        stale = (f"\n> AVISO: la última foto de cierre es del {d}, pero ya hay precios del {px.date.max()}: "
+                 "la pasada profunda del día no había terminado. Esta lista cuenta como HISTORICAL.\n")
+        print(stale.strip())
     mode = "PROSPECTIVE" if date is None and px.date.max() <= d else "HISTORICAL"
     P, info = make_lists(s, L, d, mode)
     n = append(P)
     m = track(L, s)
     os.makedirs(out_dir, exist_ok=True)
-    md = list_markdown(P, d, info)
+    md = list_markdown(P, d, info) + stale
     sb = scoreboard(m)
     open(os.path.join(out_dir, f"top10_{d}.md"), "w", encoding="utf-8-sig").write(md)
     open(os.path.join(out_dir, "top10_scoreboard.md"), "w", encoding="utf-8-sig").write(sb)
