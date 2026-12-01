@@ -1,0 +1,26 @@
+Días evaluables: 345 (2025-07-03 → 2026-11-13), mitad en 2026-03-11
+SPY medio a 5 s: +0.17 %, cesta de más movimiento: -0.20 %
+
+=== SPY: largo/corto según la regla (retorno medio a 5 sesiones, %) ===
+                regla  dias_largo  dias_corto  r5_largo_pct  r5_corto_pct  diferencia_pp  t_estrategia  estrategia_pct  siempre_largo_pct  mitad1_pct  mitad2_pct
+        R1_sobre_m200         332          13          0.12          1.41          -1.30          0.41            0.06               0.17        0.18       -0.06
+         R2_sobre_m50         273          72          0.15          0.23          -0.09          0.48            0.07               0.17        0.01        0.13
+             R3_mom20         239         106          0.12          0.28          -0.16         -0.03           -0.00               0.17        0.03       -0.04
+        R4_reversion5         146         199          0.47         -0.06           0.53          1.78            0.23               0.17        0.38        0.09
+        R5_amplitud50         230         115          0.23          0.05           0.18          0.94            0.13               0.17        0.14        0.13
+             R6_calma         188         157          0.16          0.17          -0.01          0.05            0.01               0.17       -0.04        0.05
+R7_caida_en_tendencia         136         209          0.45         -0.02           0.47          1.35            0.19               0.17        0.38        0.00
+           R8_credito         205         140          0.35         -0.10           0.45          1.69            0.25               0.17       -0.10        0.59
+           R9_rsp_spy         154         191         -0.09          0.37          -0.46         -1.69           -0.25               0.17       -0.22       -0.27
+
+=== cesta: largo/corto según la regla (retorno medio a 5 sesiones, %) ===
+                regla  dias_largo  dias_corto  r5_largo_pct  r5_corto_pct  diferencia_pp  t_estrategia  estrategia_pct  siempre_largo_pct  mitad1_pct  mitad2_pct
+        R1_sobre_m200         332          13         -0.38          4.47          -4.85         -0.78           -0.53               -0.2        0.41       -1.48
+         R2_sobre_m50         273          72         -0.64          1.48          -2.12         -1.25           -0.82               -0.2       -0.45       -1.18
+             R3_mom20         239         106         -0.63          0.77          -1.40         -1.06           -0.67               -0.2       -0.37       -0.97
+        R4_reversion5         146         199          0.46         -0.68           1.14          1.13            0.59               -0.2        0.41        0.76
+        R5_amplitud50         230         115          0.09         -0.77           0.85          0.49            0.31               -0.2        0.57        0.06
+             R6_calma         188         157          0.52         -1.05           1.57          1.14            0.76               -0.2        1.79       -0.26
+R7_caida_en_tendencia         136         209          0.28         -0.51           0.78          0.77            0.42               -0.2        0.41        0.42
+           R8_credito         205         140          0.29         -0.92           1.21          0.85            0.55               -0.2       -0.63        1.71
+           R9_rsp_spy         154         191         -0.73          0.23          -0.96         -0.67           -0.46               -0.2        0.20       -1.11
