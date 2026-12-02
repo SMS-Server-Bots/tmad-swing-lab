@@ -133,6 +133,9 @@ def list_markdown(P: pd.DataFrame, date: str, info: dict) -> str:
            f"Entrada: apertura de la sesión siguiente. Objetivo {LB.TP_ATR}·ATR, stop {LB.SL_ATR}·ATR, máximo {LB.HORIZON} sesiones.",
            f"Modelo `{T.MODEL_VERSION}` ({info['fingerprint']}): {info['features']} variables, entrenado con "
            f"{info['train_rows']:,} casos de {info['train_sessions']} sesiones.", ""]
+    if info["train_sessions"] < 4 * T.MIN_CAL_SESSIONS:
+        out[-1:] = [f"> AVISO: historia corta ({info['train_sessions']} sesiones). Probabilidades SIN calibrar y sesgadas por el "
+                    "régimen reciente: úsalas solo para ordenar, no como probabilidad real.", ""]
     for st in STRATEGIES:
         x = P[P.strategy == st]
         out += [f"## {st}", "", "| # | Ticker | Lado | Cierre | Objetivo | Stop | P(objetivo) | P(stop) | EV (R) |",

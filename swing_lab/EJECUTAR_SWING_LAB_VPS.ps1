@@ -19,7 +19,7 @@ try {
     $listExit = $LASTEXITCODE
     & $Python -m swing_lab.run track --data-root $DataRoot 2>&1 | ForEach-Object { "$_" }
     $trackExit = $LASTEXITCODE
-    & $Python -m swing_lab.run top10 --data-root $DataRoot 2>&1 | ForEach-Object { "$_" }
+    & $Python -m swing_lab.run top10 --data-root $DataRoot --history-cache (Join-Path $WorkDir "history_cache") 2>&1 | ForEach-Object { "$_" }
     $top10Exit = $LASTEXITCODE
     $last = Get-ChildItem (Join-Path $WorkDir "out") -Filter "eod_list_*.md" -ErrorAction SilentlyContinue | Sort-Object Name | Select-Object -Last 1
     $t10 = Get-ChildItem (Join-Path $WorkDir "out") -Filter "top10_20*.md" -ErrorAction SilentlyContinue | Sort-Object Name | Select-Object -Last 1

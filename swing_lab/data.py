@@ -111,9 +111,9 @@ def _eod_part(con_or_zip, is_zip: bool) -> pd.DataFrame:
     return pd.DataFrame()
 
 
-def load_eod(weekly_dir: str, live_db: str | None = None) -> pd.DataFrame:
-    """Panel EOD (una fila por ticker y sesión) desde ZIP semanales + base viva opcional."""
-    parts = [_eod_part(z, True) for z in sorted(glob.glob(os.path.join(weekly_dir, "**", "20??-W*.zip"), recursive=True))]
+def load_eod(weekly_dir: str, live_db: str | None = None, extra: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Panel EOD (una fila por ticker y sesión) desde ZIP semanales + base viva opcional (+ caché de historia)."""
+    parts = ([extra] if extra is not None and len(extra) else []) + [_eod_part(z, True) for z in sorted(glob.glob(os.path.join(weekly_dir, "**", "20??-W*.zip"), recursive=True))]
     if live_db and os.path.exists(live_db):
         con = sqlite3.connect(f"file:{live_db}?mode=ro", uri=True)
         parts.append(_eod_part(con, False)); con.close()
@@ -126,10 +126,10 @@ def load_eod(weekly_dir: str, live_db: str | None = None) -> pd.DataFrame:
     return p.reset_index(drop=True)
 
 
-def load_intraday(intraday_dir: str, live_db: str | None = None) -> pd.DataFrame:
-    """Snapshots intradía (hora ET) desde ZIP diarios + base viva opcional."""
+def load_intraday(intraday_dir: str, live_db: str | None = None, extra: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Snapshots intradía (hora ET) desde ZIP diarios + base viva opcional (+ caché de historia)."""
     q = "select ticker,captured_at_utc,current_price from scanner_snapshots"
-    parts = [_read_sqlite_from_zip(z, "scanner_intraday", q)
+    parts = ([extra] if extra is not None and len(extra) else []) + [_read_sqlite_from_zip(z, "scanner_intraday", q)
              for z in sorted(glob.glob(os.path.join(intraday_dir, "**", "intraday_*.zip"), recursive=True))]
     if live_db and os.path.exists(live_db):
         con = sqlite3.connect(f"file:{live_db}?mode=ro", uri=True)

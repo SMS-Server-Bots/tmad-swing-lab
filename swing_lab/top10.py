@@ -47,6 +47,9 @@ def universe(s: pd.DataFrame) -> pd.Series:
             & (s.change_percent.abs() > 0) & ~otc)
 
 
+MIN_CAL_SESSIONS = 15   # con menos sesiones en el tramo de calibración, la isotónica se satura (p.ej. 94 % a todos)
+
+
 class SideModel:
     def __init__(self):
         self.win = HistGradientBoostingClassifier(**GBM)
@@ -54,14 +57,19 @@ class SideModel:
         self.iso_w = IsotonicRegression(out_of_bounds="clip", y_min=0, y_max=1)
         self.iso_l = IsotonicRegression(out_of_bounds="clip", y_min=0, y_max=1)
         self.r_timeout = 0.0
+        self.calibrated = False
 
     def fit(self, X: pd.DataFrame, res: pd.Series, R: pd.Series, dates: pd.Series):
         ud = np.sort(dates.unique()); cut = ud[int(len(ud) * 0.75)]
         fit_m, cal_m = dates < cut, dates >= cut
         yw, yl = (res == 1).astype(int), (res == 0).astype(int)
+        self.calibrated = len(ud) - int(len(ud) * 0.75) >= MIN_CAL_SESSIONS
+        if not self.calibrated:      # poca historia: se entrena con todo y se usan las probabilidades sin calibrar
+            fit_m = dates == dates
         self.win.fit(X[fit_m], yw[fit_m]); self.loss.fit(X[fit_m], yl[fit_m])
-        self.iso_w.fit(self.win.predict_proba(X[cal_m])[:, 1], yw[cal_m])
-        self.iso_l.fit(self.loss.predict_proba(X[cal_m])[:, 1], yl[cal_m])
+        if self.calibrated:
+            self.iso_w.fit(self.win.predict_proba(X[cal_m])[:, 1], yw[cal_m])
+            self.iso_l.fit(self.loss.predict_proba(X[cal_m])[:, 1], yl[cal_m])
         # Sin reentrenar con el tramo de calibración: la isotónica solo vale para el modelo que no lo ha visto.
         to = res == 0.5
         self.r_timeout = float(R[to].mean()) if to.any() else 0.0
@@ -69,7 +77,7 @@ class SideModel:
 
     def predict(self, X: pd.DataFrame) -> pd.DataFrame:
         rw, rl = self.win.predict_proba(X)[:, 1], self.loss.predict_proba(X)[:, 1]
-        pw, pl = self.iso_w.predict(rw), self.iso_l.predict(rl)
+        pw, pl = (self.iso_w.predict(rw), self.iso_l.predict(rl)) if self.calibrated else (rw, rl)
         tot = pw + pl
         scale = np.where(tot > 1, 1 / tot, 1.0)
         pw, pl = pw * scale, pl * scale

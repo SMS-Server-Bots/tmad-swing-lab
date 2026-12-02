@@ -43,8 +43,13 @@ def _load(args):
         live = args.live_db or os.path.join(base, "live", "tmad_scanner_live.db")
     else:
         weekly, intraday, live = os.path.join(args.archives, "weekly"), os.path.join(args.archives, "intraday"), args.live_db
-    eod = D.load_eod(weekly, live)
-    intra = D.load_intraday(intraday, live)
+    he = hi = None
+    if getattr(args, "history_cache", None):
+        from . import history as HIST
+        HIST.sync(args.history_cache)
+        he, hi = HIST.load(args.history_cache)
+    eod = D.load_eod(weekly, live, he)
+    intra = D.load_intraday(intraday, live, hi)
     px = D.daily_prices(eod, intra)
     feats = add_features(eod, px[["ticker", "date", "i_hi", "i_lo"]])
     return feats, px, intra
@@ -199,6 +204,7 @@ def main():
     ap.add_argument("--live-db", default=None)
     ap.add_argument("--data-root", default=None, help="Ruta a 03_DATOS en el VPS (lectura)")
     ap.add_argument("--date"); ap.add_argument("--start"); ap.add_argument("--end")
+    ap.add_argument("--history-cache", default=None, help="Carpeta de caché con la historia completa desde GitHub")
     a = ap.parse_args()
     if a.cmd == "fetch":
         D.fetch_archives(a.archives); return

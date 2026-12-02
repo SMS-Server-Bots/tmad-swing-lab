@@ -21,7 +21,7 @@ $script = Join-Path $PSScriptRoot "EJECUTAR_SWING_LAB_VPS.ps1"
 $taskArgs = "-NoLogo -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$script`""
 $action = New-ScheduledTaskAction -Execute "powershell.exe" -Argument $taskArgs -WorkingDirectory $PSScriptRoot
 $trigger = New-ScheduledTaskTrigger -Weekly -DaysOfWeek Monday, Tuesday, Wednesday, Thursday, Friday -At $At
-$settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Hours 1)
+$settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -MultipleInstances IgnoreNew -ExecutionTimeLimit (New-TimeSpan -Hours 3)
 Register-ScheduledTask -TaskName $TaskName -Action $action -Trigger $trigger -Settings $settings -RunLevel Highest -Force | Out-Null
 Write-Host "[OK] $TaskName de lunes a viernes a las $At (hora del VPS)." -ForegroundColor Green
 Write-Host "     Resultado: $(Resolve-Path (Join-Path $PSScriptRoot '..'))\swing_lab_runtime\ULTIMA_LISTA.md y MARCADOR.md"
