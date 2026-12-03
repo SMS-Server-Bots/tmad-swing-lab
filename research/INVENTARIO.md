@@ -26,6 +26,15 @@ tamaño, dos ventanas (descubrir/confirmar) o dos años, placebo cuando aplica. 
 | TOP10 (GBM, V2 por exceso), régimen de mercado, liquidez, ETF put surge | Varios | Nada | Cerrado |
 | Publicaciones de Alessio | X + precios | Sin selección mejor que la señal genérica | Cerrado |
 
+## Revisión externa (ChatGPT, 03/12) — incorporada
+- Trayectoria, solapamiento, robustez y opciones aproximadas: hecho (research/trayectoria_20261203). Las tres bajistas son
+  un mismo fenómeno; con puts compradas no compensa la IV; APALANCADO es la más prometedora para calls.
+- Por hacer: GEX residual (separar OI nuevo del efecto mecánico: el payload del GEX trae GEX y OI por strike y plazo),
+  dilución y catalizadores con EDGAR (S-1/S-3/424B/8-K, desde el VPS), economía real de opciones en papel con la IV por
+  contrato del mapa de calor, secuencias de varios días (fatiga), modelo condicionado al evento.
+- No viable con nuestros datos: flujo firmado (compras/ventas, aperturas/cierres) y perfil de volumen por nivel de precio
+  en 2 años (requieren datos de pago).
+
 ## Pendiente (no probado aún)
 - Resultados empresariales: detectar fechas con la IV por contrato y medir si el posicionamiento previo anticipa la reacción (temporada de enero).
 - Estructura de vencimientos del GEX (alineación/conflicto por plazos, «LONG_INSTITUTIONAL_POSITIONING»): hay que extraer top_expirations.

@@ -1,0 +1,12 @@
+SOBREEXTENSION  IV = RV×1.0: 10 ses.: media +4%, mediana -0%, gana 50% | 20 ses.: media +5%, mediana -5%, gana 45% | 40 ses.: media -5%, mediana -21%, gana 40%
+SOBREEXTENSION  IV = RV×1.3: 10 ses.: media -0%, mediana -2%, gana 46% | 20 ses.: media -3%, mediana -7%, gana 40% | 40 ses.: media -17%, mediana -26%, gana 34%
+SOBREEXTENSION  IV = RV×1.6: 10 ses.: media -2%, mediana -2%, gana 42% | 20 ses.: media -7%, mediana -9%, gana 36% | 40 ses.: media -24%, mediana -28%, gana 27%
+SPIKE_FADE      IV = RV×1.0: 10 ses.: media +4%, mediana -5%, gana 45% | 20 ses.: media +2%, mediana -15%, gana 39% | 40 ses.: media -8%, mediana -46%, gana 34%
+SPIKE_FADE      IV = RV×1.3: 10 ses.: media -1%, mediana -6%, gana 44% | 20 ses.: media -6%, mediana -16%, gana 36% | 40 ses.: media -20%, mediana -45%, gana 30%
+SPIKE_FADE      IV = RV×1.6: 10 ses.: media -3%, mediana -6%, gana 42% | 20 ses.: media -10%, mediana -16%, gana 33% | 40 ses.: media -27%, mediana -44%, gana 26%
+DEBILIDAD       IV = RV×1.0: 10 ses.: media +1%, mediana -7%, gana 43% | 20 ses.: media -2%, mediana -14%, gana 40% | 40 ses.: media -4%, mediana -37%, gana 37%
+DEBILIDAD       IV = RV×1.3: 10 ses.: media -3%, mediana -7%, gana 40% | 20 ses.: media -8%, mediana -15%, gana 36% | 40 ses.: media -17%, mediana -38%, gana 32%
+DEBILIDAD       IV = RV×1.6: 10 ses.: media -5%, mediana -7%, gana 38% | 20 ses.: media -12%, mediana -15%, gana 33% | 40 ses.: media -25%, mediana -39%, gana 27%
+APALANCADO      IV = RV×1.0: 10 ses.: media +17%, mediana +15%, gana 63% | 20 ses.: media +30%, mediana +16%, gana 57% | 40 ses.: media +42%, mediana -5%, gana 49%
+APALANCADO      IV = RV×1.3: 10 ses.: media +10%, mediana +9%, gana 57% | 20 ses.: media +16%, mediana +8%, gana 53% | 40 ses.: media +18%, mediana -14%, gana 45%
+APALANCADO      IV = RV×1.6: 10 ses.: media +6%, mediana +6%, gana 57% | 20 ses.: media +8%, mediana +3%, gana 53% | 40 ses.: media +4%, mediana -20%, gana 43%
