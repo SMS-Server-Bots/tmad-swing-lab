@@ -26,3 +26,17 @@ absoluto del ticker (precio ≥ 3 $). Entrada: precio de esa foto.
 - H4: PUT → exceso positivo al cierre siguiente y a 5 sesiones.
 Revisión con ≥ 40 sesiones nuevas; éxito si t ≥ 2 en la dirección prevista, sin tocar umbrales.
 Script: `gex_strike.py` (cambiar solo el filtro de fechas).
+
+## Persistencia del GEX y confirmación por OI (pregunta de Raul, 03/12)
+«Si el GEX del strike se mantiene, el movimiento acaba llegando; los fallos son los casos en que el GEX cambia.»
+`gex_persistencia.py`, salida en `salida_persistencia.txt`. Dirección de Raul: calls → subida, puts → bajada.
+
+- Descriptivo (mirando el futuro): sí, los casos en que el GEX se mantuvo van mejor que los que se deshicieron
+  (puts ≥ 20 %: +3,2 % frente a −0,8 %). Pero es en gran parte mecánico: el GEX de un strike OTM baja cuando el precio
+  se aleja de él, así que «se deshizo» y «el precio fue en contra» son lo mismo visto dos veces, y solo se sabe después.
+- Regla operable «mantener mientras el GEX del strike siga ≥ 70 % del de la señal»: calls ≥ 50 % −1,8 % (t −3,3),
+  puts ≥ 50 % −1,7 % (t −2,0). El 72–76 % de los casos se deshace antes de 5 sesiones.
+- Solo ~10 % de las acumulaciones de GEX vienen con OI nuevo al día siguiente (≥ +25 % y ≥ 500 contratos): el
+  resto no son posiciones nuevas. Los confirmados son pocos y mixtos: calls ≥ 20 % −3,0 % (t −2,6, n 61);
+  calls ≥ 50 % +4,9 % (n 12); puts ≥ 20 % +5,3 % a favor del corto (t 1,5, n 33).
+- Siguiente paso: detector sobre cambio de OI por contrato (dinero nuevo de verdad) del mapa de calor diario.

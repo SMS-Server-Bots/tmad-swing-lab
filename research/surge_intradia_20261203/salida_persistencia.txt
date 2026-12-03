@@ -1,0 +1,17 @@
+CALL ≥20%  A fijo 5 sesiones -0.42% (t -0.5, n 817) | B salir si el GEX cae <70 %: -0.21% (t -0.6, n 817) | se deshace antes de 5 días: 76%
+      C (mirando el futuro) GEX se mantuvo: +0.20% (t +0.3, n 195)  |  se deshizo: -1.04% (t -1.1, n 622)
+CALL ≥30%  A fijo 5 sesiones -0.98% (t -1.1, n 389) | B salir si el GEX cae <70 %: -0.89% (t -2.9, n 389) | se deshace antes de 5 días: 76%
+      C (mirando el futuro) GEX se mantuvo: -0.78% (t -0.7, n 93)  |  se deshizo: -1.76% (t -1.7, n 296)
+CALL ≥50%  A fijo 5 sesiones -1.36% (t -1.7, n 145) | B salir si el GEX cae <70 %: -1.83% (t -3.3, n 145) | se deshace antes de 5 días: 72%
+      C (mirando el futuro) GEX se mantuvo: -0.77% (t -0.7, n 40)  |  se deshizo: -1.33% (t -1.3, n 105)
+PUT ≥20%  A fijo 5 sesiones -0.14% (t -0.1, n 501) | B salir si el GEX cae <70 %: -0.09% (t -0.2, n 501) | se deshace antes de 5 días: 74%
+      C (mirando el futuro) GEX se mantuvo: +3.23% (t +2.9, n 132)  |  se deshizo: -0.84% (t -0.7, n 369)
+PUT ≥30%  A fijo 5 sesiones -2.40% (t -1.9, n 251) | B salir si el GEX cae <70 %: -1.36% (t -2.7, n 251) | se deshace antes de 5 días: 73%
+      C (mirando el futuro) GEX se mantuvo: +0.97% (t +0.7, n 67)  |  se deshizo: -3.50% (t -2.0, n 184)
+PUT ≥50%  A fijo 5 sesiones -4.55% (t -1.8, n 114) | B salir si el GEX cae <70 %: -1.66% (t -2.0, n 114) | se deshace antes de 5 días: 74%
+      C (mirando el futuro) GEX se mantuvo: +0.57% (t +0.3, n 30)  |  se deshizo: -6.64% (t -2.3, n 84)
+Confirmación por OI al día siguiente (entrada en la 1ª pasada del día +1):
+CALL ≥20%: OI confirmado (10% de 612)  fijo -3.04% (t -2.6, n 61)  salir si OI <70 %: -2.63% (t -2.5, n 61)  |  sin confirmar: -0.17% (t -0.2, n 551)
+CALL ≥50%: OI confirmado (11% de 112)  fijo +4.88% (t +1.2, n 12)  salir si OI <70 %: +7.77% (t +1.9, n 12)  |  sin confirmar: -0.25% (t -0.3, n 100)
+PUT ≥20%: OI confirmado (9% de 385)  fijo +5.34% (t +1.5, n 33)  salir si OI <70 %: +5.24% (t +1.4, n 33)  |  sin confirmar: -0.37% (t -0.4, n 352)
+PUT ≥50%: OI confirmado (9% de 89)  fijo +3.96% (t +0.7, n 8)  salir si OI <70 %: +3.75% (t +0.6, n 8)  |  sin confirmar: -4.23% (t -2.1, n 81)
