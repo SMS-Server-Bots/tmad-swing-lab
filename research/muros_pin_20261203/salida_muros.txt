@@ -1,0 +1,13 @@
+panel 56,373; mitad 2026-09-30
+M1 justo encima del muro de puts → SUBE    todos  n= 9442 | UP 24% (dif +2.2 pts; mitades +0.0/+5.3) | exceso 5d -0.39% (t -0.6; mitades -1.23/+0.43)
+M1 justo encima del muro de puts → SUBE    GEX>0  n= 6788 | UP 23% (dif +1.7 pts; mitades -0.9/+5.2) | exceso 5d -0.28% (t -0.4; mitades -1.24/+0.66)
+M1 justo encima del muro de puts → SUBE    GEX<0  n= 2654 | UP 28% (dif +3.6 pts; mitades +2.3/+5.5) | exceso 5d -0.50% (t -0.9; mitades -1.11/+0.10)
+M2 rompe el muro de puts → BAJA            todos  n= 6080 | DN 35% (dif -0.5 pts; mitades -2.6/+2.4) | exceso 5d +0.12% (t +0.3; mitades -0.09/+0.33)
+M2 rompe el muro de puts → BAJA            GEX>0  n= 4179 | DN 34% (dif -0.3 pts; mitades -3.1/+3.5) | exceso 5d +0.14% (t +0.3; mitades -0.22/+0.48)
+M2 rompe el muro de puts → BAJA            GEX<0  n= 1901 | DN 36% (dif -1.5 pts; mitades -2.0/-0.7) | exceso 5d +0.17% (t +0.5; mitades +0.23/+0.11)
+M3 justo debajo del muro de calls → BAJA   todos  n= 8777 | DN 32% (dif -2.6 pts; mitades +0.3/-6.5) | exceso 5d +0.24% (t +0.3; mitades +1.19/-0.68)
+M3 justo debajo del muro de calls → BAJA   GEX>0  n= 7298 | DN 32% (dif -2.3 pts; mitades +0.6/-6.1) | exceso 5d +0.27% (t +0.4; mitades +1.23/-0.67)
+M3 justo debajo del muro de calls → BAJA   GEX<0  n= 1479 | DN 32% (dif -3.2 pts; mitades +0.2/-7.8) | exceso 5d +0.24% (t +0.3; mitades +1.17/-0.66)
+M4 rompe el muro de calls → SUBE           todos  n= 4912 | UP 20% (dif -1.0 pts; mitades +0.6/-3.1) | exceso 5d -0.70% (t -1.4; mitades -1.11/-0.31)
+M4 rompe el muro de calls → SUBE           GEX>0  n= 4091 | UP 20% (dif -1.5 pts; mitades +0.3/-4.0) | exceso 5d -0.68% (t -1.3; mitades -1.11/-0.27)
+M4 rompe el muro de calls → SUBE           GEX<0  n=  821 | UP 23% (dif +0.5 pts; mitades -0.1/+1.4) | exceso 5d -0.60% (t -1.2; mitades -0.48/-0.71)

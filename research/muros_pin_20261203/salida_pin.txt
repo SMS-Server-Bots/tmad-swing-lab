@@ -1,0 +1,4 @@
+3054 casos en 15 viernes
+todos                                        n= 3054 | se acerca al strike 33% vs al espejo 37% | acercamiento extra -0.45% del precio (t -1.5, viernes a favor 33% de 15)
+OI concentrado (strike ≥ 15 % del OI corto)  n= 1165 | se acerca al strike 36% vs al espejo 38% | acercamiento extra -0.16% del precio (t -0.8, viernes a favor 40% de 15)
+muy cerca (≤ 2 %)                            n= 1102 | se acerca al strike 21% vs al espejo 23% | acercamiento extra -0.17% del precio (t -1.4, viernes a favor 33% de 15)
