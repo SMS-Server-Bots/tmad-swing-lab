@@ -70,8 +70,8 @@ def load(mdir: str, sessions: int = 330) -> pd.DataFrame:
 
 
 def compute(m: pd.DataFrame):
-    P = {k: m.pivot(index="date", columns="ticker", values=k).sort_index().astype("float32") for k in ("h", "l", "c", "v")}
-    C, Hh, L, V = P["c"], P["h"], P["l"], P["v"]
+    P = {k: m.pivot(index="date", columns="ticker", values=k).sort_index().astype("float32") for k in ("h", "l", "c", "v", "vw")}
+    C, Hh, L, V, VW = P["c"], P["h"], P["l"], P["v"], P["vw"]
     lr = np.log(C).diff()
     sig = lr.rolling(60, min_periods=60).std().shift(1)
     dv = (C * V).rolling(20, min_periods=20).mean().shift(1)
@@ -87,7 +87,29 @@ def compute(m: pd.DataFrame):
     sd = sig.where(liq).rank(axis=1, pct=True).mul(10).clip(upper=9.999).apply(np.floor)
     dd = dv.where(liq).rank(axis=1, pct=True).mul(3).clip(upper=2.999).apply(np.floor)
     key = sd * 3 + dd
-    return C, sig, liq, lr, vr, cl, ev, key, ev_deb
+    # SOBREEXTENSION_V1 (congelado 03/12/2026; lógica de sobreextensión del CORE del bot + cierre bajo el VWAP del día):
+    # día ≥ +7 %, volumen ≥ 3×, cierre por DEBAJO del VWAP diario, líquido. Estudio 2 años: −8,9 % a 20 ses. (t 7,9).
+    ev_sob = ((C / C.shift(1) - 1) >= 0.07) & (vr >= 3) & (C < VW) & liq
+    # APALANCADO_V1 (congelado 03/12/2026; lógica de «confirmación apalancada» del bot): el producto apalancado alcista
+    # de un valor/índice negocia ≥ 3× su volumen y el subyacente sube ≥ 1σ → el subyacente va MEJOR (+2,1 % a 20 ses., n 52).
+    liq_any = (C.shift(1) >= MIN_PX) & sig.notna()
+    ev_apa = pd.DataFrame(False, index=C.index, columns=C.columns)
+    for par, prods in BULL_LEV.items():
+        if par not in C.columns: continue
+        spike = None
+        for pr in prods:
+            if pr in vr.columns:
+                x = (vr[pr] >= 3).fillna(False)
+                spike = x if spike is None else (spike | x)
+        if spike is not None:
+            ev_apa[par] = spike & (dz[par] >= 1).fillna(False) & liq_any[par].fillna(False)
+    return C, sig, liq, lr, vr, cl, ev, key, ev_deb, ev_sob, ev_apa
+
+
+BULL_LEV = {"TSLA": ["TSLL"], "NVDA": ["NVDL"], "AAPL": ["AAPU"], "GOOGL": ["GGLL"], "AMZN": ["AMZU"], "MSFT": ["MSFU"],
+            "META": ["METU"], "NFLX": ["NFLU"], "AMD": ["AMDL"], "COIN": ["CONL"], "MSTR": ["MSTU", "MSTX"],
+            "QQQ": ["TQQQ", "QLD"], "SPY": ["UPRO", "SPXL"], "IWM": ["TNA", "UWM"], "DIA": ["UDOW"], "SMH": ["SOXL"],
+            "XLF": ["FAS"], "XBI": ["LABU"], "XLE": ["ERX"], "GDX": ["NUGT"], "TLT": ["TMF"], "KRE": ["DPST"], "XRT": ["RETL"]}
 
 
 def evaluate(C, sig, liq, lr, vr, cl, ev, key, version=VERSION) -> pd.DataFrame:
@@ -103,7 +125,7 @@ def evaluate(C, sig, liq, lr, vr, cl, ev, key, version=VERSION) -> pd.DataFrame:
                  fell_1sigma=np.nan, sessions=min(H, n - 1 - i))
         if i + H < n and np.isfinite(C[t].iloc[i + H]):
             k = key.at[d, t]
-            peers = (key.loc[d] == k) & liq.loc[d]
+            peers = ((key.loc[d] == k) & liq.loc[d]) if np.isfinite(k) else liq.loc[d]
             ref = f20.loc[d][peers].clip(-0.8, 3).mean()
             r20 = float(C[t].iloc[i + H] / C.at[d, t] - 1)
             path = C[t].iloc[i:i + H + 1].values / C.at[d, t] - 1
@@ -124,10 +146,10 @@ def nw_t(x: np.ndarray, lag: int) -> float:
     return x.mean() / np.sqrt(v / n) if v > 0 else np.nan
 
 
-def markdown(R: pd.DataFrame, last_day: str, note: str, version: str = VERSION, rule: str = "") -> tuple[str, str]:
+def markdown(R: pd.DataFrame, last_day: str, note: str, version: str = VERSION, rule: str = "", bullish: bool = False) -> tuple[str, str]:
     t = R[R.date == last_day].sort_values("day_sigma", ascending=False)
     rule = rule or "Subida ≥ 3σ, volumen ≥ 3×, cierre por debajo del 70 % del rango, líquidos."
-    lines = [f"# {version} — día {last_day} (PAPEL, lectura BAJISTA a 20 sesiones)", "",
+    lines = [f"# {version} — día {last_day} (PAPEL, lectura {'ALCISTA' if bullish else 'BAJISTA'} a 20 sesiones)", "",
              f"{rule} Datos: {note}", "",
              "| Ticker | Cierre | Día | σ | Volumen | Cierre en el rango |", "|---|---:|---:|---:|---:|---:|"]
     lines += [f"| {r.ticker} | {r.close:.2f} | {r.day_pct:+.1f} % | {r.day_sigma:.1f} | {r.vol_x:.1f}× | {r.close_loc*100:.0f} % |"
@@ -136,15 +158,15 @@ def markdown(R: pd.DataFrame, last_day: str, note: str, version: str = VERSION, 
     lines += ["", f"Abiertos: {len(op)} (los 15 más recientes; «ahora» = retorno desde la entrada)", "",
               "| Señal | Ticker | Entrada | Ahora |", "|---|---|---:|---:|"]
     lines += [f"| {r.date} | {r.ticker} | {r.close:.2f} | {r.ret_now*100:+.1f} % |" for r in op.head(15).itertuples()] or ["| — | | | |"]
-    sb = [f"## Marcador {version} (papel; éxito = exceso < 0)", "",
+    sb = [f"## Marcador {version} (papel; éxito = exceso {'> 0' if bullish else '< 0'})", "",
           "| Modo | Cerrados | Exceso medio 20 ses. | t | Aciertos | Cae ≥ 1σ | Abiertos |", "|---|---:|---:|---:|---:|---:|---:|"]
     for mode in ("PROSPECTIVE", "HISTORICAL"):
         c = R[(R["mode"] == mode) & (R.status == "CERRADO")]
         w = c.assign(wk=pd.to_datetime(c.date).dt.to_period("W")).groupby("wk").excess20.mean() if len(c) else pd.Series(dtype=float)
         sb.append(f"| {mode} | {len(c)} | {c.excess20.mean()*100:+.2f} % | {nw_t(w.values, 4):+.1f} | "
-                  f"{(c.excess20 < 0).mean()*100:.0f} % | {c.fell_1sigma.mean()*100:.0f} % | {int(((R['mode'] == mode) & (R.status == 'ABIERTO')).sum())} |"
+                  f"{((c.excess20 > 0) if bullish else (c.excess20 < 0)).mean()*100:.0f} % | {c.fell_1sigma.mean()*100:.0f} % | {int(((R['mode'] == mode) & (R.status == 'ABIERTO')).sum())} |"
                   if len(c) else f"| {mode} | 0 | — | — | — | — | {int(((R['mode'] == mode) & (R.status == 'ABIERTO')).sum())} |")
-    sb += ["", "Promoción: ≥ 40 PROSPECTIVE cerrados con exceso medio < 0 y t ≤ −2."]
+    sb += ["", f"Promoción: ≥ 40 PROSPECTIVE cerrados con exceso medio {'> 0 y t ≥ 2' if bullish else '< 0 y t ≤ −2'}."]
     return "\n".join(lines), "\n".join(sb)
 
 
@@ -154,7 +176,7 @@ def run(mdir: str, repo_root: str, out_dir: str = "out") -> None:
     m = load(mdir)
     if m.empty:
         print(f"{VERSION}: sin datos"); return
-    C, sig, liq, lr, vr, cl, ev, key, ev_deb = compute(m)
+    C, sig, liq, lr, vr, cl, ev, key, ev_deb, ev_sob, ev_apa = compute(m)
     os.makedirs("ledger", exist_ok=True); os.makedirs(out_dir, exist_ok=True)
     last_day = m.date.max()
     R = evaluate(C, sig, liq, lr, vr, cl, ev, key)
@@ -166,7 +188,19 @@ def run(mdir: str, repo_root: str, out_dir: str = "out") -> None:
                         "Subida ≥ 1σ, volumen ≥ 2×, cierre por debajo del 70 % del rango, en valores hundidos o muy fuertes "
                         "(20 días en el 20 % más bajo o más alto), sin los de SPIKE_FADE. Estudio: −4,7 % (hundidos) y −2,2 % "
                         "(fuertes) a 20 sesiones, los dos años.")
-    open(os.path.join(out_dir, "spike_fade.md"), "w", encoding="utf-8-sig").write(md + "\n\n" + md2)
-    open(os.path.join(out_dir, "spike_fade_scoreboard.md"), "w", encoding="utf-8-sig").write(sb + "\n\n" + sb2)
-    print(f"{VERSION}: {len(R)} eventos, {int((R.date == last_day).sum())} el {last_day} | DEBILIDAD_V1: {len(Rd)} eventos, "
-          f"{int((Rd.date == last_day).sum())} el {last_day}")
+    Rs = evaluate(C, sig, liq, lr, vr, cl, ev_sob, key, version="SOBREEXTENSION_V1")
+    Rs.to_csv(os.path.join("ledger", "sobreextension.csv"), index=False)
+    md3, sb3 = markdown(Rs, last_day, f"último día {last_day}", "SOBREEXTENSION_V1",
+                        "Día ≥ +7 %, volumen ≥ 3×, cierre por DEBAJO del VWAP del día (lógica de sobreextensión del CORE). "
+                        "Estudio 2 años: −8,9 % a 20 sesiones y −11,8 % a 60 (t ~8, los dos años); fuerte en valores de "
+                        "10–150 M$/día, nulo en los grandes.")
+    Ra = evaluate(C, sig, liq, lr, vr, cl, ev_apa, key, version="APALANCADO_V1")
+    Ra.to_csv(os.path.join("ledger", "apalancado.csv"), index=False)
+    md4, sb4 = markdown(Ra, last_day, f"último día {last_day}", "APALANCADO_V1",
+                        "Subyacente (megacaps e índices) sube ≥ 1σ y su producto apalancado ALCISTA negocia ≥ 3× su volumen "
+                        "(lógica de confirmación apalancada del bot). Estudio 2 años: +2,1 % a 20 sesiones (n 52, evidencia débil).",
+                        bullish=True)
+    open(os.path.join(out_dir, "spike_fade.md"), "w", encoding="utf-8-sig").write("\n\n".join([md, md2, md3, md4]))
+    open(os.path.join(out_dir, "spike_fade_scoreboard.md"), "w", encoding="utf-8-sig").write("\n\n".join([sb, sb2, sb3, sb4]))
+    print(f"{VERSION}: {len(R)} eventos, {int((R.date == last_day).sum())} el {last_day} | DEBILIDAD_V1: {len(Rd)} | "
+          f"SOBREEXTENSION_V1: {len(Rs)} | APALANCADO_V1: {len(Ra)}")
