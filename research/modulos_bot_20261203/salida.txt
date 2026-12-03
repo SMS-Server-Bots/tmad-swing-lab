@@ -1,0 +1,33 @@
+observaciones: 72,052 valor-días, 74 días (2026-07-20 → 2026-12-02), canónicas 66%
+sector_context_score               cob 100%  5d IC +0.013 (t +1.8) → conf +0.001 | Q5−Q1 +0.52/-0.10%  20d IC +0.029 (t +3.1) → conf -0.031 | Q5−Q1 +0.69/-0.57%
+sector_breadth_score               cob 100%  5d IC +0.029 (t +2.3) → conf -0.016 | Q5−Q1 +0.50/-0.15%  20d IC +0.065 (t +4.4) → conf -0.036 | Q5−Q1 +0.82/-0.74%
+sector_etf_score                   cob 100%  5d IC +0.013 (t +1.8) → conf +0.001 | Q5−Q1 +0.52/-0.10%  20d IC +0.029 (t +3.1) → conf -0.031 | Q5−Q1 +0.69/-0.57%
+leveraged_confirmation_score       cob 100%  5d IC +0.002 (t +0.2) → conf +0.017 | Q5−Q1 +0.34/-0.01%  20d IC -0.007 (t -0.7) → conf +0.017 | Q5−Q1 +0.27/-0.21%
+relationship_context_score         cob 100%  5d IC -0.044 (t -1.9) → conf +0.066 | Q5−Q1 -0.38/+0.63%  20d IC -0.025 (t -1.4) → conf -0.051 | Q5−Q1 -0.67/-2.94%
+relationship_lead_lag_score        cob 100%  5d IC -0.050 (t -2.4) → conf +0.063 | Q5−Q1 -0.49/+0.64%  20d IC -0.052 (t -2.8) → conf -0.027 | Q5−Q1 -1.38/-1.97% ✘
+graph_context_score                cob 100%  5d IC -0.037 (t -1.6) → conf +0.063 | Q5−Q1 -0.31/+0.54%  20d IC -0.014 (t -0.8) → conf -0.056 | Q5−Q1 -0.27/-3.32%
+node_direction_score               cob 100%  5d IC -0.027 (t -1.4) → conf +0.052 | Q5−Q1 -0.51/+0.43%  20d IC +0.003 (t +0.1) → conf -0.038 | Q5−Q1 -0.66/-2.34%
+relative_strength_vs_market        cob 100%  5d IC -0.027 (t -1.4) → conf +0.053 | Q5−Q1 -0.50/+0.44%  20d IC +0.003 (t +0.1) → conf -0.037 | Q5−Q1 -0.64/-2.32%
+relative_strength_vs_sector        cob 100%  5d IC -0.027 (t -1.5) → conf +0.052 | Q5−Q1 -0.51/+0.39%  20d IC +0.005 (t +0.2) → conf -0.029 | Q5−Q1 -0.54/-1.94%
+call_accumulation_score            cob 61%  5d IC +0.011 (t +0.7) → conf +0.013 | Q5−Q1 +0.30/+0.06%  20d IC +0.028 (t +1.5) → conf -0.016 | Q5−Q1 +0.76/+0.15%
+put_accumulation_score             cob 61%  5d IC +0.011 (t +0.7) → conf +0.013 | Q5−Q1 +0.29/+0.06%  20d IC +0.028 (t +1.5) → conf -0.016 | Q5−Q1 +0.74/+0.16%
+scanner_trend_score                cob 100%  5d IC -0.002 (t -0.1) → conf +0.049 | Q5−Q1 -0.13/+0.36%  20d IC +0.013 (t +0.5) → conf -0.040 | Q5−Q1 -0.06/-2.06%
+momentum_score                     cob 100%  5d IC -0.005 (t -0.2) → conf +0.058 | Q5−Q1 -0.10/+0.57%  20d IC -0.005 (t -0.3) → conf -0.019 | Q5−Q1 -0.37/-1.20%
+rsi                                cob 100%  5d IC -0.009 (t -0.5) → conf +0.049 | Q5−Q1 -0.33/+0.32%  20d IC +0.017 (t +1.1) → conf -0.018 | Q5−Q1 -0.06/-1.86%
+relational_deterioration_score     cob 100%  5d IC -0.043 (t -2.0) → conf -0.012 | Q5−Q1 -0.95/-0.14%  20d IC -0.011 (t -0.6) → conf +0.042 | Q5−Q1 -0.58/+1.17%
+relationship_deterioration_score   cob 100%  5d IC -0.040 (t -1.8) → conf -0.016 | Q5−Q1 -0.89/-0.19%  20d IC -0.002 (t -0.1) → conf +0.038 | Q5−Q1 -0.37/+1.24%
+sector_deterioration_score         cob 100%  5d IC -0.025 (t -2.7) → conf +0.019 | Q5−Q1 -0.61/+0.22%  20d IC -0.045 (t -4.5) → conf +0.044 | Q5−Q1 -0.85/+0.04%
+gamma_flip_distance_pct            cob 42%  5d IC -0.024 (t -2.0) → conf +0.028 | Q5−Q1 -0.25/+0.34%  20d IC -0.054 (t -3.1) → conf +0.043 | Q5−Q1 -1.30/+1.51%
+price_vs_vwap_pct                  cob 0%  5d IC +nan (t +nan) → conf +nan | Q5−Q1 +nan/+nan%  20d IC +nan (t +nan) → conf +nan | Q5−Q1 +nan/+nan%
+gex_term_near_minus_swing          cob 75%  5d IC -0.006 (t -0.6) → conf +0.003 | Q5−Q1 +0.10/+0.04%  20d IC +0.014 (t +1.0) → conf -0.018 | Q5−Q1 +1.02/-0.73%
+long_gross_share_pct               cob 61%  5d IC +0.001 (t +0.1) → conf +0.010 | Q5−Q1 +0.48/+0.24%  20d IC -0.024 (t -0.6) → conf +0.039 | Q5−Q1 -0.13/+0.59%
+near_gross_share_pct               cob 61%  5d IC -0.010 (t -0.7) → conf -0.041 | Q5−Q1 -0.27/-0.63%  20d IC +0.018 (t +1.3) → conf -0.045 | Q5−Q1 +1.44/-1.88%
+long_gex_change_pct                cob 80%  5d IC +0.000 (t +0.0) → conf +0.018 | Q5−Q1 -0.06/+0.26%  20d IC +0.011 (t +1.0) → conf +0.036 | Q5−Q1 -0.05/+1.26%
+near_gex_change_pct                cob 60%  5d IC -0.018 (t -2.4) → conf +0.008 | Q5−Q1 -0.18/+0.07%  20d IC -0.000 (t -0.0) → conf +0.023 | Q5−Q1 +0.35/+0.20%
+swing_gex_change_pct               cob 80%  5d IC -0.013 (t -1.3) → conf +0.012 | Q5−Q1 +0.13/+0.16%  20d IC -0.001 (t -0.1) → conf +0.021 | Q5−Q1 -0.21/+0.81%
+total_gex_change_pct               cob 90%  5d IC -0.034 (t -3.0) → conf +0.014 | Q5−Q1 -0.52/+0.27%  20d IC -0.007 (t -0.7) → conf +0.017 | Q5−Q1 -0.47/+0.32%
+pc_ratio                           cob 85%  5d IC +0.004 (t +0.4) → conf +0.003 | Q5−Q1 +0.24/+0.13%  20d IC +0.008 (t +0.5) → conf +0.010 | Q5−Q1 +0.87/+0.69%
+put_wall_pct                       cob 86%  5d IC +0.038 (t +3.9) → conf -0.023 | Q5−Q1 +1.03/-0.61%  20d IC +0.026 (t +1.5) → conf +0.025 | Q5−Q1 +1.94/+0.73%
+call_wall_pct                      cob 86%  5d IC -0.000 (t -0.0) → conf -0.043 | Q5−Q1 +0.31/-0.48%  20d IC -0.033 (t -1.9) → conf +0.019 | Q5−Q1 -0.18/+1.52%
+
+(IC con el signo de la lectura del bot: + = el módulo acierta. ✔ = acierta en las dos ventanas; ✘ = falla en las dos)
