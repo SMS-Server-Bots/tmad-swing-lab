@@ -17,3 +17,12 @@ hasta el 25/09, confirmación desde el 28/09):
 
 Conclusión: no hay contagio aprovechable; la debilidad relativa en días buenos persiste (misma familia que SPIKE_FADE).
 Para el bot: el módulo de líderes no debería sumar como argumento alcista si se reactivan las alertas.
+
+## Módulos CONECTADOS (conectados.py)
+- Fusión simple de todos los módulos con el signo del bot: IC −0,004 (5 ses.) y −0,014 (20 ses.): nada.
+- Modelo que aprende las combinaciones y el régimen (GBM, solo con el pasado, embargo): fuera de muestra AL REVÉS
+  (IC −0,054 a 5 ses., t −2,2; negativo en sep, oct y nov; quintil alto − bajo −0,8 %). Lo aprendido se invierte.
+- Por contexto de mercado (> +10 / < −10): ningún módulo mantiene el signo en las dos mitades dentro del mismo régimen,
+  salvo tendencia/momentum del Scanner en días alcistas (+0,026/+0,030 y +0,025/+0,037), con solo 6 días alcistas en la
+  2ª mitad. Pista a repasar con más meses; no se pone en papel.
+Coherente con el bot en vivo (116 operaciones, +0,11 %/op., t 0,34).

@@ -1,0 +1,43 @@
+A) Fusión simple de todos los módulos con el signo del bot
+  fusión simple                                 5d: IC -0.004 (t -0.2; 1ª -0.033 / 2ª +0.051) | quintil alto − bajo -0.32% (1ª -0.59 / 2ª +0.21) | días 62
+  fusión simple                                20d: IC -0.014 (t -0.5; 1ª -0.006 / 2ª -0.040) | quintil alto − bajo -0.70% (1ª -0.20 / 2ª -2.44) | días 53
+
+B) Modelo con combinaciones y régimen (fuera de muestra)
+  modelo combinado (objetivo 5 sesiones)        5d: IC -0.054 (t -2.2; 1ª -0.038 / 2ª -0.062) | quintil alto − bajo -0.80% (1ª -0.56 / 2ª -0.92) | días 32
+     por mes: {'2026-09': -0.038, '2026-10': -0.053, '2026-11': -0.102}
+  modelo combinado (objetivo 20 sesiones)      20d: IC -0.060 (t -2.9; 1ª +nan / 2ª -0.060) | quintil alto − bajo -1.95% (1ª +nan / 2ª -1.95) | días 8
+     por mes: {'2026-10': -0.06}
+
+C) Cada módulo según el contexto de mercado del día (IC a 5 sesiones; 1ª mitad / 2ª mitad)
+  días alcistas: 28 (1ª 22, 2ª 6); bajistas: 16 (1ª 5, 2ª 11)
+  sector_context_score                alcista +0.020/-0.020  bajista -0.006/+0.025
+  sector_breadth_score                alcista +0.036/-0.027  bajista -0.003/+0.002
+  sector_etf_score                    alcista +0.020/-0.020  bajista -0.006/+0.025
+  leveraged_confirmation_score        alcista -0.004/+0.000  bajista +0.046/+0.023
+  relationship_context_score          alcista -0.016/-0.005  bajista -0.064/+0.131
+  relationship_lead_lag_score         alcista -0.024/-0.035  bajista -0.060/+0.140
+  graph_context_score                 alcista -0.007/-0.008  bajista -0.070/+0.128
+  node_direction_score                alcista -0.002/+0.014  bajista -0.088/+0.083
+  relative_strength_vs_market         alcista -0.002/+0.014  bajista -0.087/+0.083
+  relative_strength_vs_sector         alcista -0.000/+0.011  bajista -0.082/+0.083
+  call_accumulation_score             alcista +0.025/-0.017  bajista +0.004/+0.078
+  put_accumulation_score              alcista +0.025/-0.017  bajista +0.004/+0.078
+  scanner_trend_score                 alcista +0.026/+0.030  bajista -0.033/+0.074
+  momentum_score                      alcista +0.025/+0.037  bajista +0.000/+0.077
+  rsi                                 alcista +0.012/+0.008  bajista -0.056/+0.091
+  relational_deterioration_score      alcista -0.033/+0.064  bajista -0.047/-0.003
+  relationship_deterioration_score    alcista -0.031/+0.055  bajista -0.053/-0.004
+  c /= stddev[:, None]
+  c /= stddev[None, :]
+  sector_deterioration_score          alcista -0.019/+0.053  bajista +0.014/+0.016
+  gamma_flip_distance_pct             alcista -0.011/+0.004  bajista -0.025/+0.030
+  gex_term_near_minus_swing           alcista -0.020/-0.027  bajista -0.051/+0.040
+  long_gross_share_pct                alcista +0.007/+0.018  bajista -0.108/-0.003
+  near_gross_share_pct                alcista -0.011/-0.045  bajista +0.043/-0.039
+  long_gex_change_pct                 alcista -0.007/+0.035  bajista +0.090/+0.013
+  near_gex_change_pct                 alcista -0.019/+0.008  bajista -0.046/+0.014
+  swing_gex_change_pct                alcista -0.010/+0.027  bajista +0.020/+0.000
+  total_gex_change_pct                alcista -0.031/+0.019  bajista -0.076/-0.001
+  pc_ratio                            alcista +0.008/-0.008  bajista -0.027/+0.011
+  put_wall_pct                        alcista +0.032/-0.036  bajista +0.053/-0.019
+  call_wall_pct                       alcista -0.020/-0.077  bajista +0.052/-0.034
