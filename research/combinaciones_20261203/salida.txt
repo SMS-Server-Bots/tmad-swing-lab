@@ -1,0 +1,13 @@
+panel 56,373 valor-días, 78 días; base: sube ≥1σ 22%, baja ≥1σ 35%
+
+A) Confluencias fijadas de antemano (diferencia con la base del mismo día; mitades del periodo)
+  C1 soporte (calls↑, precio↓, tendencia↑) → SUBE    n=  128 días= 50 | UP 22% vs base 24% (dif +1.3 pts; mitades +11.2/-12.5) | exceso 5d +1.04%
+  C2 cobertura (puts↑, precio↑, tendencia↑) → SUBE   n=  353 días= 57 | UP 22% vs base 22% (dif -2.6 pts; mitades +8.3/-17.5) | exceso 5d -0.84%
+  C3 GEX<0 + call z≥2 + tendencia↑ → SUBE            n=   30 días= 21 | UP 23% vs base 19% (dif +6.8 pts; mitades +10.1/+0.1) | exceso 5d -1.32%
+  C3' GEX<0 + put z≥2 + tendencia↓ → BAJA            n=  657 días= 56 | DN 34% vs base 34% (dif -3.0 pts; mitades +0.0/-7.1) | exceso 5d -0.23%
+  C4 todo alineado → SUBE                            n=  298 días= 54 | UP 20% vs base 26% (dif -5.0 pts; mitades -2.1/-8.5) | exceso 5d +0.07%
+  C4' todo alineado → BAJA                           n= 1168 días= 57 | DN 35% vs base 37% (dif -1.3 pts; mitades -0.4/-2.6) | exceso 5d -0.18%
+
+B) Modelo con interacciones (walk-forward, 21 días de embargo, reentreno cada 5 días)
+  DN: 17 días de prueba | decil alto 31% vs todos 47% vs decil bajo 49% | dif alto−todos -15.7 pts (mitades -27.3/-5.4) | corr. rango -0.144
+  UP: 17 días de prueba | decil alto 18% vs todos 26% vs decil bajo 31% | dif alto−todos -7.9 pts (mitades -9.6/-6.5) | corr. rango -0.070
