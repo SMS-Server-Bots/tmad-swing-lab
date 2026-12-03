@@ -1,0 +1,17 @@
+valor-días con datos de OI: 52,213; huella CALL 0.7%, huella PUT 0.9% (base)
+
+Movimientos ≥ 2σ:  subidas n=1826 con huella CALL 0.8% (×1.0) | bajadas n=1861 con huella PUT 1.1% (×1.2)
+   solo huecos ≥ 2σ: al alza n=345 huella CALL 0.9% | a la baja n=354 huella PUT 0.8%
+   huella contraria: subidas con PUT 0.9% | bajadas con CALL 1.3%
+
+Movimientos ≥ 3σ:  subidas n=500 con huella CALL 1.0% (×1.4) | bajadas n=498 con huella PUT 1.0% (×1.1)
+   solo huecos ≥ 3σ: al alza n=135 huella CALL 0.7% | a la baja n=152 huella PUT 0.0%
+   huella contraria: subidas con PUT 1.2% | bajadas con CALL 2.0%
+
+Movimientos ≥ 4σ:  subidas n=171 con huella CALL 0.6% (×0.8) | bajadas n=193 con huella PUT 0.5% (×0.6)
+   solo huecos ≥ 4σ: al alza n=87 huella CALL 1.1% | a la baja n=83 huella PUT 0.0%
+   huella contraria: subidas con PUT 2.3% | bajadas con CALL 2.1%
+
+Con huella CALL: subida ≥ 2σ en ese día o el siguiente 7.8% (base 6.9%) | con huella PUT: bajada ≥ 2σ 7.8% (base 6.9%)
+
+Con huella CALL: subida ≥ 3σ en ese día o el siguiente 2.8% (base 1.9%) | con huella PUT: bajada ≥ 3σ 2.5% (base 1.9%)
