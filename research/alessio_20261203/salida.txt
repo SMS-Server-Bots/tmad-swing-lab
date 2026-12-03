@@ -1,0 +1,77 @@
+62 publicaciones direccionales; con precio 62; sin datos: []
+TODAS 5 sesiones: n 59 acierto 56% media +0.12% (vs SPY +0.26%) | 20 sesiones: n 50 acierto 58% media -0.83% (vs SPY -0.44%) | se mueve ≥1σ 32% vs base del propio valor 37%
+CALL  5 sesiones: n 32 acierto 56% media -1.35% (vs SPY -1.07%) | 20 sesiones: n 31 acierto 39% media -3.77% (vs SPY -2.60%) | se mueve ≥1σ 29% vs base del propio valor 36%
+PUT   5 sesiones: n 27 acierto 56% media +1.86% (vs SPY +1.83%) | 20 sesiones: n 19 acierto 89% media +3.99% (vs SPY +3.08%) | se mueve ≥1σ 37% vs base del propio valor 37%
+
+            dt ticker side      entry     r5    r20  moved
+2026-12-02T19    XBI CALL 2026-12-02    NaN    NaN    NaN
+2026-11-26T11    USO  PUT 2026-11-26    NaN    NaN    NaN
+2026-11-20T09    AMD  PUT 2026-11-20  0.014    NaN    NaN
+2026-11-19T19    HYG  PUT 2026-11-19 -0.001    NaN    NaN
+2026-11-19T15    AMD  PUT 2026-11-19  0.139    NaN    NaN
+2026-11-18T15    SPY  PUT 2026-11-18  0.018    NaN    NaN
+2026-11-18T08    GLD  PUT 2026-11-18  0.040    NaN    NaN
+2026-11-17T07    EWJ  PUT 2026-11-17  0.024    NaN    NaN
+2026-11-17T07    EWT  PUT 2026-11-17  0.054    NaN    NaN
+2026-11-09T12   MSFT CALL 2026-11-09 -0.049    NaN    NaN
+2026-11-09T08   NVDA  PUT 2026-11-09  0.117    NaN    NaN
+2026-10-28T21    USO CALL 2026-10-29 -0.118 -0.167    0.0
+2026-10-27T17   DRAM CALL 2026-10-27 -0.034 -0.286    0.0
+2026-10-26T06    EWZ CALL 2026-10-26 -0.063 -0.151    0.0
+2026-10-23T06    GLD  PUT 2026-10-23  0.031  0.122    1.0
+2026-10-20T11    TLT  PUT 2026-10-20 -0.018  0.006    0.0
+2026-10-19T18    USO CALL 2026-10-19  0.032 -0.129    0.0
+2026-10-15T16    USO CALL 2026-10-15  0.030 -0.074    0.0
+2026-10-14T13   NCLD  PUT 2026-10-14  0.052  0.157    1.0
+2026-10-12T14      V CALL 2026-10-12  0.038  0.095    1.0
+2026-10-12T09    BNO CALL 2026-10-12  0.032 -0.093    1.0
+2026-10-08T11    IWM  PUT 2026-10-08  0.010  0.024    0.0
+2026-10-05T14   MSFT CALL 2026-10-05  0.030 -0.033    0.0
+2026-09-30T06    BNO CALL 2026-09-30  0.035  0.175    1.0
+2026-09-29T16    IWM  PUT 2026-09-29 -0.006 -0.003    0.0
+2026-09-28T07    GLD CALL 2026-09-28  0.006 -0.027    0.0
+2026-09-24T08    IWM  PUT 2026-09-24  0.007  0.017    1.0
+2026-09-22T14    UGA CALL 2026-09-22 -0.023 -0.016    0.0
+2026-09-15T14    IWM  PUT 2026-09-15 -0.009  0.028    0.0
+2026-09-14T15    HYG  PUT 2026-09-14 -0.002  0.016    1.0
+2026-09-10T07    USO CALL 2026-09-10 -0.020 -0.070    0.0
+2026-09-09T16    XLI  PUT 2026-09-09  0.018  0.021    1.0
+2026-09-09T08    XLY  PUT 2026-09-09  0.021  0.010    0.0
+2026-09-08T19    USO CALL 2026-09-08  0.106 -0.008    1.0
+2026-09-04T13   NVDA CALL 2026-09-04 -0.051  0.018    0.0
+2026-09-04T13    LQD  PUT 2026-09-04  0.011  0.035    1.0
+2026-09-02T15    USO CALL 2026-09-02  0.066  0.034    1.0
+2026-09-02T06    GLD  PUT 2026-09-02 -0.001  0.054    0.0
+2026-09-01T15    MOO CALL 2026-09-01  0.002 -0.061    0.0
+2026-09-01T15    SPY  PUT 2026-09-01 -0.005 -0.005    0.0
+2026-08-31T15    XLI  PUT 2026-08-31 -0.001  0.034    0.0
+2026-08-27T15    UNG CALL 2026-08-27  0.004  0.077    1.0
+2026-08-27T14    KRE  PUT 2026-08-27 -0.006  0.050    1.0
+2026-08-26T20   WEAT CALL 2026-08-26  0.032 -0.048    0.0
+2026-08-24T14    DIA CALL 2026-08-24 -0.004 -0.026    0.0
+2026-08-21T06   DRAM CALL 2026-08-21 -0.033  0.032    0.0
+2026-08-20T18    USO CALL 2026-08-20 -0.033  0.155    0.0
+2026-08-20T14   KEEL CALL 2026-08-20  0.045  0.062    0.0
+2026-08-20T08   MSTR CALL 2026-08-20  0.217  0.177    1.0
+2026-08-19T16    GDX CALL 2026-08-19  0.055 -0.044    0.0
+2026-08-19T08    PSX CALL 2026-08-19  0.024  0.119    1.0
+2026-08-17T12    TLT  PUT 2026-08-17 -0.015  0.006    0.0
+2026-08-17T06   DRAM CALL 2026-08-17 -0.104 -0.093    0.0
+2026-08-15T08   UVXY  PUT 2026-08-17  0.040  0.103    0.0
+2026-08-12T15    XRT  PUT 2026-08-12 -0.001  0.050    0.0
+2026-08-06T14    ITA CALL 2026-08-06 -0.667 -0.699    0.0
+2026-08-05T14    SMH  PUT 2026-08-05 -0.029  0.032    0.0
+2026-08-05T07   UVXY CALL 2026-08-05 -0.081 -0.188    0.0
+2026-08-04T14   PLTR CALL 2026-08-04  0.087  0.121    1.0
+2026-08-04T13    DIA CALL 2026-08-04 -0.006 -0.024    0.0
+2026-08-03T14    DIA CALL 2026-08-03  0.014  0.001    0.0
+2026-12-02T15   CIBR CALL 2026-12-02    NaN    NaN    NaN
+Sin ITA (dato erróneo):
+  CALL  5 sesiones: n 31 acierto 58% | frente al SPY +1.09% (t simple +1.0; las publicaciones se solapan, el t real es menor)
+  CALL 20 sesiones: n 30 acierto 40% | frente al SPY -0.34% (t simple -0.2; las publicaciones se solapan, el t real es menor)
+  PUT  5 sesiones: n 27 acierto 56% | frente al SPY +1.83% (t simple +2.6; las publicaciones se solapan, el t real es menor)
+  PUT 20 sesiones: n 19 acierto 89% | frente al SPY +3.08% (t simple +3.3; las publicaciones se solapan, el t real es menor)
+
+Mismo día, todos los valores del Scanner con el mismo SURGE (z ≥ 2) que no publicó, frente a lo que publicó:
+  CALL: 30 publicaciones | publicadas -1.57% a 20 sesiones | mismo surge no publicado -3.86% | publicadas mejor en 57% de los casos
+  PUT: 19 publicaciones | publicadas +3.99% a 20 sesiones | mismo surge no publicado +3.49% | publicadas mejor en 47% de los casos
