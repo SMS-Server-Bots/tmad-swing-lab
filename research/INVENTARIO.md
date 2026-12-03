@@ -5,7 +5,10 @@ tamaño, dos ventanas (descubrir/confirmar) o dos años, placebo cuando aplica. 
 
 | Familia | Fuente de datos | Resultado | Estado |
 |---|---|---|---|
-| Subida con volumen que no se sostiene (SPIKE_FADE, SOBREEXTENSION, DEBILIDAD) | Massive 2 años | **Robusto, bajista** (−3 % a −9 % a 20 ses.) | En papel |
+| Subida con volumen que no se sostiene (SPIKE_FADE, SOBREEXTENSION, DEBILIDAD) | Massive 2 años | **Robusto, bajista** (−3 % a −9 % a 20 ses.), pero SOLO en valores jóvenes (ver fila de edad) | En papel |
+| **Edad del valor × subida que no se sostiene** | Massive 2 años | **Jóvenes (salida a bolsa reciente o líquidos desde hace < 135 ses.): SOBREEXT −14 % (t 7,5), SPIKE −7,7 %, DEBILIDAD −5,4 %, incluso las subidas que aguantan −3 %; veteranos ≈ 0** | En papel (SOBREEXT_JOVEN) |
+| Resultados empresariales (detector propio de precio y volumen) | Massive 2 años | Mueven 2,9σ (3,9× un día normal); prima previa +0,6 % (mediana < 0); sin deriva después | Hecho; fechas exactas con EDGAR |
+| Fin del lock-up de salidas a bolsa | Massive 2 años | Nada claro (n ~100) | Cerrado |
 | Mapa exhaustivo precio × volumen × VWAP × hueco × tendencia | Massive 2 años | 12 celdas confirman, todas bajistas | Hecho (mapa_2y) |
 | Valor hundido + CALL SURGE | Scanner 4 meses | Alcista (+2,4 %), se repite en dos ventanas | En papel (REBOTE_CALLS) |
 | CALL FADE | Scanner 4 meses | Bajista (−1,3 %), dos ventanas | En papel |
@@ -32,6 +35,9 @@ tamaño, dos ventanas (descubrir/confirmar) o dos años, placebo cuando aplica. 
 - GEX residual: hecho (research/gex_residual_20261203): el 76 % del cambio del GEX es mecánico y el OI nuevo tampoco anticipa.
 - Matriz de políticas de opciones: hecho (research/opciones_politicas_20261203): puts en las bajistas ≈ 0 con IV realista;
   calls en APALANCADO positivas en toda la matriz.
+- Edad y resultados: hecho (research/edad_y_resultados_20261203). La familia bajista es de valores jóvenes.
+- Scripts para el VPS: ops/edgar_filings_fetch.py (4.938 valores: dilución, 8-K y fechas de resultados) y
+  ops/sec_insider_fetch.py (compras/ventas de directivos, formularios 3/4/5): candidata alcista documentada.
 - Por hacer: dilución y catalizadores con EDGAR (S-1/S-3/424B/8-K, desde el VPS), economía real de opciones en papel con la IV por
   contrato del mapa de calor, secuencias de varios días (fatiga), modelo condicionado al evento.
 - No viable con nuestros datos: flujo firmado (compras/ventas, aperturas/cierres) y perfil de volumen por nivel de precio

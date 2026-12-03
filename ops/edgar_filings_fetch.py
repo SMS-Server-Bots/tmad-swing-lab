@@ -1,5 +1,5 @@
-"""Descarga desde SEC EDGAR las presentaciones de los valores de ops/edgar_eventos.csv (para el estudio de dilución y
-catalizadores: ¿las subidas con volumen que no se sostienen coinciden con ampliaciones de capital, ATM, 424B, 8-K…?).
+"""Descarga desde SEC EDGAR las presentaciones de los valores de ops/edgar_eventos.csv y ops/edgar_universo.csv (todos los
+líquidos de 2 años): dilución y catalizadores (S-1/S-3/424B, 8-K…) y fechas oficiales de resultados (8-K, item 2.02).
 
 Fuentes públicas y gratuitas de la SEC (sin clave):
   https://www.sec.gov/files/company_tickers.json            ticker → CIK
@@ -47,11 +47,13 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--ua", required=True, help='User-Agent exigido por la SEC: "Nombre correo@dominio"')
     ap.add_argument("--out", required=True)
-    ap.add_argument("--events", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "edgar_eventos.csv"))
+    here = os.path.dirname(os.path.abspath(__file__))
+    ap.add_argument("--events", nargs="+", default=[os.path.join(here, "edgar_eventos.csv"), os.path.join(here, "edgar_universo.csv")])
     ap.add_argument("--since", default="2024-09-01")
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
-    tickers = sorted({row["ticker"].upper() for row in csv.DictReader(open(a.events, encoding="utf-8"))})
+    tickers = sorted({row["ticker"].upper() for f in a.events if os.path.exists(f)
+                      for row in csv.DictReader(open(f, encoding="utf-8"))})
     m = json.loads(get("https://www.sec.gov/files/company_tickers.json", a.ua))
     cik = {v["ticker"].upper(): int(v["cik_str"]) for v in m.values()}
     out = os.path.join(a.out, "edgar_filings.csv.gz")

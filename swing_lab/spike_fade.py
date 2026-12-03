@@ -106,6 +106,21 @@ def compute(m: pd.DataFrame):
     return C, sig, liq, lr, vr, cl, ev, key, ev_deb, ev_sob, ev_apa
 
 
+def joven(C: pd.DataFrame, liq: pd.DataFrame) -> pd.DataFrame:
+    """SOBREEXT_JOVEN_V1 (congelado 03/12/2026): valor «joven» = empieza a cotizar ≥ 25 sesiones después del inicio de la
+    ventana cargada (salida a bolsa reciente) o no era líquido hace 135 sesiones (líquido desde hace poco)."""
+    n = len(C.index); idx = np.arange(n)
+    seen = C.notna().values
+    first = np.where(seen.any(axis=0), seen.argmax(axis=0), n)
+    new = np.broadcast_to((first >= 25)[None, :], C.shape)
+    was = liq.shift(JOVEN_LAG).fillna(False).astype(bool).values
+    ok = (idx >= JOVEN_LAG)[:, None]
+    return pd.DataFrame(new | (~was & ok), index=C.index, columns=C.columns)
+
+
+JOVEN_LAG = 135
+
+
 BULL_LEV = {"TSLA": ["TSLL"], "NVDA": ["NVDL"], "AAPL": ["AAPU"], "GOOGL": ["GGLL"], "AMZN": ["AMZU"], "MSFT": ["MSFU"],
             "META": ["METU"], "NFLX": ["NFLU"], "AMD": ["AMDL"], "COIN": ["CONL"], "MSTR": ["MSTU", "MSTX"],
             "QQQ": ["TQQQ", "QLD"], "SPY": ["UPRO", "SPXL"], "IWM": ["TNA", "UWM"], "DIA": ["UDOW"], "SMH": ["SOXL"],
@@ -200,7 +215,13 @@ def run(mdir: str, repo_root: str, out_dir: str = "out") -> None:
                         "Subyacente (megacaps e índices) sube ≥ 1σ y su producto apalancado ALCISTA negocia ≥ 3× su volumen "
                         "(lógica de confirmación apalancada del bot). Estudio 2 años: +2,1 % a 20 sesiones (n 52, evidencia débil).",
                         bullish=True)
-    open(os.path.join(out_dir, "spike_fade.md"), "w", encoding="utf-8-sig").write("\n\n".join([md, md2, md3, md4]))
-    open(os.path.join(out_dir, "spike_fade_scoreboard.md"), "w", encoding="utf-8-sig").write("\n\n".join([sb, sb2, sb3, sb4]))
+    Rj = evaluate(C, sig, liq, lr, vr, cl, ev_sob & joven(C, liq), key, version="SOBREEXT_JOVEN_V1")
+    Rj.to_csv(os.path.join("ledger", "sobreext_joven.csv"), index=False)
+    md5, sb5 = markdown(Rj, last_day, f"último día {last_day}", "SOBREEXT_JOVEN_V1",
+                        "SOBREEXTENSION en un valor JOVEN (salida a bolsa reciente o líquido desde hace < 135 sesiones). "
+                        "Estudio 2 años: −14 % a 20 sesiones (t 7,5; mediana −10 %) y −19 % a 60, los 7 trimestres; en veteranos "
+                        "solo −2 % (no significativo). Muchos sin opciones o con préstamo caro: es lectura de movimiento.")
+    open(os.path.join(out_dir, "spike_fade.md"), "w", encoding="utf-8-sig").write("\n\n".join([md, md2, md3, md5, md4]))
+    open(os.path.join(out_dir, "spike_fade_scoreboard.md"), "w", encoding="utf-8-sig").write("\n\n".join([sb, sb2, sb3, sb5, sb4]))
     print(f"{VERSION}: {len(R)} eventos, {int((R.date == last_day).sum())} el {last_day} | DEBILIDAD_V1: {len(Rd)} | "
-          f"SOBREEXTENSION_V1: {len(Rs)} | APALANCADO_V1: {len(Ra)}")
+          f"SOBREEXTENSION_V1: {len(Rs)} | SOBREEXT_JOVEN_V1: {len(Rj)} | APALANCADO_V1: {len(Ra)}")

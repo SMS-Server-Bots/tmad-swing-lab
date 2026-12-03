@@ -1,0 +1,26 @@
+valores que aparecen nuevos: 4504 de 15239
+
+1) Base: todos los valor-días líquidos, por edad (exceso frente a pares; sin evento)
+base nuevo, edad 0–60                                      n=    0  5d —  20d —  40d —  60d —
+base nuevo, edad 61–135                                    n= 4543  5d -0.26% (t -0.5; -0.5/-0.2; med -0.45)  20d -1.69% (t -1.1; -2.5/-1.3; med -2.24)  40d -3.89% (t -1.0; -4.0/-3.8; med -5.00)  60d -5.82% (t -1.0; -7.9/-4.7; med -8.09)
+base nuevo, edad 136–300                                   n= 6462  5d -0.44% (t -1.5; -1.3/-0.3; med -0.46)  20d -1.59% (t -1.4; -3.8/-1.3; med -1.81)  40d -2.74% (t -1.2; -6.2/-2.3; med -4.02)  60d -4.91% (t -2.1; -10.8/-4.1; med -6.60)
+base ya cotizaba, líquido desde hace ≤ 135                 n=50848  5d -0.03% (t -0.8; -0.0/-0.1; med -0.07)  20d -0.13% (t -0.8; -0.0/-0.6; med -0.31)  40d -0.17% (t -0.6; -0.0/-0.9; med -0.64)  60d -0.08% (t -0.3; +0.1/-1.2; med -0.80)
+base ya cotizaba y líquido > 135                           n=179308  5d +0.04% (t +2.3; +0.1/+0.0; med -0.04)  20d +0.16% (t +2.9; +0.3/+0.1; med -0.25)  40d +0.29% (t +3.6; +0.4/+0.3; med -0.55)  60d +0.39% (t +4.3; +0.5/+0.4; med -0.91)
+
+2) Subida ≥ 7 % con volumen ≥ 3×, según la edad y según aguante o no (lectura bajista: + = cae)
+se DESINFLA, nuevo, edad 0–60                              n=    0  5d —  20d —  40d —  60d —
+AGUANTA,     nuevo, edad 0–60                              n=    0  5d —  20d —  40d —  60d —
+se DESINFLA, nuevo, edad 61–135                            n=   67  5d +0.69% (t +1.0; -2.8/+2.4; med +4.92)  20d +11.91% (t +3.5; +1.5/+17.3; med +10.71)  40d +17.25% (t +4.8; +12.1/+20.1; med +19.85)  60d +23.71% (t +4.7; +23.5/+23.9; med +31.83)
+AGUANTA,     nuevo, edad 61–135                            n=   94  5d +3.21% (t +1.8; +2.0/+3.9; med +3.62)  20d +6.17% (t +1.8; +1.9/+8.7; med +9.04)  40d +14.09% (t +3.5; +11.5/+15.7; med +19.15)  60d +15.71% (t +3.2; +10.3/+19.4; med +26.09)
+se DESINFLA, nuevo, edad > 135                             n=   90  5d +8.26% (t +3.9; -0.2/+9.1; med +5.63)  20d +16.63% (t +4.8; +21.8/+16.2; med +17.46)  40d +14.56% (t +5.5; +19.4/+14.1; med +29.20)  60d +23.71% (t +10.0; +40.9/+22.0; med +38.47)
+AGUANTA,     nuevo, edad > 135                             n=  153  5d +0.36% (t +1.9; +7.6/-0.3; med +1.53)  20d +4.20% (t +2.3; +21.1/+2.7; med +9.67)  40d +7.64% (t +2.1; +29.6/+5.9; med +8.82)  60d +11.63% (t +3.2; +36.9/+9.4; med +19.99)
+se DESINFLA, ya cotizaba, líquido reciente (≤ 135)         n=  339  5d +2.31% (t +0.1; +2.0/+3.2; med +3.08)  20d +11.06% (t +4.1; +7.5/+22.1; med +7.09)  40d +13.11% (t +3.6; +6.4/+35.1; med +11.08)  60d +14.76% (t +3.5; +7.8/+38.0; med +12.68)
+AGUANTA,     ya cotizaba, líquido reciente (≤ 135)         n=  547  5d +0.46% (t -0.8; +1.7/-4.5; med +0.58)  20d +1.79% (t +0.4; +1.5/+3.0; med +1.78)  40d +2.76% (t +2.2; +1.1/+9.6; med +3.03)  60d +1.69% (t +1.8; -0.2/+10.0; med +2.71)
+se DESINFLA, veterano (líquido > 135)                      n=  583  5d +2.23% (t +3.6; -0.4/+2.9; med +1.52)  20d +5.31% (t +3.3; +0.6/+6.6; med +3.15)  40d +4.22% (t +3.7; +0.0/+5.5; med +1.66)  60d +4.96% (t +6.1; +2.6/+5.7; med +2.52)
+AGUANTA,     veterano (líquido > 135)                      n= 1316  5d -0.11% (t +0.2; +0.6/-0.3; med +0.77)  20d -0.52% (t -0.2; +1.5/-1.1; med +1.05)  40d -0.55% (t +0.7; +3.9/-1.9; med +1.47)  60d +0.96% (t +1.9; +5.8/-0.5; med +4.88)
+
+3) Fin del lock-up (≈ 180 días naturales ≈ 124 sesiones desde la primera cotización), nuevos con salida a bolsa
+salidas a bolsa probables: 1693
+lock-up: señal edad 114, de 10 sesiones antes del lock-up al lock-up (edad 115→124) n=  112  5d -0.30% (t -0.8; -1.9/+0.1; med -0.76)  20d -1.39% (t -0.4; +1.9/-2.3; med -0.38)  40d -3.42% (t -0.7; +7.5/-6.8; med -4.20)  60d -1.15% (t -0.3; +5.3/-3.3; med -3.58)
+lock-up: señal edad 119, 5 antes → 5 después (edad 120→129) n=  101  5d +0.85% (t +0.7; -0.2/+1.1; med +1.12)  20d -0.50% (t +0.3; +7.6/-2.2; med +1.11)  40d +1.08% (t +0.7; +7.7/-0.5; med -1.27)  60d +2.26% (t +0.8; +11.2/-0.0; med -4.25)
+lock-up: señal edad 124, del lock-up a 10 después (edad 125→134) n=  101  5d -0.49% (t -0.6; +1.8/-1.0; med +0.34)  20d -1.30% (t -0.0; +7.5/-3.2; med -1.53)  40d -1.18% (t -0.2; +5.6/-2.9; med -3.18)  60d +2.58% (t +0.8; +7.1/+1.4; med -4.10)

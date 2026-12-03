@@ -1,0 +1,25 @@
+a) Solo valores que ya eran líquidos hace 135 sesiones
+SOBREEXT resultados (hist)                                 n=  290  5d +0.92% (t +1.5; +0.7/+1.0; med +1.32)  20d +2.65% (t +2.7; -0.0/+3.6; med +2.41)  40d +0.41% (t +0.8; -1.0/+0.9; med +0.76)  60d +2.93% (t +2.9; +3.7/+2.6; med +2.12)
+SOBREEXT sin resultados (hist)                             n=  236  5d +0.81% (t +1.1; -1.2/+1.3; med +1.22)  20d +2.46% (t +2.0; -0.9/+3.2; med +2.04)  40d -0.22% (t +1.8; -1.4/+0.1; med -0.25)  60d +1.16% (t +1.9; -0.3/+1.5; med +1.56)
+SOBREEXT sin resultados, recién llegados                   n=  461  5d +5.18% (t +2.3; +1.7/+8.3; med +4.71)  20d +16.08% (t +7.2; +8.7/+23.0; med +13.69)  40d +19.21% (t +5.3; +8.2/+30.1; med +23.39)  60d +22.41% (t +5.0; +11.6/+33.5; med +28.25)
+
+b) Con o sin hueco de apertura (≥ 1σ)
+sin resultados, CON hueco                                  n=  504  5d +3.04% (t +2.3; +1.7/+3.8; med +2.40)  20d +10.11% (t +5.1; +5.7/+12.9; med +5.33)  40d +10.20% (t +3.6; +3.3/+15.0; med +7.41)  60d +12.71% (t +4.4; +6.0/+17.4; med +13.71)
+sin resultados, SIN hueco (subida en sesión)               n=  193  5d +5.42% (t +1.8; -0.2/+8.5; med +4.41)  20d +14.87% (t +4.2; +11.2/+16.9; med +13.80)  40d +19.79% (t +5.3; +16.3/+21.8; med +23.88)  60d +22.39% (t +5.3; +20.2/+23.7; med +28.99)
+resultados, CON hueco                                      n=  326  5d +0.97% (t +2.0; +0.9/+1.0; med +1.56)  20d +2.81% (t +2.4; +1.9/+3.4; med +2.56)  40d +1.73% (t +0.7; +3.1/+0.7; med +1.94)  60d +2.65% (t +1.5; +5.2/+0.6; med +2.52)
+resultados, SIN hueco                                      n=   53  5d -1.19% (t -0.1; -3.2/-0.3; med +0.93)  20d +4.06% (t +2.6; +5.1/+3.5; med +7.65)  40d -0.82% (t +0.5; -3.2/+0.7; med +0.57)  60d +4.28% (t +2.5; -1.3/+7.8; med +1.70)
+
+c) Tamaño ($ por día, 20 sesiones) y precio, solo sin resultados
+sin resultados, 10–30 M$                                   n=  365  5d +5.31% (t +2.7; +1.9/+7.2; med +4.18)  20d +14.91% (t +8.1; +11.2/+17.0; med +10.78)  40d +16.52% (t +8.0; +11.6/+19.6; med +16.89)  60d +19.86% (t +12.9; +17.5/+21.3; med +23.91)
+sin resultados, 30–150 M$                                  n=  259  5d +3.08% (t +2.8; +1.3/+4.3; med +2.58)  20d +9.77% (t +4.7; +4.2/+13.5; med +5.42)  40d +11.81% (t +3.5; +4.4/+17.0; med +8.65)  60d +13.77% (t +3.5; +5.2/+20.1; med +14.17)
+sin resultados, > 150 M$                                   n=   73  5d -2.11% (t -2.1; -2.6/-1.8; med -0.57)  20d +0.06% (t +0.3; -1.9/+1.2; med +1.43)  40d -1.63% (t -0.1; -9.1/+3.4; med +0.72)  60d -0.79% (t +0.4; -9.9/+5.5; med +1.70)
+sin resultados, precio 5–10 $                              n=  169  5d +5.11% (t +2.0; +0.4/+7.4; med +4.98)  20d +14.12% (t +3.9; +1.8/+20.3; med +13.93)  40d +14.80% (t +2.2; -3.9/+24.9; med +15.95)  60d +11.06% (t +1.5; -6.4/+21.4; med +18.77)
+sin resultados, precio 10–50 $                             n=  330  5d +1.43% (t +0.7; -0.5/+2.6; med +1.79)  20d +7.10% (t +3.8; +5.8/+7.9; med +4.56)  40d +7.90% (t +3.7; +5.9/+9.3; med +7.80)  60d +11.68% (t +5.1; +8.8/+13.8; med +14.26)
+sin resultados, precio ≥ 50 $                              n=  198  5d +6.28% (t +1.2; +4.6/+7.3; med +2.83)  20d +16.40% (t +5.0; +13.0/+18.6; med +9.40)  40d +19.35% (t +5.3; +14.6/+22.7; med +15.44)  60d +24.54% (t +7.9; +22.0/+26.2; med +20.60)
+
+d) Una sola señal por valor cada 20 sesiones (sin resultados)
+sin resultados, 1 por valor/20 ses.                        n=  650  5d +3.30% (t +2.1; +1.1/+4.6; med +2.38)  20d +10.47% (t +6.2; +6.7/+12.8; med +6.42)  40d +11.14% (t +5.2; +5.9/+14.7; med +9.20)  60d +13.70% (t +6.5; +9.0/+17.0; med +14.56)
+
+e) Retorno ABSOLUTO y frecuencia de movimiento (entrada en la apertura siguiente)
+SOBREEXT sin resultados    n=697 | 5d media -3.3% mediana -2.8% cae 59% | 20d media -7.9% mediana -9.1% cae 65% | 60d media -18.1% mediana -15.9% cae 65% | toca −1σ(20d) 39%, toca +1σ 22%
+SOBREEXT con resultados    n=379 | 5d media -0.7% mediana -0.9% cae 56% | 20d media -2.0% mediana -1.0% cae 54% | 60d media -0.1% mediana -0.4% cae 50% | toca −1σ(20d) 36%, toca +1σ 24%

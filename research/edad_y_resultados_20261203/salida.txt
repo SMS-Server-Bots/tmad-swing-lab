@@ -1,0 +1,26 @@
+resultados de alta confianza: 7997 valores: 2300
+
+|movimiento| del día en σ: resultados 2.94 (mediana 2.05) | días normales 0.76 (mediana 0.55)
+
+2) ANTES de los resultados (exceso frente a pares de igual volatilidad y tamaño)
+de −10 a −1 sesiones (apertura −10 → cierre −1)      n= 7736  +0.36% (t +1.9; año1 +0.19 / año2 +0.48; med +0.02; >0 50%)
+de −5 a −1                                           n= 7805  +0.20% (t +1.9; año1 +0.22 / año2 +0.19; med -0.01; >0 50%)
+de −2 a −1                                           n= 7862  +0.03% (t +1.2; año1 +0.08 / año2 -0.00; med -0.01; >0 50%)
+el día de reacción (cierre −1 → cierre 0)            n= 7933  +0.20% (t +2.2; año1 +0.19 / año2 +0.20; med -0.05; >0 49%)
+de −10 a 0 (incluye la reacción)                     n= 7736  +0.59% (t +3.5; año1 +0.56 / año2 +0.61; med -0.20; >0 48%)
+
+3) DESPUÉS, según la reacción (entrada en la apertura siguiente; exceso SIN cambiar de signo)
+RESULTADOS: hueco ≥ +1σ que AGUANTA (cierre ≥ VWAP y en la mitad alta) n= 1069  5d -0.40% (t -2.7; -0.4/-0.4; med -0.28)  20d +0.11% (t -1.0; -0.7/+0.9; med -0.46)  40d +0.56% (t +0.4; -0.6/+1.6; med -0.83)  60d +0.05% (t +0.0; -1.6/+1.6; med -1.45)
+otra noticia: hueco ≥ +1σ que AGUANTA (cierre ≥ VWAP y en la mitad alta) n= 6913  5d -0.26% (t -2.1; -0.6/-0.1; med -0.08)  20d +0.17% (t -0.3; -0.5/+0.6; med -0.09)  40d -0.11% (t -0.6; -0.2/-0.0; med -0.48)  60d -0.67% (t -0.7; +0.6/-1.7; med -1.23)
+RESULTADOS: hueco ≥ +1σ que se DESINFLA (cierre < VWAP)    n= 1039  5d -0.19% (t +0.1; -0.2/-0.2; med -0.43)  20d -0.48% (t +0.9; -0.2/-0.7; med -0.65)  40d +0.30% (t +1.1; +0.1/+0.6; med -0.53)  60d -0.09% (t +0.0; -1.2/+1.1; med -1.22)
+otra noticia: hueco ≥ +1σ que se DESINFLA (cierre < VWAP)  n= 8094  5d -0.28% (t -3.0; -0.2/-0.4; med -0.05)  20d -1.02% (t -3.1; -0.9/-1.1; med -0.20)  40d -1.38% (t -3.2; -0.7/-2.0; med -0.75)  60d -1.27% (t -1.8; +0.0/-2.5; med -1.18)
+RESULTADOS: hueco ≤ −1σ que SIGUE (cierre ≤ VWAP y en la mitad baja) n= 1030  5d +0.40% (t +0.4; -0.3/+1.0; med -0.05)  20d +0.40% (t -0.2; +0.5/+0.3; med -0.32)  40d -0.34% (t -1.6; -0.4/-0.3; med -1.76)  60d +0.53% (t -1.2; -1.1/+2.1; med -1.40)
+otra noticia: hueco ≤ −1σ que SIGUE (cierre ≤ VWAP y en la mitad baja) n= 7487  5d +0.02% (t -2.9; +0.3/-0.1; med +0.15)  20d -0.07% (t -2.1; +0.3/-0.4; med -0.20)  40d +0.73% (t -0.7; +1.7/-0.0; med -0.44)  60d +1.56% (t -0.3; +2.5/+0.7; med -0.25)
+RESULTADOS: hueco ≤ −1σ que RECUPERA (cierre > VWAP)       n= 1070  5d +0.44% (t -0.2; -0.2/+0.9; med +0.08)  20d -0.21% (t -0.3; -0.5/+0.0; med -0.45)  40d +0.49% (t +0.0; -0.0/+0.9; med -0.68)  60d +0.70% (t -0.5; -0.4/+1.6; med -0.78)
+otra noticia: hueco ≤ −1σ que RECUPERA (cierre > VWAP)     n= 8173  5d -0.14% (t -0.3; -0.4/+0.0; med -0.05)  20d +0.11% (t +0.9; +0.4/-0.1; med -0.20)  40d +0.74% (t +1.3; +1.0/+0.5; med -0.12)  60d +1.56% (t +1.9; +1.7/+1.5; med -0.06)
+
+4) ¿Las subidas que se desinflan son de resultados o de otra cosa?
+SOBREEXTENSION en día de resultados                        n=  292  5d +0.38% (t -0.0; +0.0/+0.7; med +1.17)  20d +1.58% (t +0.9; +0.8/+2.4; med +2.29)  40d +0.67% (t +0.4; -0.4/+1.8; med +1.22)  60d +1.81% (t +1.4; +2.3/+1.2; med +2.22)
+SOBREEXTENSION sin resultados                              n=  928  5d +3.56% (t +3.5; +2.3/+4.5; med +2.57)  20d +11.15% (t +8.0; +9.1/+12.8; med +7.12)  40d +12.47% (t +6.8; +10.3/+14.5; med +9.40)  60d +15.00% (t +8.0; +12.7/+17.2; med +14.85)
+SPIKE_FADE en día de resultados                            n=  346  5d +0.12% (t -0.9; -0.1/+0.3; med +0.68)  20d +0.47% (t +0.8; +1.3/-0.5; med +1.33)  40d -0.15% (t -0.9; +0.8/-1.3; med +1.04)  60d +0.41% (t -0.4; +3.1/-2.8; med +1.82)
+SPIKE_FADE sin resultados                                  n=  613  5d +1.21% (t +1.1; +0.7/+1.6; med +0.72)  20d +5.09% (t +3.6; +3.5/+6.6; med +2.92)  40d +5.28% (t +3.0; +3.6/+7.1; med +2.85)  60d +6.21% (t +3.0; +5.5/+7.0; med +3.85)
