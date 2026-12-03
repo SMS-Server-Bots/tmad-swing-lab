@@ -1,0 +1,5 @@
+Subida ≥3σ, vol ≥3×, cierre débil            n= 888 | frente a todos -3.27% | frente a valores de igual volatilidad y tamaño -3.16% (t -5.2; año 1 -2.42%, año 2 -3.91%; mediana -1.99%)
+Subida ≥3σ, vol ≥3×, cierre fuerte           n=1540 | frente a todos -0.76% | frente a valores de igual volatilidad y tamaño -0.71% (t -0.7; año 1 -1.15%, año 2 -0.25%; mediana -1.25%)
+Subida ≥3σ, vol ≥3×, todas                   n=2428 | frente a todos -1.68% | frente a valores de igual volatilidad y tamaño -1.61% (t -2.8; año 1 -1.61%, año 2 -1.60%; mediana -1.60%)
+Placebo: subida ≥3σ SIN volumen (≤1,5×)      n=2580 | frente a todos -0.34% | frente a valores de igual volatilidad y tamaño -0.09% (t -0.2; año 1 -0.61%, año 2 +0.44%; mediana +0.20%)
+Bajada ≤−3σ, vol ≥3×, cierre en mínimos (−)  n=2021 | frente a todos -0.66% | frente a valores de igual volatilidad y tamaño -0.49% (t -2.0; año 1 +0.36%, año 2 -1.41%; mediana -0.07%)

@@ -199,15 +199,20 @@ def main():
         except Exception:
             pass
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["fetch", "list", "track", "backfill", "top10", "oi"])
+    ap.add_argument("cmd", choices=["fetch", "list", "track", "backfill", "top10", "oi", "spike"])
     ap.add_argument("--archives", default="data")
     ap.add_argument("--live-db", default=None)
     ap.add_argument("--data-root", default=None, help="Ruta a 03_DATOS en el VPS (lectura)")
     ap.add_argument("--date"); ap.add_argument("--start"); ap.add_argument("--end")
+    ap.add_argument("--massive-dir", default=None, help="Carpeta con los CSV de Massive grouped daily")
     ap.add_argument("--history-cache", default=None, help="Carpeta de caché con la historia completa desde GitHub")
     a = ap.parse_args()
     if a.cmd == "fetch":
         D.fetch_archives(a.archives); return
+    if a.cmd == "spike":
+        from . import spike_fade as SF
+        SF.run(a.massive_dir or os.path.join(os.getcwd(), "massive_daily"), os.path.dirname(os.path.dirname(os.path.abspath(__file__))), OUT)
+        return
     feats, px, intra = _load(a)
     os.makedirs(LEDGER, exist_ok=True)
     if a.cmd == "oi":

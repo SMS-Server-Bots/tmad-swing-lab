@@ -1,0 +1,158 @@
+"""SPIKE_FADE_V1 — subida fuerte con volumen que cierra débil → el valor va peor después (CONGELADO 03/12/2026).
+
+Origen: research/deriva_20261203 (2 años de Massive, 11/2024–11/2026, todo EE. UU.):
+  888 eventos, −3,2 % a 20 sesiones frente a valores de igual volatilidad y tamaño (t −5,2), negativo los dos años
+  (−2,4 % y −3,9 %), mediana −2,0 %. Placebo (misma subida sin volumen): 0. Con cierre fuerte: nada.
+Reglas (no se tocan; un cambio = versión nueva con contador desde cero):
+  Evento el día d: log(cierre/cierre previo) ≥ 3σ (σ diaria de los 60 días previos), volumen ≥ 3× la media de 20 días,
+  cierre por debajo del 70 % del rango del día, precio previo ≥ 5 $, volumen medio en dólares de 20 días ≥ 10 M$.
+  Entrada: cierre de d. Dirección: BAJISTA (corto o puts). Resultado a 20 sesiones:
+  exceso = retorno del valor − media de los valores líquidos del mismo decil de volatilidad y tercio de tamaño.
+  Éxito del evento: exceso < 0. «Cae ≥ 1σ»: el mínimo de los 20 cierres cae al menos 1σ de 20 días.
+Promoción: ≥ 40 eventos PROSPECTIVE cerrados, exceso medio < 0 con t ≤ −2.
+Datos: Massive grouped daily (release massive-grouped-daily de tmad-swing-lab + descarga diaria con MASSIVE_API_KEY).
+"""
+from __future__ import annotations
+
+import glob
+import json
+import os
+import subprocess
+import sys
+
+import numpy as np
+import pandas as pd
+
+VERSION = "SPIKE_FADE_V1"
+FREEZE = "2026-12-03"
+H, Z, VR, CL, MIN_PX, MIN_DV = 20, 3.0, 3.0, 0.7, 5.0, 10e6
+REPO, TAG = "SMS-Server-Bots/tmad-swing-lab", "massive-grouped-daily"
+LEDGER = os.path.join("ledger", "spike_fade.csv")
+
+
+def sync(mdir: str, repo_root: str) -> str:
+    """Trae de GitHub los meses que falten, descarga los días nuevos si hay MASSIVE_API_KEY y sube lo actualizado."""
+    os.makedirs(mdir, exist_ok=True)
+    msg = []
+    try:
+        assets = json.loads(subprocess.check_output(["gh", "api", f"repos/{REPO}/releases/tags/{TAG}"], text=True))["assets"]
+        for a in assets:
+            p = os.path.join(mdir, a["name"])
+            if a["name"].startswith("grouped_daily_") and (not os.path.exists(p) or os.path.getsize(p) < a["size"]):
+                with open(p, "wb") as f:
+                    subprocess.run(["gh", "api", "-H", "Accept: application/octet-stream",
+                                    f"repos/{REPO}/releases/assets/{a['id']}"], stdout=f, check=True)
+                msg.append(f"bajado {a['name']}")
+    except Exception as ex:
+        msg.append(f"GitHub no disponible ({type(ex).__name__})")
+    if os.environ.get("MASSIVE_API_KEY", "").strip():
+        before = {p: os.path.getsize(p) for p in glob.glob(os.path.join(mdir, "grouped_daily_*.csv.gz"))}
+        last = max([os.path.basename(p)[14:21] for p in before] or ["2026-11"])
+        start = f"{last}-01"
+        r = subprocess.run([sys.executable, os.path.join(repo_root, "ops", "massive_grouped_daily_fetch.py"),
+                            "--out", mdir, "--start", start, "--sleep", "12.5"], capture_output=True, text=True, timeout=3600)
+        msg.append("Massive: " + (r.stdout.strip().splitlines() or ["sin salida"])[-1])
+        changed = [p for p in glob.glob(os.path.join(mdir, "grouped_daily_*.csv.gz")) if os.path.getsize(p) != before.get(p)]
+        if changed:
+            u = subprocess.run(["gh", "release", "upload", TAG, *changed, "--repo", REPO, "--clobber"], capture_output=True, text=True)
+            msg.append(f"subidos {len(changed)} meses a GitHub (código {u.returncode})")
+    else:
+        msg.append("SIN MASSIVE_API_KEY: no se descargan días nuevos (la lista se queda en el último día disponible)")
+    return "; ".join(msg)
+
+
+def load(mdir: str, sessions: int = 330) -> pd.DataFrame:
+    files = sorted(glob.glob(os.path.join(mdir, "grouped_daily_*.csv.gz")))[-17:]
+    m = pd.concat([pd.read_csv(f, dtype={"ticker": str}) for f in files], ignore_index=True)
+    m = m[m.ticker.str.fullmatch(r"[A-Z]{1,5}", na=False)].drop_duplicates(["date", "ticker"], keep="last")
+    keep = sorted(m.date.unique())[-sessions:]
+    return m[m.date.isin(keep)]
+
+
+def compute(m: pd.DataFrame):
+    P = {k: m.pivot(index="date", columns="ticker", values=k).sort_index().astype("float32") for k in ("h", "l", "c", "v")}
+    C, Hh, L, V = P["c"], P["h"], P["l"], P["v"]
+    lr = np.log(C).diff()
+    sig = lr.rolling(60, min_periods=60).std().shift(1)
+    dv = (C * V).rolling(20, min_periods=20).mean().shift(1)
+    vr = V / V.rolling(20, min_periods=20).mean().shift(1)
+    liq = (C.shift(1) >= MIN_PX) & (dv >= MIN_DV) & sig.notna()
+    cl = ((C - L) / (Hh - L)).where(Hh > L, 0.5)
+    ev = ((lr / sig) >= Z) & (vr >= VR) & (cl < CL) & liq
+    sd = sig.where(liq).rank(axis=1, pct=True).mul(10).clip(upper=9.999).apply(np.floor)
+    dd = dv.where(liq).rank(axis=1, pct=True).mul(3).clip(upper=2.999).apply(np.floor)
+    key = sd * 3 + dd
+    return C, sig, liq, lr, vr, cl, ev, key
+
+
+def evaluate(C, sig, liq, lr, vr, cl, ev, key) -> pd.DataFrame:
+    dates = list(C.index); n = len(dates)
+    st = ev.stack(); st = st[st]
+    f20 = C.shift(-H) / C - 1
+    rows = []
+    for d, t in st.index:
+        i = dates.index(d)
+        r = dict(version=VERSION, date=d, ticker=t, close=float(C.at[d, t]), day_pct=float(np.expm1(lr.at[d, t]) * 100),
+                 day_sigma=float(lr.at[d, t] / sig.at[d, t]), vol_x=float(vr.at[d, t]), close_loc=float(cl.at[d, t]),
+                 mode="PROSPECTIVE" if d > FREEZE else "HISTORICAL", status="ABIERTO", ret20=np.nan, excess20=np.nan,
+                 fell_1sigma=np.nan, sessions=min(H, n - 1 - i))
+        if i + H < n and np.isfinite(C[t].iloc[i + H]):
+            k = key.at[d, t]
+            peers = (key.loc[d] == k) & liq.loc[d]
+            ref = f20.loc[d][peers].clip(-0.8, 3).mean()
+            r20 = float(C[t].iloc[i + H] / C.at[d, t] - 1)
+            path = C[t].iloc[i:i + H + 1].values / C.at[d, t] - 1
+            r.update(status="CERRADO", ret20=r20, excess20=float(np.clip(r20, -0.8, 3) - ref),
+                     fell_1sigma=float(np.nanmin(path) <= -sig.at[d, t] * np.sqrt(H)))
+        else:
+            r["ret_now"] = float(C[t].iloc[-1] / C.at[d, t] - 1) if np.isfinite(C[t].iloc[-1]) else np.nan
+        rows.append(r)
+    return pd.DataFrame(rows).sort_values("date")
+
+
+def nw_t(x: np.ndarray, lag: int) -> float:
+    x = np.asarray(x, float); x = x[np.isfinite(x)]; n = len(x)
+    if n < 3: return np.nan
+    e = x - x.mean(); v = (e @ e) / n
+    for k in range(1, min(lag, n - 1) + 1):
+        v += 2 * (1 - k / (lag + 1)) * (e[k:] @ e[:-k]) / n
+    return x.mean() / np.sqrt(v / n) if v > 0 else np.nan
+
+
+def markdown(R: pd.DataFrame, last_day: str, note: str) -> tuple[str, str]:
+    t = R[R.date == last_day].sort_values("day_sigma", ascending=False)
+    lines = [f"# {VERSION} — subidas con volumen que cierran débil, día {last_day} (PAPEL, lectura BAJISTA a 20 sesiones)", "",
+             f"Subida ≥ 3σ, volumen ≥ 3×, cierre por debajo del 70 % del rango, líquidos. Datos: {note}", "",
+             "| Ticker | Cierre | Día | σ | Volumen | Cierre en el rango |", "|---|---:|---:|---:|---:|---:|"]
+    lines += [f"| {r.ticker} | {r.close:.2f} | {r.day_pct:+.1f} % | {r.day_sigma:.1f} | {r.vol_x:.1f}× | {r.close_loc*100:.0f} % |"
+              for r in t.itertuples()] or ["| — | | | | | |"]
+    op = R[R.status == "ABIERTO"].sort_values("date", ascending=False)
+    lines += ["", f"Abiertos: {len(op)} (los 15 más recientes; «ahora» = retorno desde la entrada)", "",
+              "| Señal | Ticker | Entrada | Ahora |", "|---|---|---:|---:|"]
+    lines += [f"| {r.date} | {r.ticker} | {r.close:.2f} | {r.ret_now*100:+.1f} % |" for r in op.head(15).itertuples()] or ["| — | | | |"]
+    sb = [f"## Marcador {VERSION} (papel; éxito = exceso < 0)", "",
+          "| Modo | Cerrados | Exceso medio 20 ses. | t | Aciertos | Cae ≥ 1σ | Abiertos |", "|---|---:|---:|---:|---:|---:|---:|"]
+    for mode in ("PROSPECTIVE", "HISTORICAL"):
+        c = R[(R["mode"] == mode) & (R.status == "CERRADO")]
+        w = c.assign(wk=pd.to_datetime(c.date).dt.to_period("W")).groupby("wk").excess20.mean() if len(c) else pd.Series(dtype=float)
+        sb.append(f"| {mode} | {len(c)} | {c.excess20.mean()*100:+.2f} % | {nw_t(w.values, 4):+.1f} | "
+                  f"{(c.excess20 < 0).mean()*100:.0f} % | {c.fell_1sigma.mean()*100:.0f} % | {int(((R['mode'] == mode) & (R.status == 'ABIERTO')).sum())} |"
+                  if len(c) else f"| {mode} | 0 | — | — | — | — | {int(((R['mode'] == mode) & (R.status == 'ABIERTO')).sum())} |")
+    sb += ["", "Promoción: ≥ 40 PROSPECTIVE cerrados con exceso medio < 0 y t ≤ −2."]
+    return "\n".join(lines), "\n".join(sb)
+
+
+def run(mdir: str, repo_root: str, out_dir: str = "out") -> None:
+    note = sync(mdir, repo_root)
+    print(f"{VERSION}: {note}")
+    m = load(mdir)
+    if m.empty:
+        print(f"{VERSION}: sin datos"); return
+    R = evaluate(*compute(m))
+    os.makedirs("ledger", exist_ok=True); os.makedirs(out_dir, exist_ok=True)
+    R.to_csv(LEDGER, index=False)
+    last_day = m.date.max()
+    md, sb = markdown(R, last_day, f"último día {last_day}; {note}")
+    open(os.path.join(out_dir, "spike_fade.md"), "w", encoding="utf-8-sig").write(md)
+    open(os.path.join(out_dir, "spike_fade_scoreboard.md"), "w", encoding="utf-8-sig").write(sb)
+    print(f"{VERSION}: {len(R)} eventos en los datos cargados, {int((R.date == last_day).sum())} el {last_day}")

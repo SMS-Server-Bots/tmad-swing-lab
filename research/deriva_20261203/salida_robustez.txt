@@ -1,0 +1,24 @@
+
+== SUBIDA con cierre débil → luego cae (exceso a favor del movimiento inicial; negativo = se da la vuelta) ==
+  todas            n= 959 | 5d -0.71% (t -1.0; mediana -0.29%) | 20d -4.70% (t -5.3; mediana -2.12%) | 20d sin 2 % extremos -4.23% (t -5.8; mediana -2.05%)
+  dic24–nov25      n= 452 | 5d +0.17% (t +0.1; mediana +0.18%) | 20d -3.43% (t -2.9; mediana -1.78%) | 20d sin 2 % extremos -3.46% (t -3.4; mediana -1.75%)
+  dic25–nov26      n= 507 | 5d -1.44% (t -1.6; mediana -0.64%) | 20d -5.97% (t -5.4; mediana -2.47%) | 20d sin 2 % extremos -4.95% (t -5.1; mediana -2.23%)
+  10–30 M$/día     n= 360 | 5d -2.17% (t -1.5; mediana -1.01%) | 20d -9.01% (t -4.6; mediana -3.90%) | 20d sin 2 % extremos -9.38% (t -7.4; mediana -3.87%)
+  30–150 M$/día    n= 407 | 5d -0.66% (t -0.8; mediana -0.15%) | 20d -3.77% (t -3.1; mediana -1.66%) | 20d sin 2 % extremos -2.94% (t -2.7; mediana -1.61%)
+  >150 M$/día      n= 192 | 5d +1.16% (t +1.6; mediana +0.73%) | 20d +0.88% (t +0.7; mediana +0.02%) | 20d sin 2 % extremos -0.56% (t -0.5; mediana -0.47%)
+
+== SUBIDA, todas (exceso a favor del movimiento inicial; negativo = se da la vuelta) ==
+  todas            n=2617 | 5d -0.49% (t -0.9; mediana -0.62%) | 20d -2.19% (t -2.6; mediana -1.75%) | 20d sin 2 % extremos -2.79% (t -5.3; mediana -1.74%)
+  dic24–nov25      n=1246 | 5d -1.12% (t -2.1; mediana -0.40%) | 20d -1.87% (t -1.6; mediana -1.42%) | 20d sin 2 % extremos -2.73% (t -3.5; mediana -1.43%)
+  dic25–nov26      n=1371 | 5d +0.19% (t +0.2; mediana -0.78%) | 20d -2.50% (t -2.1; mediana -2.19%) | 20d sin 2 % extremos -2.93% (t -4.4; mediana -2.10%)
+  10–30 M$/día     n= 975 | 5d -0.07% (t -0.1; mediana -0.38%) | 20d -2.14% (t -1.3; mediana -2.07%) | 20d sin 2 % extremos -4.76% (t -6.1; mediana -2.11%)
+  30–150 M$/día    n=1092 | 5d -1.07% (t -1.7; mediana -0.98%) | 20d -2.39% (t -2.0; mediana -1.95%) | 20d sin 2 % extremos -2.12% (t -2.3; mediana -1.91%)
+  >150 M$/día      n= 550 | 5d +0.34% (t +0.4; mediana -0.40%) | 20d -1.70% (t -1.6; mediana -1.09%) | 20d sin 2 % extremos -2.77% (t -3.1; mediana -1.27%)
+
+== BAJADA con cierre en mínimos → sigue cayendo (exceso a favor del movimiento inicial; negativo = se da la vuelta) ==
+  todas            n=2315 | 5d +1.63% (t +3.6; mediana -0.43%) | 20d +2.10% (t +2.0; mediana +0.12%) | 20d sin 2 % extremos +1.07% (t +2.2; mediana +0.00%)
+  dic24–nov25      n=1049 | 5d +1.09% (t +2.0; mediana -0.44%) | 20d -0.20% (t -0.2; mediana -0.37%) | 20d sin 2 % extremos +0.91% (t +1.3; mediana -0.39%)
+  dic25–nov26      n=1266 | 5d +2.12% (t +3.2; mediana -0.41%) | 20d +4.18% (t +3.1; mediana +0.72%) | 20d sin 2 % extremos +2.99% (t +2.1; mediana +0.42%)
+  10–30 M$/día     n= 741 | 5d +2.91% (t +2.8; mediana +0.51%) | 20d +2.22% (t +1.3; mediana +1.40%) | 20d sin 2 % extremos +2.40% (t +2.3; mediana +1.28%)
+  30–150 M$/día    n= 945 | 5d +0.68% (t +0.8; mediana -0.54%) | 20d +0.85% (t +0.6; mediana -0.07%) | 20d sin 2 % extremos -1.18% (t -1.4; mediana -0.13%)
+  >150 M$/día      n= 629 | 5d -0.31% (t -0.8; mediana -1.17%) | 20d -1.40% (t -1.9; mediana -0.93%) | 20d sin 2 % extremos -0.45% (t -0.6; mediana -0.77%)

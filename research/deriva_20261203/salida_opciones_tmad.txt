@@ -1,0 +1,23 @@
+Subida con cierre débil (n 959): cae ≥ 1σ en 20 cierres 26% (base 21%); en 60 cierres 22% (base 20%)
+
+Subidas ≥ 3σ con volumen desde el 30/07: 418 (30% en el universo TMAD)
+
+Todas las subidas:
+  en universo TMAD                         n= 124  20d -3.33% (t -2.2, mediana -2.65%)
+  fuera de TMAD                            n= 294  20d -4.35% (t -3.9, mediana -1.58%)
+  TMAD y CALL SURGE (z ≥ 2)                n=  12  20d -6.03% (t -2.5, mediana -0.25%)
+  TMAD sin CALL SURGE                      n= 112  20d -3.07% (t -1.9, mediana -2.72%)
+  TMAD y GEX < 0                           n=   3  20d -4.41% (t +nan, mediana -4.41%)
+  TMAD y GEX ≥ 0                           n= 121  20d -3.30% (t -2.2, mediana -1.82%)
+  TMAD momentum alto                       n=  62  20d -4.18% (t -1.8, mediana -4.74%)
+  TMAD momentum bajo                       n=  62  20d -2.42% (t -2.7, mediana -0.56%)
+
+Solo cierre débil:
+  en universo TMAD                         n=  47  20d -4.18% (t -2.2, mediana -3.82%)
+  fuera de TMAD                            n= 115  20d -6.92% (t -3.6, mediana -1.71%)
+  TMAD y CALL SURGE (z ≥ 2)                n=   8  20d -13.67% (t +nan, mediana -15.08%)
+  TMAD sin CALL SURGE                      n=  39  20d -2.77% (t -1.9, mediana -3.32%)
+  TMAD y GEX < 0                           n=   1  20d -3.32% (t +nan, mediana -3.32%)
+  TMAD y GEX ≥ 0                           n=  46  20d -4.21% (t -2.2, mediana -4.33%)
+  TMAD momentum alto                       n=  23  20d -3.71% (t -2.2, mediana -4.95%)
+  TMAD momentum bajo                       n=  24  20d -4.68% (t -1.4, mediana -3.82%)
