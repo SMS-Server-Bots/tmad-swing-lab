@@ -26,6 +26,17 @@ H = 20
 LEDGER = os.path.join("ledger", "rebote_calls.csv")
 
 
+def signals_call_fade(eod: pd.DataFrame) -> pd.DataFrame:
+    """CALL_FADE_V1 (congelado 03/12/2026, research/combinatoria_20261203): volumen de calls OTM hundido
+    (otm_call_volume_z ≤ −2) → el valor va peor a 20 sesiones. Estudio (universo TMAD, valores líquidos): −0,8 % en
+    descubrimiento (22/07–25/09) y −2,2 % en confirmación (28/09–22/10), negativo en 3 de 4 meses. Lectura BAJISTA."""
+    e = eod[["ticker", "trade_date", "momentum_score", "otm_call_volume_z", "current_price"]].copy()
+    for c in ("momentum_score", "otm_call_volume_z", "current_price"):
+        e[c] = pd.to_numeric(e[c], errors="coerce")
+    e = e.drop_duplicates(["ticker", "trade_date"])
+    return e[e.otm_call_volume_z <= -2].copy()
+
+
 def signals(eod: pd.DataFrame) -> pd.DataFrame:
     e = eod[["ticker", "trade_date", "momentum_score", "otm_call_volume_z", "current_price"]].copy()
     for c in ("momentum_score", "otm_call_volume_z", "current_price"):
@@ -35,7 +46,7 @@ def signals(eod: pd.DataFrame) -> pd.DataFrame:
     return e[(e.mom_q <= 0.10) & (e.otm_call_volume_z >= 2)].copy()
 
 
-def evaluate(S: pd.DataFrame, m: pd.DataFrame) -> pd.DataFrame:
+def evaluate(S: pd.DataFrame, m: pd.DataFrame, version: str = VERSION) -> pd.DataFrame:
     P = {k: m.pivot(index="date", columns="ticker", values=k).sort_index().astype("float32") for k in ("o", "c", "v")}
     O, C, V = P["o"], P["c"], P["v"]
     sig = np.log(C).diff().rolling(60, min_periods=60).std().shift(1)
@@ -49,7 +60,7 @@ def evaluate(S: pd.DataFrame, m: pd.DataFrame) -> pd.DataFrame:
     for r in S.itertuples():
         d = r.trade_date
         nxt = [x for x in dates if x > d]
-        row = dict(version=VERSION, date=d, ticker=r.ticker, momentum=r.momentum_score, call_z=r.otm_call_volume_z,
+        row = dict(version=version, date=d, ticker=r.ticker, momentum=r.momentum_score, call_z=r.otm_call_volume_z,
                    scanner_price=r.current_price, mode="PROSPECTIVE" if d > FREEZE else "HISTORICAL", status="PENDIENTE",
                    entry=np.nan, ret20=np.nan, excess20=np.nan)
         known = d in liq.index
@@ -111,6 +122,25 @@ def run(eod: pd.DataFrame, mdir: str, out_dir: str = "out") -> None:
         else:
             sb.append(f"| {mode} | 0 | — | — | — | — | {op_n} |")
     sb += ["", "Promoción: ≥ 40 PROSPECTIVE cerrados con exceso medio > 0 y t ≥ 2."]
+    # CALL_FADE_V1 (bajista)
+    F = evaluate(signals_call_fade(eod), m, version="CALL_FADE_V1")
+    F = F[F.status != "EXCLUIDO"]
+    F.to_csv(os.path.join("ledger", "call_fade.csv"), index=False)
+    tf = F[F.date == last]
+    md += ["", "---", "", f"# CALL_FADE_V1 — interés por las calls hundido (call z ≤ −2), señal {last} (PAPEL, lectura BAJISTA a 20 sesiones)", "",
+           f"{len(tf)} valores hoy. Uso práctico: no comprar calls en ellos. Lista completa en ledger/call_fade.csv. {note}"]
+    sb += ["", "## Marcador CALL_FADE_V1 (papel; éxito = exceso < 0)", "",
+           "| Modo | Cerrados | Exceso medio 20 ses. | t | Mediana | Aciertos | Abiertos |", "|---|---:|---:|---:|---:|---:|---:|"]
+    for mode in ("PROSPECTIVE", "HISTORICAL"):
+        c = F[(F["mode"] == mode) & (F.status == "CERRADO")]
+        op_n = int(((F["mode"] == mode) & (F.status == "ABIERTO")).sum())
+        if len(c):
+            w = c.assign(wk=pd.to_datetime(c.date).dt.to_period("W")).groupby("wk").excess20.mean()
+            sb.append(f"| {mode} | {len(c)} | {c.excess20.mean()*100:+.2f} % | {nw_t(w.values, 4):+.1f} | "
+                      f"{c.excess20.median()*100:+.2f} % | {(c.excess20 < 0).mean()*100:.0f} % | {op_n} |")
+        else:
+            sb.append(f"| {mode} | 0 | — | — | — | — | {op_n} |")
+    sb += ["", "Promoción: ≥ 200 PROSPECTIVE cerrados (señal frecuente) con exceso medio < 0 y t ≤ −2."]
     open(os.path.join(out_dir, "rebote_calls.md"), "w", encoding="utf-8-sig").write("\n".join(md))
     open(os.path.join(out_dir, "rebote_calls_scoreboard.md"), "w", encoding="utf-8-sig").write("\n".join(sb))
-    print(f"{VERSION}: {len(R)} señales, {len(t)} el {last}")
+    print(f"{VERSION}: {len(R)} señales, {len(t)} el {last} | CALL_FADE_V1: {len(F)} señales, {len(tf)} el {last}")

@@ -1,0 +1,12 @@
+CALL FADE (z ≤ −2)                            5d desc -0.01% (med -0.38, n 1118)  5d conf -0.34% (med -0.60, n 851)  20d desc -0.83% (med -0.85, n 1116)  20d conf -2.17% (med -2.52, n 529)
+CALL z entre −2 y −1                          5d desc +nan% (med +nan, n 0)  5d conf +nan% (med +nan, n 0)  20d desc +nan% (med +nan, n 0)  20d conf +nan% (med +nan, n 0)
+call z ≤ −1,5                                 5d desc +0.08% (med -0.22, n 2609)  5d conf -0.44% (med -0.55, n 1957)  20d desc -0.04% (med -0.65, n 2604)  20d conf -2.56% (med -2.56, n 1229)
+call z ≤ −2,5                                 5d desc -0.28% (med -0.53, n 523)  5d conf -0.47% (med -0.60, n 407)  20d desc -1.50% (med -1.26, n 521)  20d conf -1.31% (med -2.14, n 251)
+CALL FADE sin PUT FADE                        5d desc +0.03% (med -0.31, n 1080)  5d conf -0.35% (med -0.55, n 788)  20d desc -0.75% (med -0.79, n 1079)  20d conf -2.37% (med -2.57, n 504)
+PUT FADE (control)                            5d desc -0.62% (med -0.65, n 808)  5d conf +0.08% (med +0.32, n 636)  20d desc +0.01% (med -0.65, n 805)  20d conf -0.95% (med -1.84, n 435)
+CALL FADE + CORE ↑                            5d desc -0.72% (med -0.42, n 207)  5d conf -0.31% (med +0.19, n 141)  20d desc -0.35% (med +0.06, n 207)  20d conf -5.72% (med -6.13, n 98)
+CALL FADE + CORE ↓                            5d desc -0.18% (med -0.61, n 515)  5d conf -0.11% (med -0.73, n 502)  20d desc -1.96% (med -2.09, n 514)  20d conf -0.65% (med -1.26, n 298)
+
+CALL FADE por mes (20 ses.): {'2026-07': {'size': 153, 'mean': -1.29}, '2026-08': {'size': 582, 'mean': -0.04}, '2026-09': {'size': 409, 'mean': -1.55}, '2026-10': {'size': 501, 'mean': -2.44}}
+Frecuencia: 3.3 % de los valor-días TMAD; tickers distintos 775
+Los más frecuentes: {'SBLK': 8, 'SEDG': 8, 'CARR': 8, 'CG': 8, 'UAA': 8, 'FLNC': 8, 'NEXT': 7, 'QURE': 7, 'XLB': 7, 'COP': 7, 'UUP': 7, 'VALE': 7}
