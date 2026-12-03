@@ -70,53 +70,113 @@ def sync(cache_dir: str, verbose: bool = True) -> None:
     os.makedirs(cache_dir, exist_ok=True)
     eod_db, intra_db = os.path.join(cache_dir, "eod.sqlite"), os.path.join(cache_dir, "intra.sqlite")
     e_con, i_con = sqlite3.connect(eod_db), sqlite3.connect(intra_db)
+    o_con = sqlite3.connect(os.path.join(cache_dir, "oi.sqlite"))
     done = {**_done(e_con), **_done(i_con)}
+    done_oi = _done(o_con)
     try:
         assets = _archive_assets()
     except Exception as ex:  # sin red o sin gh: se sigue con lo que haya
         print(f"HISTORIA: no se pudo listar GitHub ({type(ex).__name__}); se usa la caché existente")
         return
-    todo = [a for a in assets if done.get((a["kind"], a["key"])) != a["name"]]
+    todo = []
+    for a in assets:
+        need_main = done.get((a["kind"], a["key"])) != a["name"]
+        need_oi = a["kind"] == "intraday" and done_oi.get(("oi", a["key"])) != a["name"]
+        if need_main or need_oi:
+            todo.append((a, need_main, need_oi))
     if verbose:
         print(f"HISTORIA: {len(assets)} archivos en GitHub, {len(todo)} por descargar")
-    for a in todo:
+    for a, need_main, need_oi in todo:
         with tempfile.TemporaryDirectory() as td:
             zp = os.path.join(td, "z.zip")
             try:
                 _download(a["id"], zp)
                 zf = zipfile.ZipFile(zp)
-                prefix = "scanner_" if a["kind"] == "week" else "scanner_intraday"
-                names = [n for n in zf.namelist() if os.path.basename(n).startswith(prefix) and n.endswith(".sqlite")]
-                if a["kind"] == "week":
-                    names = [n for n in names if not os.path.basename(n).startswith("scanner_intraday")]
-                if not names:
-                    raise RuntimeError("sin base del Scanner")
-                zf.extract(names[0], td)
-                src = sqlite3.connect(os.path.join(td, names[0]))
-                if a["kind"] == "week":
-                    df = pd.read_sql(CANON_Q, src)
-                    df = df.loc[:, ~df.columns.duplicated()].drop(columns=["id"], errors="ignore")
-                    con, table = e_con, "snap"
-                    if len(df):
-                        existing = {r[1] for r in con.execute("pragma table_info(snap)")} if con.execute(
-                            "select 1 from sqlite_master where name='snap'").fetchone() else None
-                        if existing is not None:
-                            for c in set(df.columns) - existing:
-                                con.execute(f'alter table snap add column "{c}"')
-                            con.execute(f"delete from snap where trade_date in ({','.join('?' * df.trade_date.nunique())})",
-                                        tuple(df.trade_date.unique()))
-                else:
-                    df = pd.read_sql("select ticker, captured_at_utc, current_price from scanner_snapshots", src)
-                    con, table = i_con, "px"          # duplicados (resubidas) se quitan al leer
-                src.close()
-                df.to_sql(table, con, if_exists="append", index=False)
-                con.execute("insert or replace into done values (?,?,?)", (a["kind"], a["key"], a["name"]))
-                con.commit()
-                if verbose:
-                    print(f"HISTORIA: {a['name']} → {len(df)} filas")
             except Exception as ex:
-                print(f"HISTORIA: fallo en {a['name']}: {type(ex).__name__}: {str(ex)[:120]}")
-    e_con.close(); i_con.close()
+                print(f"HISTORIA: fallo al descargar {a['name']}: {type(ex).__name__}: {str(ex)[:120]}")
+                continue
+            if need_main:
+                try:
+                    n = _main_part(a, zf, td, e_con, i_con)
+                    if verbose:
+                        print(f"HISTORIA: {a['name']} → {n} filas")
+                except Exception as ex:
+                    print(f"HISTORIA: fallo en {a['name']}: {type(ex).__name__}: {str(ex)[:120]}")
+            if need_oi:
+                try:
+                    n = _oi_part(a, zf, td, o_con)
+                    if verbose:
+                        print(f"HISTORIA: OI {a['key']} → {n} filas")
+                except Exception as ex:
+                    print(f"HISTORIA: fallo OI en {a['name']}: {type(ex).__name__}: {str(ex)[:120]}")
+    e_con.close(); i_con.close(); o_con.close()
+
+
+def _main_part(a, zf, td, e_con, i_con) -> int:
+    prefix = "scanner_" if a["kind"] == "week" else "scanner_intraday"
+    names = [n for n in zf.namelist() if os.path.basename(n).startswith(prefix) and n.endswith(".sqlite")]
+    if a["kind"] == "week":
+        names = [n for n in names if not os.path.basename(n).startswith("scanner_intraday")]
+    if not names:
+        raise RuntimeError("sin base del Scanner")
+    zf.extract(names[0], td)
+    src = sqlite3.connect(os.path.join(td, names[0]))
+    if a["kind"] == "week":
+        df = pd.read_sql(CANON_Q, src)
+        df = df.loc[:, ~df.columns.duplicated()].drop(columns=["id"], errors="ignore")
+        con, table = e_con, "snap"
+        if len(df):
+            existing = {r[1] for r in con.execute("pragma table_info(snap)")} if con.execute(
+                "select 1 from sqlite_master where name='snap'").fetchone() else None
+            if existing is not None:
+                for c in set(df.columns) - existing:
+                    con.execute(f'alter table snap add column "{c}"')
+                con.execute(f"delete from snap where trade_date in ({','.join('?' * df.trade_date.nunique())})",
+                            tuple(df.trade_date.unique()))
+    else:
+        df = pd.read_sql("select ticker, captured_at_utc, current_price from scanner_snapshots", src)
+        con, table = i_con, "px"          # duplicados (resubidas) se quitan al leer
+    src.close()
+    df.to_sql(table, con, if_exists="append", index=False)
+    con.execute("insert or replace into done values (?,?,?)", (a["kind"], a["key"], a["name"]))
+    con.commit()
+    return len(df)
+
+
+def _oi_part(a, zf, td, con) -> int:
+    """OI por strike de la PRIMERA foto GEX de cada valor en el día (el OI no cambia durante la sesión)."""
+    names = [n for n in zf.namelist() if os.path.basename(n).startswith("gex_intraday") and n.endswith(".sqlite")]
+    if not names:
+        raise RuntimeError("sin base GEX")
+    zf.extract(names[0], td)
+    src = sqlite3.connect(os.path.join(td, names[0]))
+    src.execute("create temp table k as select ticker, min(captured_at_utc) t from gex_levels group by ticker")
+    df = pd.read_sql("select ticker, captured_at_utc, current_price, strike, call_oi, put_oi from gex_levels "
+                     "where (ticker, captured_at_utc) in (select ticker, t from k)", src)
+    src.close()
+    for c in ("current_price", "strike", "call_oi", "put_oi"):
+        df[c] = pd.to_numeric(df[c], errors="coerce")
+    df = df[(df.call_oi.fillna(0) > 0) | (df.put_oi.fillna(0) > 0)]
+    df["day"] = a["key"]
+    if con.execute("select 1 from sqlite_master where name='lv'").fetchone():
+        con.execute("delete from lv where day=?", (a["key"],))
+    df.to_sql("lv", con, if_exists="append", index=False)
+    con.execute("insert or replace into done values (?,?,?)", ("oi", a["key"], a["name"]))
+    con.commit()
+    return len(df)
+
+
+def load_oi(cache_dir: str) -> pd.DataFrame:
+    p = os.path.join(cache_dir, "oi.sqlite")
+    if not os.path.exists(p):
+        return pd.DataFrame()
+    con = sqlite3.connect(p)
+    try:
+        if not con.execute("select 1 from sqlite_master where name='lv'").fetchone():
+            return pd.DataFrame()
+        return pd.read_sql("select ticker, day, captured_at_utc, current_price, strike, call_oi, put_oi from lv", con)
+    finally:
+        con.close()
 
 
 def load(cache_dir: str) -> tuple[pd.DataFrame, pd.DataFrame]:

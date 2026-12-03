@@ -199,7 +199,7 @@ def main():
         except Exception:
             pass
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["fetch", "list", "track", "backfill", "top10"])
+    ap.add_argument("cmd", choices=["fetch", "list", "track", "backfill", "top10", "oi"])
     ap.add_argument("--archives", default="data")
     ap.add_argument("--live-db", default=None)
     ap.add_argument("--data-root", default=None, help="Ruta a 03_DATOS en el VPS (lectura)")
@@ -210,6 +210,12 @@ def main():
         D.fetch_archives(a.archives); return
     feats, px, intra = _load(a)
     os.makedirs(LEDGER, exist_ok=True)
+    if a.cmd == "oi":
+        from . import history as HIST, oi_track as OIT
+        if not a.history_cache:
+            raise SystemExit("oi necesita --history-cache")
+        OIT.run(HIST.load_oi(a.history_cache), px, OUT)
+        return
     if a.cmd == "top10":
         os.makedirs(OUT, exist_ok=True)
         T10.run(feats, px, OUT, a.date)
