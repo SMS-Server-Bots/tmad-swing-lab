@@ -1,0 +1,11 @@
+valor-días con día anterior: 24,991; valores por día (mediana) 274
+LARGO 57+ días   CALL:  301 eventos | 20 cierres: se mueve 17% (n 84, base 19%) | 40 cierres: 17% (n 47, base 17%)
+LARGO 57+ días   PUT:  371 eventos | 20 cierres: se mueve 23% (n 113, base 35%) | 40 cierres: 32% (n 60, base 40%)
+MEDIO 8–56 días  CALL: 1621 eventos | 20 cierres: se mueve 23% (n 479, base 19%) | 40 cierres: 19% (n 179, base 17%)
+MEDIO 8–56 días  PUT: 1524 eventos | 20 cierres: se mueve 33% (n 459, base 38%) | 40 cierres: 32% (n 190, base 44%)
+
+Control: base restringida a valores comparables
+LARGO 57+   CALL: eventos 17% (n 84) | base líquidos 21% | base tercio alto de OI 20%
+LARGO 57+   PUT: eventos 23% (n 113) | base líquidos 32% | base tercio alto de OI 32%
+MEDIO 8–56  CALL: eventos 23% (n 479) | base líquidos 22% | base tercio alto de OI 19%
+MEDIO 8–56  PUT: eventos 33% (n 459) | base líquidos 33% | base tercio alto de OI 33%
