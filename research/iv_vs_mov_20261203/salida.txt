@@ -1,0 +1,50 @@
+IV: 9,828 valor-días, 12 sesiones (2026-11-10 → 2026-11-25); con iv90 49%
+filas con resultado: 6,758, 12 sesiones de entrada
+
+Ordenan el movimiento real a 5 cierres (correlación de rango media por día): modelo 0.75 | vol20 0.69 | IV 30d 0.78
+Realizado / IV (mediana): 0.91
+
+== Deciles por modelo/IV (0 = opciones caras para lo previsto, 9 = baratas) ==
+       n  real/IV   pl30   pl90
+dec                            
+0    680    0.695 -0.041 -0.012
+1    675    0.890 -0.023 -0.011
+2    675    0.931 -0.015 -0.012
+3    676    0.928 -0.013 -0.011
+4    675    0.936  0.001 -0.008
+5    673    0.923 -0.013 -0.007
+6    675    0.949 -0.006  0.000
+7    676    0.926 -0.011 -0.005
+8    674    0.905 -0.028 -0.014
+9    679    0.958 -0.011 -0.009
+   Decil 9 − resto, P&L medio straddle 30d por día: +1.4 pts (días a favor 58% de 12)
+
+== Deciles por vol20/IV (0 = opciones caras para lo previsto, 9 = baratas) ==
+       n  real/IV   pl30   pl90
+dec                            
+0.0  644    0.705 -0.041 -0.003
+1.0  638    0.876 -0.018 -0.011
+2.0  640    0.947 -0.005 -0.003
+3.0  635    0.930 -0.011 -0.007
+4.0  641    0.903 -0.026 -0.012
+5.0  636    0.903 -0.016 -0.007
+6.0  635    0.966 -0.022 -0.012
+7.0  640    0.921 -0.007 -0.009
+8.0  638    0.931 -0.006 -0.010
+9.0  644    0.949 -0.006 -0.010
+   Decil 9 − resto, P&L medio straddle 30d por día: +2.6 pts (días a favor 75% de 12)
+
+== Deciles por modelo−vol20 (sorpresa) (0 = opciones caras para lo previsto, 9 = baratas) ==
+       n  real/IV   pl30   pl90
+dec                            
+0.0  644    0.905 -0.016 -0.014
+1.0  638    0.927 -0.013 -0.016
+2.0  640    0.912 -0.009 -0.010
+3.0  635    0.911 -0.020 -0.010
+4.0  641    0.917 -0.019 -0.011
+5.0  636    0.905 -0.011 -0.004
+6.0  635    0.899 -0.015 -0.007
+7.0  640    0.917 -0.019 -0.007
+8.0  638    0.929 -0.011 -0.001
+9.0  644    0.873 -0.019 -0.002
+   Decil 9 − resto, P&L medio straddle 30d por día: -0.1 pts (días a favor 33% de 12)
