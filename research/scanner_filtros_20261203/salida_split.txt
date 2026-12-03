@@ -1,0 +1,7 @@
+Misma ventana 22/07–20/11/2026 (signo + = cae más que sus pares, lectura bajista correcta):
+SPIKE_FADE, universo TMAD                                  n=   51  5d +0.77% (t +0.5; +nan/+0.8; med +0.70)  20d +4.27% (t +1.9; +nan/+4.3; med +4.80)  40d —  60d —
+SPIKE_FADE, fuera de TMAD                                  n=  130  5d +2.14% (t +2.4; +nan/+2.1; med +0.23)  20d +7.66% (t +3.6; +nan/+7.7; med +1.40)  40d +10.91% (t +3.9; +nan/+10.9; med +3.36)  60d +7.68% (t +4.4; +nan/+7.7; med +1.77)
+DEBILIDAD hundidos, universo TMAD                          n=   37  5d -2.17% (t -1.1; +nan/-2.2; med -0.35)  20d —  40d —  60d —
+DEBILIDAD hundidos, fuera de TMAD                          n=   87  5d +0.40% (t +1.3; +nan/+0.4; med -0.51)  20d +5.68% (t +1.2; +nan/+5.7; med +0.94)  40d +9.69% (t +1.7; +nan/+9.7; med +0.88)  60d —
+DEBILIDAD fuertes, universo TMAD                           n=  115  5d -2.22% (t -1.2; +nan/-2.2; med -0.99)  20d -4.40% (t -0.6; +nan/-4.4; med -1.66)  40d -2.08% (t -0.0; +nan/-2.1; med -2.36)  60d +1.68% (t +2.0; +nan/+1.7; med +7.15)
+DEBILIDAD fuertes, fuera de TMAD                           n=  306  5d +1.76% (t +3.1; +nan/+1.8; med +0.53)  20d +3.86% (t +2.7; +nan/+3.9; med +0.91)  40d +3.62% (t +5.8; +nan/+3.6; med +3.30)  60d +3.94% (t +4.4; +nan/+3.9; med +4.26)

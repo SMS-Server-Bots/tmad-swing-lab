@@ -1,0 +1,21 @@
+S1 debilidad con volumen en el universo TMAD (signo + = cae más que sus pares)
+  todos                                                    n=  203  5d -1.47% (t -3.3; +nan/-1.5; med -0.58)  20d -2.04% (t -1.4; +nan/-2.0; med +0.30)  40d -1.97% (t -0.4; +nan/-2.0; med -0.82)  60d +2.16% (t +2.1; +nan/+2.2; med +6.53)
+  a) con CALL SURGE (z ≥ 2)                                n=   35  5d -1.08% (t -1.2; +nan/-1.1; med -0.44)  20d —  40d —  60d —
+     sin CALL SURGE (z < 2)                                n=  160  5d -1.34% (t -2.6; +nan/-1.3; med -0.56)  20d -2.47% (t -1.3; +nan/-2.5; med +1.35)  40d -2.23% (t -0.0; +nan/-2.2; med -0.35)  60d +3.24% (t +2.7; +nan/+3.2; med +7.79)
+  b) option_signal bajista                                 n=   86  5d -1.28% (t -1.1; +nan/-1.3; med -0.63)  20d +1.53% (t -0.6; +nan/+1.5; med +3.19)  40d -2.03% (t -0.4; +nan/-2.0; med -4.15)  60d +4.06% (t +1.4; +nan/+4.1; med +6.95)
+     option_signal alcista                                 n=   83  5d -0.40% (t -1.0; +nan/-0.4; med -0.05)  20d -4.16% (t -1.8; +nan/-4.2; med -1.03)  40d -2.45% (t -0.4; +nan/-2.5; med -1.52)  60d +2.92% (t +4.4; +nan/+2.9; med +4.97)
+     option_signal neutral                                 n=   29  5d —  20d —  40d —  60d —
+  c) GEX total < 0                                         n=   11  5d —  20d —  40d —  60d —
+     GEX total ≥ 0                                         n=  189  5d -1.28% (t -3.4; +nan/-1.3; med -0.56)  20d -1.69% (t -1.3; +nan/-1.7; med +0.89)  40d -1.28% (t +0.4; +nan/-1.3; med -0.62)  60d +4.30% (t +2.5; +nan/+4.3; med +7.79)
+  d) IV subiendo (iv_change > 0)                           n=  103  5d -1.37% (t -2.6; +nan/-1.4; med -0.56)  20d -0.50% (t -1.6; +nan/-0.5; med +2.03)  40d -1.44% (t -1.0; +nan/-1.4; med -0.42)  60d +3.34% (t +2.1; +nan/+3.3; med +7.52)
+     IV bajando o igual                                    n=   92  5d -1.21% (t -3.0; +nan/-1.2; med -0.59)  20d -2.70% (t -0.7; +nan/-2.7; med -1.03)  40d -1.63% (t -0.6; +nan/-1.6; med -1.52)  60d +5.17% (t +4.4; +nan/+5.2; med +7.27)
+
+Mismo universo y ventana, fuera de eventos: base del universo TMAD (signo + = cae)
+  universo TMAD, cualquier día                             n=64180  5d +0.05% (t +0.4; +nan/+0.1; med +0.21)  20d +0.13% (t +0.2; +nan/+0.1; med +0.87)  40d +0.23% (t +0.3; +nan/+0.2; med +1.56)  60d +0.43% (t +0.7; +nan/+0.4; med +2.27)
+
+S2 REBOTE_CALLS según el cierre del día (signo + = sube más que sus pares)
+  todos                                                    n=  477  5d +0.23% (t -0.3; +nan/+0.2; med -0.65)  20d +2.32% (t +4.1; +nan/+2.3; med +0.70)  40d +3.70% (t +5.9; +nan/+3.7; med +1.05)  60d +3.87% (t +1.8; +nan/+3.9; med -1.05)
+  cierre fuerte (≥ 70 % del rango)                         n=  142  5d -0.44% (t -1.0; +nan/-0.4; med -0.47)  20d +3.41% (t +3.6; +nan/+3.4; med +3.88)  40d +4.29% (t +4.1; +nan/+4.3; med +3.83)  60d +4.08% (t +9.5; +nan/+4.1; med -0.09)
+  cierre débil (< 70 %)                                    n=  335  5d +0.52% (t -0.2; +nan/+0.5; med -0.75)  20d +1.89% (t +2.8; +nan/+1.9; med +0.23)  40d +3.48% (t +6.6; +nan/+3.5; med +0.24)  60d +3.79% (t +1.5; +nan/+3.8; med -2.12)
+  día de subida                                            n=  247  5d +0.31% (t -0.2; +nan/+0.3; med -0.52)  20d +2.67% (t +3.2; +nan/+2.7; med +1.78)  40d +3.09% (t +3.5; +nan/+3.1; med +1.19)  60d +1.79% (t +1.5; +nan/+1.8; med -2.31)
+  día de bajada                                            n=  230  5d +0.15% (t -0.3; +nan/+0.1; med -0.79)  20d +1.94% (t +3.0; +nan/+1.9; med +0.34)  40d +4.37% (t +9.2; +nan/+4.4; med +0.88)  60d +6.42% (t +1.8; +nan/+6.4; med +0.79)
