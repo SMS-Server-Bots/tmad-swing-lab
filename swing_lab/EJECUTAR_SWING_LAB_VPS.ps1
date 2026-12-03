@@ -31,6 +31,8 @@ try {
     & $Python -m swing_lab.run spike --massive-dir (Join-Path $WorkDir "massive_daily") 2>&1 | ForEach-Object { "$_" }
     $spikeExit = $LASTEXITCODE
     Remove-Item Env:MASSIVE_API_KEY -ErrorAction SilentlyContinue
+    & $Python -m swing_lab.run rebote --data-root $DataRoot --history-cache (Join-Path $WorkDir "history_cache") --massive-dir (Join-Path $WorkDir "massive_daily") 2>&1 | ForEach-Object { "$_" }
+    $reboteExit = $LASTEXITCODE
     $last = Get-ChildItem (Join-Path $WorkDir "out") -Filter "eod_list_*.md" -ErrorAction SilentlyContinue | Sort-Object Name | Select-Object -Last 1
     $t10 = Get-ChildItem (Join-Path $WorkDir "out") -Filter "top10_20*.md" -ErrorAction SilentlyContinue | Sort-Object Name | Select-Object -Last 1
     $parts = @()
@@ -39,10 +41,12 @@ try {
     if (Test-Path $oiMd) { $parts += Get-Content $oiMd -Raw -Encoding UTF8 }
     $sfMd = Join-Path $WorkDir "out\spike_fade.md"
     if (Test-Path $sfMd) { $parts += Get-Content $sfMd -Raw -Encoding UTF8 }
+    $rbMd = Join-Path $WorkDir "out\rebote_calls.md"
+    if (Test-Path $rbMd) { $parts += Get-Content $rbMd -Raw -Encoding UTF8 }
     if ($last) { $parts += Get-Content $last.FullName -Raw -Encoding UTF8 }
     if ($parts.Count) { ($parts -join "`r`n`r`n---`r`n`r`n") | Set-Content (Join-Path $WorkDir "ULTIMA_LISTA.md") -Encoding UTF8 }
     $sbParts = @()
-    foreach ($f in @("out\top10_scoreboard.md", "out\oi_scoreboard.md", "out\spike_fade_scoreboard.md", "out\scoreboard.md")) { $p = Join-Path $WorkDir $f; if (Test-Path $p) { $sbParts += Get-Content $p -Raw -Encoding UTF8 } }
+    foreach ($f in @("out\top10_scoreboard.md", "out\oi_scoreboard.md", "out\spike_fade_scoreboard.md", "out\rebote_calls_scoreboard.md", "out\scoreboard.md")) { $p = Join-Path $WorkDir $f; if (Test-Path $p) { $sbParts += Get-Content $p -Raw -Encoding UTF8 } }
     if ($sbParts.Count) { ($sbParts -join "`r`n`r`n---`r`n`r`n") | Set-Content (Join-Path $WorkDir "MARCADOR.md") -Encoding UTF8 }
     # Copia del resultado en GitHub (release privada del laboratorio) para revisarlo sin entrar al VPS.
     $rel = "swing-lab-runtime"; $repo = "SMS-Server-Bots/tmad-swing-lab"
@@ -56,6 +60,7 @@ try {
     Write-Host "SWING_LAB_TOP10_EXIT_CODE=$top10Exit"
     Write-Host "SWING_LAB_OI_EXIT_CODE=$oiExit"
     Write-Host "SWING_LAB_SPIKE_EXIT_CODE=$spikeExit"
+    Write-Host "SWING_LAB_REBOTE_EXIT_CODE=$reboteExit"
     Write-Host "SWING_LAB_OUTPUT=$WorkDir"
 } finally {
     Pop-Location

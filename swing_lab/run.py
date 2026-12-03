@@ -36,6 +36,9 @@ PROMOTION_MIN_SESSIONS = 40
 PROMOTION_MIN_T = 2.0
 
 
+_EOD_CACHE: dict = {}
+
+
 def _load(args):
     if args.data_root:   # estructura del VPS: 03_DATOS/data_bot/db/{archive,live}
         base = os.path.join(args.data_root, "data_bot", "db")
@@ -49,6 +52,7 @@ def _load(args):
         HIST.sync(args.history_cache)
         he, hi = HIST.load(args.history_cache)
     eod = D.load_eod(weekly, live, he)
+    _EOD_CACHE["eod"] = eod
     intra = D.load_intraday(intraday, live, hi)
     px = D.daily_prices(eod, intra)
     feats = add_features(eod, px[["ticker", "date", "i_hi", "i_lo"]])
@@ -199,7 +203,7 @@ def main():
         except Exception:
             pass
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["fetch", "list", "track", "backfill", "top10", "oi", "spike"])
+    ap.add_argument("cmd", choices=["fetch", "list", "track", "backfill", "top10", "oi", "spike", "rebote"])
     ap.add_argument("--archives", default="data")
     ap.add_argument("--live-db", default=None)
     ap.add_argument("--data-root", default=None, help="Ruta a 03_DATOS en el VPS (lectura)")
@@ -215,6 +219,10 @@ def main():
         return
     feats, px, intra = _load(a)
     os.makedirs(LEDGER, exist_ok=True)
+    if a.cmd == "rebote":
+        from . import rebound as RB
+        RB.run(_EOD_CACHE["eod"], a.massive_dir or os.path.join(os.getcwd(), "massive_daily"), OUT)
+        return
     if a.cmd == "oi":
         from . import history as HIST, oi_track as OIT
         if not a.history_cache:

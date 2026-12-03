@@ -1,0 +1,21 @@
+E4: decil más bajo de momentum + call z ≥ 2    n= 388 días= 57 | 20d +2.44% (t +4.5) | sin 2%+2% extremos +2.08% | mediana +0.64% | aciertos 52%
+Placebo: decil más bajo de momentum, call z < 0 n=2528 días= 59 | 20d +0.63% (t +1.6) | sin 2%+2% extremos +0.34% | mediana -0.29% | aciertos 48%
+Placebo: decil más bajo de momentum, todos     n=4461 días= 59 | 20d +1.03% (t +3.4) | sin 2%+2% extremos +0.73% | mediana +0.01% | aciertos 50%
+Momentum ≤ 20 % + call z ≥ 2                   n= 864 días= 59 | 20d +1.67% (t +2.8) | sin 2%+2% extremos +1.01% | mediana -0.23% | aciertos 49%
+Momentum ≤ 10 % + call z ≥ 1,5                 n= 577 días= 59 | 20d +2.38% (t +5.6) | sin 2%+2% extremos +2.04% | mediana +0.62% | aciertos 52%
+Momentum ≤ 10 % + call z ≥ 3                   n= 181 días= 50 | 20d +2.59% (t +2.8) | sin 2%+2% extremos +2.36% | mediana +0.70% | aciertos 52%
+Momentum ≤ 5 % + call z ≥ 2                    n= 177 días= 50 | 20d +2.40% (t +2.9) | sin 2%+2% extremos +2.08% | mediana +0.90% | aciertos 52%
+Momentum 40–60 % + call z ≥ 2 (control)        n=1157 días= 59 | 20d +0.36% (t +0.6) | sin 2%+2% extremos -0.17% | mediana -0.89% | aciertos 46%
+Espejo: momentum ≥ 90 % + put z ≥ 2 → baja     n= 381 días= 56 | 20d -0.35% (t -0.2) | sin 2%+2% extremos -0.22% | mediana +0.07% | aciertos 50%
+Momentum ≤ 10 % + put z ≥ 2 (¿también rebota?) n= 423 días= 58 | 20d +0.89% (t +2.2) | sin 2%+2% extremos +0.57% | mediana +0.11% | aciertos 51%
+
+E4 por mes de la señal:
+         size    mean  median
+mes                          
+2026-07    29  0.0531  0.0107
+2026-08   199  0.0048 -0.0086
+2026-09   103  0.0315  0.0130
+2026-10    57  0.0653  0.0268
+E4                           sube ≥ 1σ en 20 sesiones: 20% (n 410)
+Momentum ≤ 10 % sin surge    sube ≥ 1σ en 20 sesiones: 20% (n 2739)
+Todos los del Scanner        sube ≥ 1σ en 20 sesiones: 19% (n 2674)
