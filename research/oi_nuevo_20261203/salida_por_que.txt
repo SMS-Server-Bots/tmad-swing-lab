@@ -1,0 +1,22 @@
+
+CALL: 111 eventos, se mueven a favor 22%
+   OI ya subía el día anterior (racha)    sí: 22% (n 45)   no: 21% (n 66)
+   tamaño del OI nuevo                    > mediana (0.14): 22% (n 55)   ≤ mediana: 21% (n 56)
+   distancia OTM                          > mediana (0.10): 20% (n 55)   ≤ mediana: 23% (n 56)
+   parte del OI nuevo a > 60 días         > mediana (0.06): 20% (n 55)   ≤ mediana: 23% (n 56)
+   tendencia 20 días a favor              > mediana (-0.06): 29% (n 42)   ≤ mediana: 17% (n 42)
+   Día +3, precio en contra y OI mantenido  → se mueve en los 17 días siguientes: 24% (n 25)
+   Día +3, precio en contra y OI bajó       → se mueve en los 17 días siguientes: 8% (n 12)
+   Día +3, precio a favor y OI mantenido    → se mueve en los 17 días siguientes: 33% (n 15)
+   Día +3, todos                            → 23% (n 69)
+
+PUT: 129 eventos, se mueven a favor 27%
+   OI ya subía el día anterior (racha)    sí: 32% (n 53)   no: 24% (n 76)
+   tamaño del OI nuevo                    > mediana (0.17): 23% (n 64)   ≤ mediana: 31% (n 65)
+   distancia OTM                          > mediana (0.12): 19% (n 64)   ≤ mediana: 35% (n 65)
+   parte del OI nuevo a > 60 días         > mediana (0.13): 22% (n 64)   ≤ mediana: 32% (n 65)
+   tendencia 20 días a favor              > mediana (0.05): 25% (n 44)   ≤ mediana: 25% (n 44)
+   Día +3, precio en contra y OI mantenido  → se mueve en los 17 días siguientes: 47% (n 17)
+   Día +3, precio en contra y OI bajó       → se mueve en los 17 días siguientes: 27% (n 15)
+   Día +3, precio a favor y OI mantenido    → se mueve en los 17 días siguientes: 20% (n 30)
+   Día +3, todos                            → 28% (n 81)

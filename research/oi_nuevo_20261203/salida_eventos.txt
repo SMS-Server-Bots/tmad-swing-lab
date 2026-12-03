@@ -1,0 +1,2 @@
+CALL: 111 eventos en 38 días | se mueve a favor 22% (base 22%) | máx. a favor 0.36σ (base 0.39) | máx. en contra 0.69σ (base 0.75) | final -0.40σ (base -0.38)
+PUT: 129 eventos en 42 días | se mueve a favor 27% (base 37%) | máx. a favor 0.72σ (base 0.75) | máx. en contra 0.22σ (base 0.39) | final +0.41σ (base +0.38)
