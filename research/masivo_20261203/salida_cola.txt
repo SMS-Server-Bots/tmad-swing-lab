@@ -1,0 +1,9 @@
+Base global: sube ≥1σ 30%, ≥2σ 7.9%, baja ≥1σ 20%
+
+P3 hundido + caída con volumen que cierra arriba     n=  483 | sube ≥1σ 34% (base 31%) | sube ≥2σ 10.4% (base 8.6%) | baja ≥1σ 18% (base 18%)
+D  bajada ≥3σ con volumen que recupera               n=  272 | sube ≥1σ 35% (base 31%) | sube ≥2σ 13.2% (base 8.3%) | baja ≥1σ 23% (base 20%)
+Subida ≥3σ con volumen y cierre FUERTE               n= 1447 | sube ≥1σ 38% (base 30%) | sube ≥2σ 11.6% (base 8.5%) | baja ≥1σ 23% (base 18%)
+Subida ≥1σ con volumen y cierre fuerte, tendencia media n= 3428 | sube ≥1σ 37% (base 30%) | sube ≥2σ 9.1% (base 7.5%) | baja ≥1σ 24% (base 21%)
+SPIKE_FADE (subida ≥3σ, volumen, cierre débil)       n=  809 | sube ≥1σ 31% (base 31%) | sube ≥2σ 8.5% (base 8.5%) | baja ≥1σ 22% (base 18%)
+N1 hundidos, subida con volumen, cierre débil        n=  535 | sube ≥1σ 29% (base 29%) | sube ≥2σ 6.7% (base 8.6%) | baja ≥1σ 17% (base 15%)
+P1 fuertes, caída ≥1σ con volumen bajo               n= 5033 | sube ≥1σ 30% (base 30%) | sube ≥2σ 9.5% (base 8.5%) | baja ≥1σ 18% (base 16%)

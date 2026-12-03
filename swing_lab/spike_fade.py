@@ -79,20 +79,25 @@ def compute(m: pd.DataFrame):
     liq = (C.shift(1) >= MIN_PX) & (dv >= MIN_DV) & sig.notna()
     cl = ((C - L) / (Hh - L)).where(Hh > L, 0.5)
     ev = ((lr / sig) >= Z) & (vr >= VR) & (cl < CL) & liq
+    # DEBILIDAD_V1 (congelado 03/12/2026): subida ≥ 1σ con volumen ≥ 2× y cierre débil en valores hundidos o muy
+    # fuertes (retorno de 20 días en el 20 % más bajo o más alto de los líquidos), sin los eventos de SPIKE_FADE.
+    q20 = np.log(C / C.shift(20)).where(liq).rank(axis=1, pct=True)
+    dz = lr / sig
+    ev_deb = (dz >= 1) & (vr >= 2) & (cl < CL) & liq & ((q20 <= 0.2) | (q20 >= 0.8)) & ~ev
     sd = sig.where(liq).rank(axis=1, pct=True).mul(10).clip(upper=9.999).apply(np.floor)
     dd = dv.where(liq).rank(axis=1, pct=True).mul(3).clip(upper=2.999).apply(np.floor)
     key = sd * 3 + dd
-    return C, sig, liq, lr, vr, cl, ev, key
+    return C, sig, liq, lr, vr, cl, ev, key, ev_deb
 
 
-def evaluate(C, sig, liq, lr, vr, cl, ev, key) -> pd.DataFrame:
+def evaluate(C, sig, liq, lr, vr, cl, ev, key, version=VERSION) -> pd.DataFrame:
     dates = list(C.index); n = len(dates)
     st = ev.stack(); st = st[st]
     f20 = C.shift(-H) / C - 1
     rows = []
     for d, t in st.index:
         i = dates.index(d)
-        r = dict(version=VERSION, date=d, ticker=t, close=float(C.at[d, t]), day_pct=float(np.expm1(lr.at[d, t]) * 100),
+        r = dict(version=version, date=d, ticker=t, close=float(C.at[d, t]), day_pct=float(np.expm1(lr.at[d, t]) * 100),
                  day_sigma=float(lr.at[d, t] / sig.at[d, t]), vol_x=float(vr.at[d, t]), close_loc=float(cl.at[d, t]),
                  mode="PROSPECTIVE" if d > FREEZE else "HISTORICAL", status="ABIERTO", ret20=np.nan, excess20=np.nan,
                  fell_1sigma=np.nan, sessions=min(H, n - 1 - i))
@@ -119,10 +124,11 @@ def nw_t(x: np.ndarray, lag: int) -> float:
     return x.mean() / np.sqrt(v / n) if v > 0 else np.nan
 
 
-def markdown(R: pd.DataFrame, last_day: str, note: str) -> tuple[str, str]:
+def markdown(R: pd.DataFrame, last_day: str, note: str, version: str = VERSION, rule: str = "") -> tuple[str, str]:
     t = R[R.date == last_day].sort_values("day_sigma", ascending=False)
-    lines = [f"# {VERSION} — subidas con volumen que cierran débil, día {last_day} (PAPEL, lectura BAJISTA a 20 sesiones)", "",
-             f"Subida ≥ 3σ, volumen ≥ 3×, cierre por debajo del 70 % del rango, líquidos. Datos: {note}", "",
+    rule = rule or "Subida ≥ 3σ, volumen ≥ 3×, cierre por debajo del 70 % del rango, líquidos."
+    lines = [f"# {version} — día {last_day} (PAPEL, lectura BAJISTA a 20 sesiones)", "",
+             f"{rule} Datos: {note}", "",
              "| Ticker | Cierre | Día | σ | Volumen | Cierre en el rango |", "|---|---:|---:|---:|---:|---:|"]
     lines += [f"| {r.ticker} | {r.close:.2f} | {r.day_pct:+.1f} % | {r.day_sigma:.1f} | {r.vol_x:.1f}× | {r.close_loc*100:.0f} % |"
               for r in t.itertuples()] or ["| — | | | | | |"]
@@ -130,7 +136,7 @@ def markdown(R: pd.DataFrame, last_day: str, note: str) -> tuple[str, str]:
     lines += ["", f"Abiertos: {len(op)} (los 15 más recientes; «ahora» = retorno desde la entrada)", "",
               "| Señal | Ticker | Entrada | Ahora |", "|---|---|---:|---:|"]
     lines += [f"| {r.date} | {r.ticker} | {r.close:.2f} | {r.ret_now*100:+.1f} % |" for r in op.head(15).itertuples()] or ["| — | | | |"]
-    sb = [f"## Marcador {VERSION} (papel; éxito = exceso < 0)", "",
+    sb = [f"## Marcador {version} (papel; éxito = exceso < 0)", "",
           "| Modo | Cerrados | Exceso medio 20 ses. | t | Aciertos | Cae ≥ 1σ | Abiertos |", "|---|---:|---:|---:|---:|---:|---:|"]
     for mode in ("PROSPECTIVE", "HISTORICAL"):
         c = R[(R["mode"] == mode) & (R.status == "CERRADO")]
@@ -148,11 +154,19 @@ def run(mdir: str, repo_root: str, out_dir: str = "out") -> None:
     m = load(mdir)
     if m.empty:
         print(f"{VERSION}: sin datos"); return
-    R = evaluate(*compute(m))
+    C, sig, liq, lr, vr, cl, ev, key, ev_deb = compute(m)
     os.makedirs("ledger", exist_ok=True); os.makedirs(out_dir, exist_ok=True)
-    R.to_csv(LEDGER, index=False)
     last_day = m.date.max()
+    R = evaluate(C, sig, liq, lr, vr, cl, ev, key)
+    R.to_csv(LEDGER, index=False)
     md, sb = markdown(R, last_day, f"último día {last_day}; {note}")
-    open(os.path.join(out_dir, "spike_fade.md"), "w", encoding="utf-8-sig").write(md)
-    open(os.path.join(out_dir, "spike_fade_scoreboard.md"), "w", encoding="utf-8-sig").write(sb)
-    print(f"{VERSION}: {len(R)} eventos en los datos cargados, {int((R.date == last_day).sum())} el {last_day}")
+    Rd = evaluate(C, sig, liq, lr, vr, cl, ev_deb, key, version="DEBILIDAD_V1")
+    Rd.to_csv(os.path.join("ledger", "debilidad.csv"), index=False)
+    md2, sb2 = markdown(Rd, last_day, f"último día {last_day}", "DEBILIDAD_V1",
+                        "Subida ≥ 1σ, volumen ≥ 2×, cierre por debajo del 70 % del rango, en valores hundidos o muy fuertes "
+                        "(20 días en el 20 % más bajo o más alto), sin los de SPIKE_FADE. Estudio: −4,7 % (hundidos) y −2,2 % "
+                        "(fuertes) a 20 sesiones, los dos años.")
+    open(os.path.join(out_dir, "spike_fade.md"), "w", encoding="utf-8-sig").write(md + "\n\n" + md2)
+    open(os.path.join(out_dir, "spike_fade_scoreboard.md"), "w", encoding="utf-8-sig").write(sb + "\n\n" + sb2)
+    print(f"{VERSION}: {len(R)} eventos, {int((R.date == last_day).sum())} el {last_day} | DEBILIDAD_V1: {len(Rd)} eventos, "
+          f"{int((Rd.date == last_day).sum())} el {last_day}")

@@ -1,0 +1,8 @@
+P1 tendencia fuerte + retroceso con volumen bajo           n= 6190  5d -0.36% (t -1.3; -1.1/+0.1; med -0.46)  20d -2.07% (t -3.2; -2.9/-1.5; med -1.97)  40d -4.06% (t -5.2; -5.0/-3.4; med -4.17)  60d -4.82% (t -3.3; -5.1/-4.6; med -6.19)
+P3 hundido + caída con volumen que cierra arriba           n=  557  5d +0.09% (t +0.5; -1.0/+0.9; med -0.37)  20d +1.88% (t +1.6; +1.3/+2.4; med -0.24)  40d +1.99% (t +1.1; +1.9/+2.1; med -0.17)  60d +2.14% (t +0.9; +1.4/+2.9; med -1.52)
+P5 hueco ≤ −2σ que cierra por encima de la apertura        n= 6175  5d -0.23% (t -1.3; -0.2/-0.2; med -0.01)  20d -0.28% (t -1.7; -0.1/-0.4; med -0.30)  40d +0.12% (t -1.5; +0.9/-0.5; med -0.29)  60d +0.12% (t -2.0; +0.9/-0.6; med -0.44)
+P6 subida con volumen y cierre fuerte, tendencia media     n= 3957  5d +0.09% (t -0.4; -0.1/+0.2; med -0.11)  20d +0.37% (t -0.4; +0.6/+0.2; med +0.14)  40d +0.69% (t +0.4; +1.3/+0.2; med +0.03)  60d +0.40% (t -0.3; +1.4/-0.4; med -0.22)
+
+N1 subida con volumen, cierre débil, hundidos → baja       n=  632  5d +1.44% (t +2.9; +2.5/+0.7; med +0.97)  20d +4.70% (t +3.0; +3.7/+5.4; med +2.93)  40d +6.51% (t +4.1; +5.3/+7.5; med +4.38)  60d +9.02% (t +8.0; +7.6/+10.2; med +7.76)
+N2 subida con volumen, cierre débil, fuertes → baja        n= 3014  5d +0.77% (t +3.4; +0.8/+0.7; med +0.57)  20d +2.17% (t +3.7; +2.9/+1.5; med +1.83)  40d +2.22% (t +2.9; +2.6/+1.9; med +2.40)  60d +3.13% (t +2.0; +3.0/+3.3; med +3.94)
+N1+N2 sin los eventos de SPIKE_FADE (< 3σ)                 n= 2651  5d +0.82% (t +2.9; +1.4/+0.4; med +0.63)  20d +2.19% (t +3.1; +3.1/+1.5; med +1.81)  40d +2.92% (t +3.6; +3.2/+2.7; med +3.23)  60d +4.19% (t +3.1; +3.4/+4.8; med +5.17)
