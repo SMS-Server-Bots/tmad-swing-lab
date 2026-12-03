@@ -1,0 +1,10 @@
+valor-días líquidos: 1,435,102
+
+=== 5 sesiones: 152 celdas con ≥ 100 casos; descubiertas en el año 1: 1; CONFIRMADAS en el año 2: 0 ===
+  descubiertas que NO confirman: 1
+
+=== 20 sesiones: 152 celdas con ≥ 100 casos; descubiertas en el año 1: 9; CONFIRMADAS en el año 2: 3 ===
+  −3…−1σ   vol 0,8–2×  bajo VWAP   hueco↓     hundido  | año 1 -1.96% (t -4.5, n 983) | año 2 -1.51% (t -2.3, n 1487)
+  −3…−1σ   vol<0,8×    bajo VWAP   hueco↓     hundido  | año 1 -3.91% (t -3.1, n 167) | año 2 -5.17% (t -2.2, n 313)
+  plano    vol<0,8×    bajo VWAP   sin hueco  hundido  | año 1 -1.36% (t -3.0, n 20236) | año 2 -0.88% (t -2.3, n 28583)
+  descubiertas que NO confirman: 6

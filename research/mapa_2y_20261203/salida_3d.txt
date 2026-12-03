@@ -1,0 +1,17 @@
+
+=== 5 sesiones: 318 celdas; descubiertas 2; CONFIRMADAS 1 ===
+  +1…+3σ · vol≥3× · hueco↑                             año 1 -1.77% (t -3.0, n 463) | año 2 -1.60% (t -2.3, n 749)
+
+=== 20 sesiones: 318 celdas; descubiertas 34; CONFIRMADAS 12 ===
+  +1…+3σ · vol≥3× · bajo VWAP                          año 1 -4.62% (t -4.6, n 438) | año 2 -3.46% (t -3.4, n 601)
+  vol≥3× · bajo VWAP · hueco↑                          año 1 -2.97% (t -3.1, n 887) | año 2 -4.64% (t -4.1, n 989)
+  vol<0,8× · hueco↓ · fuerte                           año 1 -4.46% (t -3.9, n 572) | año 2 -2.33% (t -2.4, n 775)
+  +1…+3σ · vol≥3× · hueco↑                             año 1 -3.53% (t -3.6, n 460) | año 2 -2.04% (t -2.1, n 687)
+  vol≥3× · bajo VWAP · hundido                         año 1 -1.83% (t -3.5, n 1489) | año 2 -3.46% (t -3.1, n 1864)
+  vol≥3× · bajo VWAP · sin hueco                       año 1 -1.56% (t -3.6, n 2765) | año 2 -1.33% (t -4.5, n 3597)
+  bajo VWAP · hueco↓ · hundido                         año 1 -0.64% (t -3.8, n 2942) | año 2 -2.21% (t -3.5, n 3426)
+  plano · vol≥3× · bajo VWAP                           año 1 -1.37% (t -3.2, n 1817) | año 2 -1.33% (t -4.2, n 2325)
+  vol<0,8× · bajo VWAP · hueco↓                        año 1 -1.45% (t -3.5, n 1512) | año 2 -1.08% (t -3.0, n 2874)
+  −3…−1σ · vol<0,8× · hundido                          año 1 -1.54% (t -3.4, n 3450) | año 2 -0.81% (t -2.7, n 4949)
+  vol<0,8× · bajo VWAP · hundido                       año 1 -1.40% (t -4.6, n 23892) | año 2 -0.86% (t -2.4, n 33846)
+  −3…−1σ · vol<0,8× · bajo VWAP                        año 1 -0.82% (t -4.1, n 13441) | año 2 -0.25% (t -2.4, n 20531)
