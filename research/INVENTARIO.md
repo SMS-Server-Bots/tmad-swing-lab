@@ -29,8 +29,10 @@ tamaño, dos ventanas (descubrir/confirmar) o dos años, placebo cuando aplica. 
 ## Revisión externa (ChatGPT, 03/12) — incorporada
 - Trayectoria, solapamiento, robustez y opciones aproximadas: hecho (research/trayectoria_20261203). Las tres bajistas son
   un mismo fenómeno; con puts compradas no compensa la IV; APALANCADO es la más prometedora para calls.
-- Por hacer: GEX residual (separar OI nuevo del efecto mecánico: el payload del GEX trae GEX y OI por strike y plazo),
-  dilución y catalizadores con EDGAR (S-1/S-3/424B/8-K, desde el VPS), economía real de opciones en papel con la IV por
+- GEX residual: hecho (research/gex_residual_20261203): el 76 % del cambio del GEX es mecánico y el OI nuevo tampoco anticipa.
+- Matriz de políticas de opciones: hecho (research/opciones_politicas_20261203): puts en las bajistas ≈ 0 con IV realista;
+  calls en APALANCADO positivas en toda la matriz.
+- Por hacer: dilución y catalizadores con EDGAR (S-1/S-3/424B/8-K, desde el VPS), economía real de opciones en papel con la IV por
   contrato del mapa de calor, secuencias de varios días (fatiga), modelo condicionado al evento.
 - No viable con nuestros datos: flujo firmado (compras/ventas, aperturas/cierres) y perfil de volumen por nivel de precio
   en 2 años (requieren datos de pago).
