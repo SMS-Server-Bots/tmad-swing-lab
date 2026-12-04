@@ -14,7 +14,7 @@ tamaño, dos ventanas (descubrir/confirmar) o dos años, placebo cuando aplica. 
 | CALL FADE | Scanner 4 meses | Bajista (−1,3 %), dos ventanas | En papel |
 | Confirmación apalancada (producto apalancado ≥ 3×) | Massive 2 años | Alcista débil (+2,1 %, n 52) | En papel (APALANCADO) |
 | OI nuevo concentrado / OI que aguanta con el precio en contra | GEX/OI 4 meses | Pista (24 % vs 8 %) | En papel (OI_NUEVO) |
-| Acumulación extrema de GEX en un strike | GEX intradía 4 meses | Contraria (t ~2) | Hipótesis H3/H4 congeladas; falta automatizar |
+| Acumulación extrema de GEX en un strike | GEX intradía 4 meses | Contraria (t ~2 con todas las pasadas; ~1,3–1,6 solo en la 1ª) | En papel como H3H4_V1 desde el 04/12 (swing_lab/gex_strike_track.py) |
 | CALL/PUT SURGE y FADE, sueltos, seguidos, en distintos momentos | Scanner | Nada (salvo los anteriores) | Cerrado |
 | Tendencia CORE, momentum, long score, option_signal, Very High GEX | Scanner | Nada / depende del régimen | Cerrado |
 | Muros del GEX, asimetría de muros, pinning semanal, huecos con GEX | Scanner / GEX | Nada | Cerrado |

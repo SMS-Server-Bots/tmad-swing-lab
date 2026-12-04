@@ -25,6 +25,9 @@ try {
     $top10Exit = $LASTEXITCODE
     & $Python -m swing_lab.run oi --data-root $DataRoot --history-cache (Join-Path $WorkDir "history_cache") 2>&1 | ForEach-Object { "$_" }
     $oiExit = $LASTEXITCODE
+    # H3H4_V1: acumulación extrema de GEX en un strike en la primera pasada del día (lectura contraria).
+    & $Python -m swing_lab.run gexstrike --data-root $DataRoot --history-cache (Join-Path $WorkDir "history_cache") 2>&1 | ForEach-Object { "$_" }
+    $gexExit = $LASTEXITCODE
     # Subidas con volumen que cierran débil (Massive diario). Con MASSIVE_API_KEY en el entorno descarga los días nuevos.
     $userKey = [Environment]::GetEnvironmentVariable("MASSIVE_API_KEY", "User")
     if (-not $env:MASSIVE_API_KEY -and $userKey) { $env:MASSIVE_API_KEY = $userKey }
@@ -39,6 +42,8 @@ try {
     $oiMd = Join-Path $WorkDir "out\oi_nuevo.md"
     if ($t10) { $parts += Get-Content $t10.FullName -Raw -Encoding UTF8 }
     if (Test-Path $oiMd) { $parts += Get-Content $oiMd -Raw -Encoding UTF8 }
+    $h3Md = Join-Path $WorkDir "out\h3h4.md"
+    if (Test-Path $h3Md) { $parts += Get-Content $h3Md -Raw -Encoding UTF8 }
     $sfMd = Join-Path $WorkDir "out\spike_fade.md"
     if (Test-Path $sfMd) { $parts += Get-Content $sfMd -Raw -Encoding UTF8 }
     $rbMd = Join-Path $WorkDir "out\rebote_calls.md"
@@ -46,7 +51,7 @@ try {
     if ($last) { $parts += Get-Content $last.FullName -Raw -Encoding UTF8 }
     if ($parts.Count) { ($parts -join "`r`n`r`n---`r`n`r`n") | Set-Content (Join-Path $WorkDir "ULTIMA_LISTA.md") -Encoding UTF8 }
     $sbParts = @()
-    foreach ($f in @("out\top10_scoreboard.md", "out\oi_scoreboard.md", "out\spike_fade_scoreboard.md", "out\rebote_calls_scoreboard.md", "out\scoreboard.md")) { $p = Join-Path $WorkDir $f; if (Test-Path $p) { $sbParts += Get-Content $p -Raw -Encoding UTF8 } }
+    foreach ($f in @("out\top10_scoreboard.md", "out\oi_scoreboard.md", "out\h3h4_scoreboard.md", "out\spike_fade_scoreboard.md", "out\rebote_calls_scoreboard.md", "out\scoreboard.md")) { $p = Join-Path $WorkDir $f; if (Test-Path $p) { $sbParts += Get-Content $p -Raw -Encoding UTF8 } }
     if ($sbParts.Count) { ($sbParts -join "`r`n`r`n---`r`n`r`n") | Set-Content (Join-Path $WorkDir "MARCADOR.md") -Encoding UTF8 }
     # Copia del resultado en GitHub (release privada del laboratorio) para revisarlo sin entrar al VPS.
     $rel = "swing-lab-runtime"; $repo = "SMS-Server-Bots/tmad-swing-lab"
@@ -59,6 +64,7 @@ try {
     Write-Host "SWING_LAB_TRACK_EXIT_CODE=$trackExit"
     Write-Host "SWING_LAB_TOP10_EXIT_CODE=$top10Exit"
     Write-Host "SWING_LAB_OI_EXIT_CODE=$oiExit"
+    Write-Host "SWING_LAB_GEX_EXIT_CODE=$gexExit"
     Write-Host "SWING_LAB_SPIKE_EXIT_CODE=$spikeExit"
     Write-Host "SWING_LAB_REBOTE_EXIT_CODE=$reboteExit"
     Write-Host "SWING_LAB_OUTPUT=$WorkDir"

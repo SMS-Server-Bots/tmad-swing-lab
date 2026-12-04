@@ -203,7 +203,7 @@ def main():
         except Exception:
             pass
     ap = argparse.ArgumentParser()
-    ap.add_argument("cmd", choices=["fetch", "list", "track", "backfill", "top10", "oi", "spike", "rebote"])
+    ap.add_argument("cmd", choices=["fetch", "list", "track", "backfill", "top10", "oi", "spike", "rebote", "gexstrike"])
     ap.add_argument("--archives", default="data")
     ap.add_argument("--live-db", default=None)
     ap.add_argument("--data-root", default=None, help="Ruta a 03_DATOS en el VPS (lectura)")
@@ -222,6 +222,12 @@ def main():
     if a.cmd == "rebote":
         from . import rebound as RB
         RB.run(_EOD_CACHE["eod"], a.massive_dir or os.path.join(os.getcwd(), "massive_daily"), OUT)
+        return
+    if a.cmd == "gexstrike":
+        from . import history as HIST, gex_strike_track as GS
+        if not a.history_cache:
+            raise SystemExit("gexstrike necesita --history-cache")
+        GS.run(HIST.load_gx1(a.history_cache), px, OUT)
         return
     if a.cmd == "oi":
         from . import history as HIST, oi_track as OIT

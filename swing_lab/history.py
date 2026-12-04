@@ -18,6 +18,7 @@ import tempfile
 import shutil
 import zipfile
 
+import numpy as np
 import pandas as pd
 
 from .data import CANON_Q
@@ -83,11 +84,12 @@ def sync(cache_dir: str, verbose: bool = True) -> None:
     for a in assets:
         need_main = done.get((a["kind"], a["key"])) != a["name"]
         need_oi = a["kind"] == "intraday" and done_oi.get(("oi", a["key"])) != a["name"]
-        if need_main or need_oi:
-            todo.append((a, need_main, need_oi))
+        need_gx = a["kind"] == "intraday" and done_oi.get(("gx1", a["key"])) != a["name"]
+        if need_main or need_oi or need_gx:
+            todo.append((a, need_main, need_oi, need_gx))
     if verbose:
         print(f"HISTORIA: {len(assets)} archivos en GitHub, {len(todo)} por descargar")
-    for a, need_main, need_oi in todo:
+    for a, need_main, need_oi, need_gx in todo:
         # Windows no deja borrar un archivo abierto: el zip y las bases se cierran siempre y la carpeta temporal se
         # borra sin que un resto bloqueado pueda tumbar el proceso (04/12: TemporaryDirectory fallaba en cada archivo).
         td = tempfile.mkdtemp(prefix="tmad_hist_")
@@ -114,6 +116,13 @@ def sync(cache_dir: str, verbose: bool = True) -> None:
                                 print(f"HISTORIA: OI {a['key']} → {n} filas")
                         except Exception as ex:
                             print(f"HISTORIA: fallo OI en {a['name']}: {type(ex).__name__}: {str(ex)[:120]}")
+                    if need_gx:
+                        try:
+                            n = _gx_part(a, zf, td, o_con)
+                            if verbose:
+                                print(f"HISTORIA: GEX 1ª pasada {a['key']} → {n} valores")
+                        except Exception as ex:
+                            print(f"HISTORIA: fallo GEX en {a['name']}: {type(ex).__name__}: {str(ex)[:120]}")
             except zipfile.BadZipFile as ex:
                 print(f"HISTORIA: zip dañado {a['name']}: {str(ex)[:120]}")
         finally:
@@ -179,6 +188,72 @@ def _oi_part(a, zf, td, con) -> int:
     con.execute("insert or replace into done values (?,?,?)", ("oi", a["key"], a["name"]))
     con.commit()
     return len(df)
+
+
+def _et_minutes(ts_utc: pd.Series) -> pd.Series:
+    """Minuto del día en Nueva York (con tz si está disponible; si no, UTC−5)."""
+    try:
+        et = ts_utc.dt.tz_convert("America/New_York")
+    except Exception:
+        et = ts_utc - pd.Timedelta(hours=5)
+    return et.dt.hour * 60 + et.dt.minute
+
+
+def _gx_part(a, zf, td, con) -> int:
+    """Para H3H4_V1: en la PRIMERA pasada GEX del día (09:30–16:00 Nueva York), por valor: suma de |GEX| por strike y el
+    strike OTM (≥ 3 %) con mayor subida de GEX (calls) y con mayor bajada (puts) frente a la pasada anterior."""
+    names = [n for n in zf.namelist() if os.path.basename(n).startswith("gex_intraday") and n.endswith(".sqlite")]
+    if not names:
+        raise RuntimeError("sin base GEX")
+    zf.extract(names[0], td)
+    src = sqlite3.connect(os.path.join(td, names[0]))
+    try:
+        g = pd.read_sql("select ticker, captured_at_utc, current_price, strike, gex, gex_change_abs from gex_levels", src)
+    finally:
+        src.close()
+    for c in ("current_price", "strike", "gex", "gex_change_abs"):
+        g[c] = pd.to_numeric(g[c], errors="coerce")
+    ts = pd.to_datetime(g.captured_at_utc, utc=True, format="ISO8601")
+    etm = _et_minutes(ts)
+    g = g[(etm >= 570) & (etm < 960)].copy()
+    rows = []
+    if len(g):
+        ts = pd.to_datetime(g.captured_at_utc, utc=True, format="ISO8601")
+        g["run"] = (ts.dt.hour * 60 + ts.dt.minute - 35) // 60
+        g = g[g.run == g.run.min()]
+        first = g.groupby("ticker").captured_at_utc.transform("min")
+        g = g[g.captured_at_utc == first]
+        for (t, cap), x in g.groupby(["ticker", "captured_at_utc"]):
+            px = x.current_price.iloc[0]
+            if not (px and np.isfinite(px)):
+                continue
+            otm = x.strike / px - 1
+            c, p = x[(otm >= 0.03) & (x.gex_change_abs > 0)], x[(otm <= -0.03) & (x.gex_change_abs < 0)]
+            ci = c.gex_change_abs.idxmax() if c.gex_change_abs.notna().any() else None
+            pi = p.gex_change_abs.idxmin() if p.gex_change_abs.notna().any() else None
+            rows.append(dict(ticker=t, day=a["key"], captured_at_utc=cap, price=px, tot_abs=float(x.gex.abs().sum()),
+                             c_strike=x.strike.get(ci, np.nan), c_chg=x.gex_change_abs.get(ci, np.nan),
+                             p_strike=x.strike.get(pi, np.nan), p_chg=x.gex_change_abs.get(pi, np.nan)))
+    df = pd.DataFrame(rows, columns=["ticker", "day", "captured_at_utc", "price", "tot_abs", "c_strike", "c_chg", "p_strike", "p_chg"])
+    if con.execute("select 1 from sqlite_master where name='gx1'").fetchone():
+        con.execute("delete from gx1 where day=?", (a["key"],))
+    df.to_sql("gx1", con, if_exists="append", index=False)
+    con.execute("insert or replace into done values (?,?,?)", ("gx1", a["key"], a["name"]))
+    con.commit()
+    return len(df)
+
+
+def load_gx1(cache_dir: str) -> pd.DataFrame:
+    p = os.path.join(cache_dir, "oi.sqlite")
+    if not os.path.exists(p):
+        return pd.DataFrame()
+    con = sqlite3.connect(p)
+    try:
+        if not con.execute("select 1 from sqlite_master where name='gx1'").fetchone():
+            return pd.DataFrame()
+        return pd.read_sql("select * from gx1", con)
+    finally:
+        con.close()
 
 
 def load_oi(cache_dir: str) -> pd.DataFrame:
