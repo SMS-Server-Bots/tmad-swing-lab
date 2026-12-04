@@ -17,6 +17,7 @@ import os
 import sqlite3
 import subprocess
 import tempfile
+import shutil
 import zipfile
 
 import numpy as np
@@ -77,17 +78,21 @@ def fetch_archives(dest: str, kinds=("weekly", "intraday")) -> None:
 
 # --------------------------------------------------------------------------- lectura
 def _read_sqlite_from_zip(zpath: str, prefix: str, query: str) -> pd.DataFrame:
-    zf = zipfile.ZipFile(zpath)
-    names = [n for n in zf.namelist() if os.path.basename(n).startswith(prefix) and n.endswith(".sqlite")]
-    if not names:
-        return pd.DataFrame()
-    with tempfile.TemporaryDirectory() as td:
-        zf.extract(names[0], td)
+    # Zip y base siempre cerrados y carpeta temporal borrada sin fallar (en Windows un archivo abierto no se borra).
+    td = tempfile.mkdtemp(prefix="tmad_zip_")
+    try:
+        with zipfile.ZipFile(zpath) as zf:
+            names = [n for n in zf.namelist() if os.path.basename(n).startswith(prefix) and n.endswith(".sqlite")]
+            if not names:
+                return pd.DataFrame()
+            zf.extract(names[0], td)
         con = sqlite3.connect(os.path.join(td, names[0]))
         try:
             return pd.read_sql(query, con)
         finally:
             con.close()
+    finally:
+        shutil.rmtree(td, ignore_errors=True)
 
 
 # Foto canónica de cierre: el último run profundo con éxito de cada día (misma regla que

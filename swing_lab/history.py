@@ -15,6 +15,7 @@ import re
 import sqlite3
 import subprocess
 import tempfile
+import shutil
 import zipfile
 
 import pandas as pd
@@ -87,28 +88,36 @@ def sync(cache_dir: str, verbose: bool = True) -> None:
     if verbose:
         print(f"HISTORIA: {len(assets)} archivos en GitHub, {len(todo)} por descargar")
     for a, need_main, need_oi in todo:
-        with tempfile.TemporaryDirectory() as td:
+        # Windows no deja borrar un archivo abierto: el zip y las bases se cierran siempre y la carpeta temporal se
+        # borra sin que un resto bloqueado pueda tumbar el proceso (04/12: TemporaryDirectory fallaba en cada archivo).
+        td = tempfile.mkdtemp(prefix="tmad_hist_")
+        try:
             zp = os.path.join(td, "z.zip")
             try:
                 _download(a["id"], zp)
-                zf = zipfile.ZipFile(zp)
             except Exception as ex:
                 print(f"HISTORIA: fallo al descargar {a['name']}: {type(ex).__name__}: {str(ex)[:120]}")
                 continue
-            if need_main:
-                try:
-                    n = _main_part(a, zf, td, e_con, i_con)
-                    if verbose:
-                        print(f"HISTORIA: {a['name']} → {n} filas")
-                except Exception as ex:
-                    print(f"HISTORIA: fallo en {a['name']}: {type(ex).__name__}: {str(ex)[:120]}")
-            if need_oi:
-                try:
-                    n = _oi_part(a, zf, td, o_con)
-                    if verbose:
-                        print(f"HISTORIA: OI {a['key']} → {n} filas")
-                except Exception as ex:
-                    print(f"HISTORIA: fallo OI en {a['name']}: {type(ex).__name__}: {str(ex)[:120]}")
+            try:
+                with zipfile.ZipFile(zp) as zf:
+                    if need_main:
+                        try:
+                            n = _main_part(a, zf, td, e_con, i_con)
+                            if verbose:
+                                print(f"HISTORIA: {a['name']} → {n} filas")
+                        except Exception as ex:
+                            print(f"HISTORIA: fallo en {a['name']}: {type(ex).__name__}: {str(ex)[:120]}")
+                    if need_oi:
+                        try:
+                            n = _oi_part(a, zf, td, o_con)
+                            if verbose:
+                                print(f"HISTORIA: OI {a['key']} → {n} filas")
+                        except Exception as ex:
+                            print(f"HISTORIA: fallo OI en {a['name']}: {type(ex).__name__}: {str(ex)[:120]}")
+            except zipfile.BadZipFile as ex:
+                print(f"HISTORIA: zip dañado {a['name']}: {str(ex)[:120]}")
+        finally:
+            shutil.rmtree(td, ignore_errors=True)
     e_con.close(); i_con.close(); o_con.close()
 
 
@@ -121,8 +130,14 @@ def _main_part(a, zf, td, e_con, i_con) -> int:
         raise RuntimeError("sin base del Scanner")
     zf.extract(names[0], td)
     src = sqlite3.connect(os.path.join(td, names[0]))
+    try:
+        if a["kind"] == "week":
+            df = pd.read_sql(CANON_Q, src)
+        else:
+            df = pd.read_sql("select ticker, captured_at_utc, current_price from scanner_snapshots", src)
+    finally:
+        src.close()
     if a["kind"] == "week":
-        df = pd.read_sql(CANON_Q, src)
         df = df.loc[:, ~df.columns.duplicated()].drop(columns=["id"], errors="ignore")
         con, table = e_con, "snap"
         if len(df):
@@ -134,9 +149,7 @@ def _main_part(a, zf, td, e_con, i_con) -> int:
                 con.execute(f"delete from snap where trade_date in ({','.join('?' * df.trade_date.nunique())})",
                             tuple(df.trade_date.unique()))
     else:
-        df = pd.read_sql("select ticker, captured_at_utc, current_price from scanner_snapshots", src)
         con, table = i_con, "px"          # duplicados (resubidas) se quitan al leer
-    src.close()
     df.to_sql(table, con, if_exists="append", index=False)
     con.execute("insert or replace into done values (?,?,?)", (a["kind"], a["key"], a["name"]))
     con.commit()
@@ -150,10 +163,12 @@ def _oi_part(a, zf, td, con) -> int:
         raise RuntimeError("sin base GEX")
     zf.extract(names[0], td)
     src = sqlite3.connect(os.path.join(td, names[0]))
-    src.execute("create temp table k as select ticker, min(captured_at_utc) t from gex_levels group by ticker")
-    df = pd.read_sql("select ticker, captured_at_utc, current_price, strike, call_oi, put_oi from gex_levels "
-                     "where (ticker, captured_at_utc) in (select ticker, t from k)", src)
-    src.close()
+    try:
+        src.execute("create temp table k as select ticker, min(captured_at_utc) t from gex_levels group by ticker")
+        df = pd.read_sql("select ticker, captured_at_utc, current_price, strike, call_oi, put_oi from gex_levels "
+                         "where (ticker, captured_at_utc) in (select ticker, t from k)", src)
+    finally:
+        src.close()
     for c in ("current_price", "strike", "call_oi", "put_oi"):
         df[c] = pd.to_numeric(df[c], errors="coerce")
     df = df[(df.call_oi.fillna(0) > 0) | (df.put_oi.fillna(0) > 0)]

@@ -14,6 +14,7 @@ Datos: Massive grouped daily (release massive-grouped-daily de tmad-swing-lab + 
 """
 from __future__ import annotations
 
+import datetime as dt
 import glob
 import json
 import os
@@ -49,8 +50,13 @@ def sync(mdir: str, repo_root: str) -> str:
         before = {p: os.path.getsize(p) for p in glob.glob(os.path.join(mdir, "grouped_daily_*.csv.gz"))}
         last = max([os.path.basename(p)[14:21] for p in before] or ["2026-11"])
         start = f"{last}-01"
+        # Hasta la sesión de HOY si en Nueva York ya son ≥ 18:00 (el VPS está en hora del Pacífico y el valor por defecto
+        # del script, «ayer», dejaba fuera la última sesión). Si aún no está publicada, no se guarda y se pide mañana.
+        et = dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=5)
+        end = (et.date() if et.hour >= 18 else et.date() - dt.timedelta(days=1)).isoformat()
         r = subprocess.run([sys.executable, os.path.join(repo_root, "ops", "massive_grouped_daily_fetch.py"),
-                            "--out", mdir, "--start", start, "--sleep", "12.5"], capture_output=True, text=True, timeout=3600)
+                            "--out", mdir, "--start", start, "--end", end, "--sleep", "12.5"],
+                           capture_output=True, text=True, timeout=3600)
         msg.append("Massive: " + (r.stdout.strip().splitlines() or ["sin salida"])[-1])
         changed = [p for p in glob.glob(os.path.join(mdir, "grouped_daily_*.csv.gz")) if os.path.getsize(p) != before.get(p)]
         if changed:
