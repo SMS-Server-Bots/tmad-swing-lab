@@ -14,7 +14,9 @@ import time
 import urllib.error
 import urllib.request
 
-URL = "https://www.sec.gov/files/structureddata/data/insider-transactions-data-sets/{y}q{q}_form345.zip"
+# La SEC movió los trimestres nuevos (2026 T2 en adelante) de «structureddata» a «datastandardsinnovation»: se prueban las dos.
+URLS = ["https://www.sec.gov/files/datastandardsinnovation/data/insider-transactions-data-sets/{y}q{q}_form345.zip",
+        "https://www.sec.gov/files/structureddata/data/insider-transactions-data-sets/{y}q{q}_form345.zip"]
 
 
 def main() -> None:
@@ -30,14 +32,21 @@ def main() -> None:
         if os.path.exists(dst) and os.path.getsize(dst) > 1_000_000:
             print("ya está", name)
         else:
-            try:
-                req = urllib.request.Request(URL.format(y=y, q=q), headers={"User-Agent": a.ua})
-                with urllib.request.urlopen(req, timeout=120) as r, open(dst, "wb") as f:
-                    f.write(r.read())
-                print("bajado", name, os.path.getsize(dst) // 1_000_000, "MB")
-            except urllib.error.HTTPError as e:
-                print("no publicado aún" if e.code == 404 else f"error {e.code}", name)
-            time.sleep(1)
+            last = None
+            for url in URLS:
+                try:
+                    req = urllib.request.Request(url.format(y=y, q=q), headers={"User-Agent": a.ua})
+                    with urllib.request.urlopen(req, timeout=120) as r:
+                        data = r.read()
+                    with open(dst, "wb") as f:
+                        f.write(data)
+                    print("bajado", name, os.path.getsize(dst) // 1_000_000, "MB"); last = None
+                    break
+                except urllib.error.HTTPError as e:
+                    last = e.code
+                time.sleep(1)
+            if last is not None:
+                print("no publicado aún" if last == 404 else f"error {last}", name)
         y, q = (y + 1, 1) if q == 4 else (y, q + 1)
 
 
