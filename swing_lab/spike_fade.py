@@ -109,7 +109,14 @@ def compute(m: pd.DataFrame):
                 spike = x if spike is None else (spike | x)
         if spike is not None:
             ev_apa[par] = spike & (dz[par] >= 1).fillna(False) & liq_any[par].fillna(False)
-    return C, sig, liq, lr, vr, cl, ev, key, ev_deb, ev_sob, ev_apa
+    # FALLO_REPETIDO_JOVEN_V1 (congelado 05/12/2026; research/secuencias_20261205): fallo = subida ≥ 1σ con volumen ≥ 2×
+    # y cierre bajo el VWAP; evento = fallo hoy con otro fallo en las 10 sesiones previas (el filtro de «joven» va en run).
+    fail = ((dz >= 1) & (vr >= 2) & (C < VW)).fillna(False).astype(bool)
+    prev = fail.shift(1).fillna(False).astype(bool)
+    for k in range(2, 11):
+        prev |= fail.shift(k).fillna(False).astype(bool)
+    ev_f2 = fail & prev & liq
+    return C, sig, liq, lr, vr, cl, ev, key, ev_deb, ev_sob, ev_apa, ev_f2
 
 
 def joven(C: pd.DataFrame, liq: pd.DataFrame) -> pd.DataFrame:
@@ -197,7 +204,7 @@ def run(mdir: str, repo_root: str, out_dir: str = "out") -> None:
     m = load(mdir)
     if m.empty:
         print(f"{VERSION}: sin datos"); return
-    C, sig, liq, lr, vr, cl, ev, key, ev_deb, ev_sob, ev_apa = compute(m)
+    C, sig, liq, lr, vr, cl, ev, key, ev_deb, ev_sob, ev_apa, ev_f2 = compute(m)
     os.makedirs("ledger", exist_ok=True); os.makedirs(out_dir, exist_ok=True)
     last_day = m.date.max()
     R = evaluate(C, sig, liq, lr, vr, cl, ev, key)
@@ -227,7 +234,13 @@ def run(mdir: str, repo_root: str, out_dir: str = "out") -> None:
                         "SOBREEXTENSION en un valor JOVEN (salida a bolsa reciente o líquido desde hace < 135 sesiones). "
                         "Estudio 2 años: −14 % a 20 sesiones (t 7,5; mediana −10 %) y −19 % a 60, los 7 trimestres; en veteranos "
                         "solo −2 % (no significativo). Muchos sin opciones o con préstamo caro: es lectura de movimiento.")
-    open(os.path.join(out_dir, "spike_fade.md"), "w", encoding="utf-8-sig").write("\n\n".join([md, md2, md3, md5, md4]))
-    open(os.path.join(out_dir, "spike_fade_scoreboard.md"), "w", encoding="utf-8-sig").write("\n\n".join([sb, sb2, sb3, sb5, sb4]))
+    Rf = evaluate(C, sig, liq, lr, vr, cl, ev_f2 & joven(C, liq), key, version="FALLO_REPETIDO_JOVEN_V1")
+    Rf.to_csv(os.path.join("ledger", "fallo_repetido_joven.csv"), index=False)
+    md6, sb6 = markdown(Rf, last_day, f"último día {last_day}", "FALLO_REPETIDO_JOVEN_V1",
+                        "SEGUNDA subida en 10 sesiones (≥ 1σ, volumen ≥ 2×) que cierra bajo el VWAP en un valor JOVEN. Estudio "
+                        "2 años: −18 % frente a pares a 20 sesiones (t 7,8; mediana −12 %; los 6 trimestres) y −23 % a 60; "
+                        "en veteranos nada. El primer fallo solo da −2,6 %: lo que cuenta es la repetición.")
+    open(os.path.join(out_dir, "spike_fade.md"), "w", encoding="utf-8-sig").write("\n\n".join([md, md2, md3, md5, md6, md4]))
+    open(os.path.join(out_dir, "spike_fade_scoreboard.md"), "w", encoding="utf-8-sig").write("\n\n".join([sb, sb2, sb3, sb5, sb6, sb4]))
     print(f"{VERSION}: {len(R)} eventos, {int((R.date == last_day).sum())} el {last_day} | DEBILIDAD_V1: {len(Rd)} | "
-          f"SOBREEXTENSION_V1: {len(Rs)} | SOBREEXT_JOVEN_V1: {len(Rj)} | APALANCADO_V1: {len(Ra)}")
+          f"SOBREEXTENSION_V1: {len(Rs)} | SOBREEXT_JOVEN_V1: {len(Rj)} | FALLO_REPETIDO_JOVEN_V1: {len(Rf)} | APALANCADO_V1: {len(Ra)}")

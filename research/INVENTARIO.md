@@ -9,6 +9,7 @@ tamaño, dos ventanas (descubrir/confirmar) o dos años, placebo cuando aplica. 
 | **Edad del valor × subida que no se sostiene** | Massive 2 años | **Jóvenes (salida a bolsa reciente o líquidos desde hace < 135 ses.): SOBREEXT −14 % (t 7,5), SPIKE −7,7 %, DEBILIDAD −5,4 %, incluso las subidas que aguantan −3 %; veteranos ≈ 0** | En papel (SOBREEXT_JOVEN) |
 | Resultados empresariales (detector propio de precio y volumen) | Massive 2 años | Mueven 2,9σ (3,9× un día normal); prima previa +0,6 % (mediana < 0); sin deriva después | Hecho; fechas exactas con EDGAR |
 | Fin del lock-up de salidas a bolsa | Massive 2 años | Nada claro (n ~100) | Cerrado |
+| Secuencias de varios días (fatiga, acumulación, pocket pivot, rachas) | Massive 2 años | **Segundo fallo en 10 sesiones en jóvenes: −18 % (t 7,8), −23 % a 60**; el resto nada o el mismo fenómeno; ninguna alcista | En papel (FALLO_REPETIDO_JOVEN) |
 | Mapa exhaustivo precio × volumen × VWAP × hueco × tendencia | Massive 2 años | 12 celdas confirman, todas bajistas | Hecho (mapa_2y) |
 | Valor hundido + CALL SURGE | Scanner 4 meses | Alcista (+2,4 %), se repite en dos ventanas | En papel (REBOTE_CALLS) |
 | CALL FADE | Scanner 4 meses | Bajista (−1,3 %), dos ventanas | En papel |
