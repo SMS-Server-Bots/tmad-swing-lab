@@ -26,12 +26,13 @@ ANTES = 90 días naturales previos a la señal (se conoce ese día). DESPUÉS = 
 
 Scripts: dilucion.py, dilucion_robustez.py.
 
-## Compras de directivos (formulario 4) como señal alcista — sin ventaja sólida
-Datos estructurados de la SEC 2024 T4–2026 T1 (12.610 compras en mercado de consejeros/directivos en 2.454 valores; T2–T3
-de 2026 pendientes de bajar: la SEC los movió de ruta). Señal en la fecha de presentación, entrada en la apertura siguiente.
-- Compra ≥ 10.000 $: +0,3 % a 5 sesiones (t 1,6), ≈ 0 a 20 y −2,6 % a 60. Racha de ≥ 2 directivos: ≈ 0.
-- Compra ≥ 100.000 $: +0,6 % a 5 sesiones (t 2,6); en pequeños +0,8 % (t 3,5) y +1,0 % a 20 (t 2,2); se pierde a 40–60.
-- CEO/CFO en jóvenes: +4,4 % a 20 sesiones (t 2,9) pero año 1 +2,0 / año 2 +12,1 (solo 4 meses) y mediana +0,5 %: inestable.
+## Compras de directivos (formulario 4) como señal alcista — CERRADO: no hay ventaja
+Datos estructurados de la SEC 2024 T4–2026 T3 (17.124 compras en mercado de consejeros/directivos en 2.949 valores).
+Señal en la fecha de presentación, entrada en la apertura siguiente; frente a pares; 5 señales × 5 cortes.
+- Compra ≥ 10.000 $: +0,2 % a 5 sesiones y +0,4 % a 20 (t < 1). Racha de ≥ 2 directivos: +0,3 % / +0,7 % (t < 1).
+- Compra ≥ 100.000 $: +0,5 % / +0,7 % (t 1,2 / 1,6). CEO/CFO: +0,5 % / +1,1 % (t ≤ 1,2).
+- Lo único con t ≈ 2: CEO/CFO en pequeños, +2,0 % a 20 sesiones (año 1 +1,6 / año 2 +2,3; mediana +0,6 %). Con ~25 cortes
+  probados es lo esperable por azar. Con los primeros 6 trimestres parecía haber algo (+0,6 % a 5 sesiones, t 2,6; CEO/CFO
+  en jóvenes +4,4 %): con los 8 trimestres se diluye.
 - Ventas de ≥ 3 directivos: nada.
-Lectura: el efecto clásico de las compras de directivos casi no aparece en este periodo; como mucho un empujón de una
-semana en valores pequeños. Repetir cuando estén T2–T3 (más muestra en el año 2). Script: directivos.py.
+Lectura: el efecto clásico de las compras de directivos no aparece en 2024–2026 en este universo. Script: directivos.py.
