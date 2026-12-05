@@ -1,0 +1,30 @@
+
+SOBREEXTENSION en JÓVENES: 469 eventos con datos SEC (de 578) | exceso 20 ses. medio -15.6 %
+   con emisión/registro/PIPE en los 90 días ANTES: 45 %  (efectiva 25 %, registro 26 %, PIPE 19 %)
+   con emisión/registro/PIPE en los 30 días DESPUÉS: 33 %  (efectiva 17 %)
+   exceso 20 ses. con PRE : -26.2 % (mediana -30.8, n 206) | sin: -6.8 % (mediana -4.5, n 249)
+   exceso 20 ses. con POST: -26.3 % (mediana -27.6, n 153) | sin: -10.1 % (mediana -6.9, n 302)
+
+SEGUNDO FALLO en JÓVENES: 155 eventos con datos SEC (de 193) | exceso 20 ses. medio -20.7 %
+   con emisión/registro/PIPE en los 90 días ANTES: 49 %  (efectiva 23 %, registro 30 %, PIPE 26 %)
+   con emisión/registro/PIPE en los 30 días DESPUÉS: 36 %  (efectiva 17 %)
+   exceso 20 ses. con PRE : -32.5 % (mediana -34.7, n 74) | sin: -9.0 % (mediana -5.8, n 75)
+   exceso 20 ses. con POST: -34.6 % (mediana -39.2, n 56) | sin: -12.3 % (mediana -7.5, n 93)
+
+SOBREEXTENSION en VETERANOS: 448 eventos con datos SEC (de 501) | exceso 20 ses. medio -1.9 %
+   con emisión/registro/PIPE en los 90 días ANTES: 14 %  (efectiva 9 %, registro 2 %, PIPE 6 %)
+   con emisión/registro/PIPE en los 30 días DESPUÉS: 12 %  (efectiva 8 %)
+   exceso 20 ses. con PRE : -4.6 % (mediana -6.4, n 61) | sin: -1.5 % (mediana -1.8, n 349)
+   exceso 20 ses. con POST: -1.7 % (mediana -0.4, n 54) | sin: -2.0 % (mediana -2.2, n 356)
+
+Control: días cualesquiera de JÓVENES: 4000 eventos con datos SEC (de 35894) | exceso 20 ses. medio -0.1 %
+   con emisión/registro/PIPE en los 90 días ANTES: 17 %  (efectiva 11 %, registro 5 %, PIPE 6 %)
+   con emisión/registro/PIPE en los 30 días DESPUÉS: 8 %  (efectiva 4 %)
+   exceso 20 ses. con PRE : -1.5 % (mediana -1.7, n 676) | sin: +0.2 % (mediana -0.7, n 3223)
+   exceso 20 ses. con POST: -2.6 % (mediana -2.2, n 325) | sin: +0.1 % (mediana -0.7, n 3574)
+
+Control: días cualesquiera de VETERANOS: 4000 eventos con datos SEC (de 84230) | exceso 20 ses. medio +0.2 %
+   con emisión/registro/PIPE en los 90 días ANTES: 13 %  (efectiva 9 %, registro 1 %, PIPE 4 %)
+   con emisión/registro/PIPE en los 30 días DESPUÉS: 4 %  (efectiva 3 %)
+   exceso 20 ses. con PRE : +0.5 % (mediana -0.3, n 466) | sin: +0.1 % (mediana -0.4, n 3246)
+   exceso 20 ses. con POST: +1.2 % (mediana -0.5, n 157) | sin: +0.1 % (mediana -0.3, n 3555)

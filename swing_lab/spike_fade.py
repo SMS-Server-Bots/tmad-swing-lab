@@ -240,6 +240,26 @@ def run(mdir: str, repo_root: str, out_dir: str = "out") -> None:
                         "SEGUNDA subida en 10 sesiones (≥ 1σ, volumen ≥ 2×) que cierra bajo el VWAP en un valor JOVEN. Estudio "
                         "2 años: −18 % frente a pares a 20 sesiones (t 7,8; mediana −12 %; los 6 trimestres) y −23 % a 60; "
                         "en veteranos nada. El primer fallo solo da −2,6 %: lo que cuenta es la repetición.")
+    # Dilución previa (SEC) en las señales de jóvenes: con emisión/registro/PIPE en 90 días caen mucho más (−26 % / −33 %).
+    try:
+        from . import sec_dilution as SD
+        rec = sorted(set(Rj.date) | set(Rf.date))[-30:]
+        tick = sorted(set(Rj[Rj.date.isin(rec)].ticker) | set(Rf[Rf.date.isin(rec)].ticker))
+        print("DILUCIÓN:", SD.refresh(tick))
+        fl, cov = SD.filings()
+        Rj, Rf = SD.annotate(Rj, fl, cov), SD.annotate(Rf, fl, cov)
+        Rj.to_csv(os.path.join("ledger", "sobreext_joven.csv"), index=False)
+        Rf.to_csv(os.path.join("ledger", "fallo_repetido_joven.csv"), index=False)
+        for R_, name, which in ((Rj, "SOBREEXT_JOVEN_V1", 5), (Rf, "FALLO_REPETIDO_JOVEN_V1", 6)):
+            t = R_[R_.date == last_day]
+            dl = ("Dilución previa (SEC, 90 días) de las señales del día: " + ", ".join(
+                f"{r.ticker} {r.dilucion_90d}{' (' + r.dilucion_tipo + ')' if r.dilucion_tipo else ''}" for r in t.itertuples())) if len(t) else ""
+            if which == 5:
+                md5 = md5 + ("\n\n" + dl if dl else ""); sb5 = sb5 + "\n\n" + SD.split_scoreboard(R_, name)
+            else:
+                md6 = md6 + ("\n\n" + dl if dl else ""); sb6 = sb6 + "\n\n" + SD.split_scoreboard(R_, name)
+    except Exception as ex:
+        print(f"DILUCIÓN: fallo {type(ex).__name__}: {str(ex)[:150]}")
     open(os.path.join(out_dir, "spike_fade.md"), "w", encoding="utf-8-sig").write("\n\n".join([md, md2, md3, md5, md6, md4]))
     open(os.path.join(out_dir, "spike_fade_scoreboard.md"), "w", encoding="utf-8-sig").write("\n\n".join([sb, sb2, sb3, sb5, sb6, sb4]))
     print(f"{VERSION}: {len(R)} eventos, {int((R.date == last_day).sum())} el {last_day} | DEBILIDAD_V1: {len(Rd)} | "

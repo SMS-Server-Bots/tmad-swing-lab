@@ -10,6 +10,7 @@ tamaño, dos ventanas (descubrir/confirmar) o dos años, placebo cuando aplica. 
 | Resultados empresariales (detector propio de precio y volumen) | Massive 2 años | Mueven 2,9σ (3,9× un día normal); prima previa +0,6 % (mediana < 0); sin deriva después | Hecho; fechas exactas con EDGAR |
 | Fin del lock-up de salidas a bolsa | Massive 2 años | Nada claro (n ~100) | Cerrado |
 | Secuencias de varios días (fatiga, acumulación, pocket pivot, rachas) | Massive 2 años | **Segundo fallo en 10 sesiones en jóvenes: −18 % (t 7,8), −23 % a 60**; el resto nada o el mismo fenómeno; ninguna alcista | En papel (FALLO_REPETIDO_JOVEN) |
+| **Dilución previa (SEC) × señal de joven** | EDGAR + Massive 2 años | **Con emisión/registro/PIPE en 90 días: SOBREEXT joven −26 % (t 4,1), segundo fallo −33 % (t 11); sin ella −7 % / −9 %**. Es el mecanismo | Marcado en papel (sec_dilution.py) |
 | Mapa exhaustivo precio × volumen × VWAP × hueco × tendencia | Massive 2 años | 12 celdas confirman, todas bajistas | Hecho (mapa_2y) |
 | Valor hundido + CALL SURGE | Scanner 4 meses | Alcista (+2,4 %), se repite en dos ventanas | En papel (REBOTE_CALLS) |
 | CALL FADE | Scanner 4 meses | Bajista (−1,3 %), dos ventanas | En papel |

@@ -1,0 +1,17 @@
+SOBREEXT joven         con emisión previa               n  206 |  -26.2 % (t -4.1; año1 -18.5 / año2 -31.6; mediana -30.8; cae 80 %; 1 por valor -23.2 %)
+SOBREEXT joven           · emisión efectiva (424B)      n  115 |  -25.9 % (t -7.8; año1 -17.0 / año2 -32.0; mediana -33.1; cae 79 %; 1 por valor -19.7 %)
+SOBREEXT joven           · registro (S-1/S-3/F-1/F-3)   n  122 |  -30.5 % (t -3.7; año1 -21.7 / año2 -34.3; mediana -36.6; cae 85 %; 1 por valor -30.7 %)
+SOBREEXT joven           · PIPE (8-K 3.02)              n   87 |  -33.1 % (t -11.2; año1 -27.3 / año2 -38.8; mediana -38.1; cae 85 %; 1 por valor -28.9 %)
+SOBREEXT joven         SIN nada previo                  n  249 |   -6.8 % (t -4.1; año1 -2.7 / año2 -13.9; mediana -4.5; cae 62 %; 1 por valor -7.1 %)
+
+Segundo fallo joven    con emisión previa               n   74 |  -32.5 % (t -11.0; año1 -27.3 / año2 -35.3; mediana -34.7; cae 89 %; 1 por valor -31.1 %)
+Segundo fallo joven      · emisión efectiva (424B)      n   34 |  -30.4 % (t -7.2; año1 -19.6 / año2 -37.0; mediana -29.3; cae 85 %; 1 por valor -28.6 %)
+Segundo fallo joven      · registro (S-1/S-3/F-1/F-3)   n   45 |  -35.6 % (t -13.0; año1 -26.3 / año2 -39.0; mediana -36.0; cae 91 %; 1 por valor -36.0 %)
+Segundo fallo joven      · PIPE (8-K 3.02)              n   38 |  -36.0 % (t -8.7; año1 -34.8 / año2 -36.8; mediana -39.7; cae 95 %; 1 por valor -33.5 %)
+Segundo fallo joven    SIN nada previo                  n   75 |   -9.0 % (t -3.2; año1 -8.8 / año2 -9.2; mediana -5.8; cae 65 %; 1 por valor -10.1 %)
+
+SOBREEXT veterano      con emisión previa               n   61 |   -4.6 % (t -1.5; año1 -3.4 / año2 -4.9; mediana -6.4; cae 62 %; 1 por valor -3.3 %)
+SOBREEXT veterano        · emisión efectiva (424B)      n   40 |   -6.6 % (t -2.2; año1 -4.8 / año2 -6.9; mediana -10.2; cae 65 %; 1 por valor -4.9 %)
+SOBREEXT veterano        · registro (S-1/S-3/F-1/F-3)   n   10 |  -10.3 % (t -1.3; año1 +nan / año2 -10.3; mediana -16.4; cae 70 %; 1 por valor -6.3 %)
+SOBREEXT veterano        · PIPE (8-K 3.02)              n   26 |   -1.5 % (t -0.5; año1 +2.3 / año2 -2.7; mediana -5.7; cae 62 %; 1 por valor -1.6 %)
+SOBREEXT veterano      SIN nada previo                  n  349 |   -1.5 % (t -0.7; año1 +1.7 / año2 -2.4; mediana -1.8; cae 56 %; 1 por valor -1.3 %)
