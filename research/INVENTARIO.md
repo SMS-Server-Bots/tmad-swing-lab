@@ -12,6 +12,7 @@ tamaño, dos ventanas (descubrir/confirmar) o dos años, placebo cuando aplica. 
 | Secuencias de varios días (fatiga, acumulación, pocket pivot, rachas) | Massive 2 años | **Segundo fallo en 10 sesiones en jóvenes: −18 % (t 7,8), −23 % a 60**; el resto nada o el mismo fenómeno; ninguna alcista | En papel (FALLO_REPETIDO_JOVEN) |
 | **Dilución previa (SEC) × señal de joven** | EDGAR + Massive 2 años | **Con emisión/registro/PIPE en 90 días: SOBREEXT joven −26 % (t 4,1), segundo fallo −33 % (t 11); sin ella −7 % / −9 %**. Es el mecanismo | Marcado en papel (sec_dilution.py) |
 | Compras de directivos (formulario 4) | SEC 2024 T4–2026 T3 (17.124 compras) | Nada: todo |t| < 2 salvo CEO/CFO en pequeños (+2,0 % a 20 ses., t 2,0) entre ~25 cortes | Cerrado |
+| Tipos de noticia oficial (items de 8-K) | SEC + Massive 2 años | Todo bajista y de financiación: **PIPE (3.02) −6,5 % a 20 ses. (t 7,6), jóvenes −11 %**; acuerdos (1.01) jóvenes −5 %; exclusión de bolsa, auditor, derechos −13 a −15 % a 60; resultados ≈ 0; nada alcista | Hecho |
 | Mapa exhaustivo precio × volumen × VWAP × hueco × tendencia | Massive 2 años | 12 celdas confirman, todas bajistas | Hecho (mapa_2y) |
 | Valor hundido + CALL SURGE | Scanner 4 meses | Alcista (+2,4 %), se repite en dos ventanas | En papel (REBOTE_CALLS) |
 | CALL FADE | Scanner 4 meses | Bajista (−1,3 %), dos ventanas | En papel |

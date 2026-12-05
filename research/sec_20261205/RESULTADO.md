@@ -36,3 +36,18 @@ Señal en la fecha de presentación, entrada en la apertura siguiente; frente a 
   en jóvenes +4,4 %): con los 8 trimestres se diluye.
 - Ventas de ≥ 3 directivos: nada.
 Lectura: el efecto clásico de las compras de directivos no aparece en 2024–2026 en este universo. Script: directivos.py.
+
+## ¿Qué noticia oficial va seguida de movimiento? (items de 8-K, 05/12)
+20 tipos de 8-K × todos/jóvenes/veteranos, entrada en la apertura siguiente a la presentación; exigencia |t| ≥ 3 y mismo
+signo los dos años (por la cantidad de pruebas). Todo lo que pasa es BAJISTA y casi todo de financiación o apuros:
+- **8-K 3.02 (venta de acciones no registrada, PIPE): −6,5 % a 20 sesiones (t 7,6; −6,2 / −6,6; n 930) y −8,7 % a 60;
+  en jóvenes −11,1 % y −17,8 % a 60.** Es una señal por sí sola, sin condición de precio.
+- 8-K 1.01 (acuerdo importante; en pequeños suelen ser acuerdos de financiación): −2,1 % a 20 (t 7,8); jóvenes −5,0 %, −7,7 % a 60.
+- A 60 sesiones también: aviso de exclusión de bolsa (3.01) −14,8 %; cambio de derechos de accionistas (3.03) en jóvenes
+  −13 %; cambio de auditor (4.01) en jóvenes −15 % (n 34); compra/venta de activos (2.01) en jóvenes −9 %.
+- Resultados (2.02) tras la presentación: ≈ 0 (sin deriva posterior, como con el detector propio).
+- Único positivo: reestructuración/despidos (2.05) en veteranos +7,2 % a 60 (t 3,1; n 114), pero ≈ 0 a 20: probablemente azar.
+- Participaciones de activistas (13D): sin datos; desde 2025 la SEC las publica como «SCHEDULE 13D/13G» y la descarga no
+  las incluía (habría que relanzarla con esos formularios).
+Lectura: el «por qué» de los movimientos previsibles es siempre el mismo: empresas jóvenes que se financian emitiendo
+acciones. No aparece nada alcista. Script: items_8k.py (tabla completa en items_8k.csv).
