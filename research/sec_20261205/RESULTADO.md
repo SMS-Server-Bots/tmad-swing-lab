@@ -51,3 +51,13 @@ signo los dos años (por la cantidad de pruebas). Todo lo que pasa es BAJISTA y 
   las incluía (habría que relanzarla con esos formularios).
 Lectura: el «por qué» de los movimientos previsibles es siempre el mismo: empresas jóvenes que se financian emitiendo
 acciones. No aparece nada alcista. Script: items_8k.py (tabla completa en items_8k.csv).
+
+## Comprobación de realidad: ¿cuántas de estas caídas tienen opciones? (07/12)
+Universo TMAD = 1.330 valores con flujo de opciones en el escáner (jul–dic 2026; aproximado para 2025).
+| | En universo TMAD | Fuera |
+|---|---|---|
+| SOBREEXT joven con dilución | 48 de 206 (23 %): −5,1 % (mediana −6,3 %) | −32,7 % |
+| SOBREEXT joven sin dilución | 110 de 249: +1,4 % | −13,2 % |
+| Segundo fallo joven con dilución | 17 de 74: −17,7 % (n pequeño) | −36,9 % |
+Las grandes caídas están casi todas en valores SIN opciones (o con opciones ilíquidas): para operarlas con puts apenas hay
+casos. Dentro del universo con opciones el efecto es mucho menor.
