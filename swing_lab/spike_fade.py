@@ -224,6 +224,37 @@ def run(mdir: str, repo_root: str, out_dir: str = "out") -> None:
                         "10–150 M$/día, nulo en los grandes.")
     Ra = evaluate(C, sig, liq, lr, vr, cl, ev_apa, key, version="APALANCADO_V1")
     Ra.to_csv(os.path.join("ledger", "apalancado.csv"), index=False)
+    # MOMENTUM_REGIMEN_V1 (congelado 08/12/2026; research/estados_gex_20261208): en el universo CON OPCIONES (valores del
+    # escáner TMAD), valor en el 20 % con mejor tendencia de 20 días + día de volumen 2–3×, SOLO si el SPY está sobre su media
+    # de 50 sesiones y su volatilidad de 20 días bajo la mediana de 250. Estudio 2 años: +2,4 % a 20 sesiones, +3,0 % a 60
+    # (t 4,3), mediana frente a pares negativa (pocos ganadores grandes); en otros regímenes no funciona.
+    Rm = None
+    try:
+        import sqlite3
+        uni_p = os.path.join("history_cache", "eod.sqlite")
+        if os.path.exists(uni_p) and "SPY" in C.columns:
+            uni = {r[0] for r in sqlite3.connect(uni_p).execute("select distinct ticker from snap")}
+            U = pd.DataFrame(np.broadcast_to(C.columns.isin(sorted(uni))[None, :], C.shape), index=C.index, columns=C.columns)
+            lu = liq & U
+            q20 = np.log(C / C.shift(20)).where(lu).rank(axis=1, pct=True)
+            spy = C["SPY"]; vol20 = np.log(spy).diff().rolling(20).std()
+            regime = (spy > spy.rolling(50).mean()) & (vol20 < vol20.rolling(250, min_periods=120).median())
+            REGM = pd.DataFrame(np.broadcast_to(regime.fillna(False).values[:, None], C.shape), index=C.index, columns=C.columns)
+            ev_mom = (q20 >= 0.8) & (vr >= 2) & (vr < 3) & lu & REGM
+            Rm = evaluate(C, sig, liq, lr, vr, cl, ev_mom, key, version="MOMENTUM_REGIMEN_V1")
+            Rm.to_csv(os.path.join("ledger", "momentum_regimen.csv"), index=False)
+            estado = "ACTIVO" if bool(regime.iloc[-1]) else "APAGADO (SPY bajo su media de 50 o volatilidad alta)"
+            md7, sb7 = markdown(Rm, last_day, f"último día {last_day}; régimen hoy: {estado}", "MOMENTUM_REGIMEN_V1",
+                                "Valor con opciones en el 20 % con mejor tendencia de 20 días y volumen 2–3×, solo con SPY sobre su "
+                                "media de 50 y volatilidad baja. Estudio 2 años: +2,4 % a 20 sesiones y +3,0 % a 60 (t 4,3); en "
+                                "absoluto +8 % de media a 60 (sube el 56 %). Fuera de ese régimen no funciona.", bullish=True)
+            md7 = md7.replace("PAPEL, lectura ALCISTA", f"PAPEL, régimen {estado.split(' ')[0]}, lectura ALCISTA")
+        else:
+            md7 = sb7 = ""
+            print("MOMENTUM_REGIMEN_V1: sin caché de historia o sin SPY; se omite")
+    except Exception as ex:
+        md7 = sb7 = ""
+        print(f"MOMENTUM_REGIMEN_V1: fallo {type(ex).__name__}: {str(ex)[:150]}")
     md4, sb4 = markdown(Ra, last_day, f"último día {last_day}", "APALANCADO_V1",
                         "Subyacente (megacaps e índices) sube ≥ 1σ y su producto apalancado ALCISTA negocia ≥ 3× su volumen "
                         "(lógica de confirmación apalancada del bot). Estudio 2 años: +2,1 % a 20 sesiones (n 52, evidencia débil).",
@@ -260,7 +291,7 @@ def run(mdir: str, repo_root: str, out_dir: str = "out") -> None:
                 md6 = md6 + ("\n\n" + dl if dl else ""); sb6 = sb6 + "\n\n" + SD.split_scoreboard(R_, name)
     except Exception as ex:
         print(f"DILUCIÓN: fallo {type(ex).__name__}: {str(ex)[:150]}")
-    open(os.path.join(out_dir, "spike_fade.md"), "w", encoding="utf-8-sig").write("\n\n".join([md, md2, md3, md5, md6, md4]))
-    open(os.path.join(out_dir, "spike_fade_scoreboard.md"), "w", encoding="utf-8-sig").write("\n\n".join([sb, sb2, sb3, sb5, sb6, sb4]))
+    open(os.path.join(out_dir, "spike_fade.md"), "w", encoding="utf-8-sig").write("\n\n".join(x for x in [md, md2, md3, md5, md6, md4, md7] if x))
+    open(os.path.join(out_dir, "spike_fade_scoreboard.md"), "w", encoding="utf-8-sig").write("\n\n".join(x for x in [sb, sb2, sb3, sb5, sb6, sb4, sb7] if x))
     print(f"{VERSION}: {len(R)} eventos, {int((R.date == last_day).sum())} el {last_day} | DEBILIDAD_V1: {len(Rd)} | "
-          f"SOBREEXTENSION_V1: {len(Rs)} | SOBREEXT_JOVEN_V1: {len(Rj)} | FALLO_REPETIDO_JOVEN_V1: {len(Rf)} | APALANCADO_V1: {len(Ra)}")
+          f"SOBREEXTENSION_V1: {len(Rs)} | SOBREEXT_JOVEN_V1: {len(Rj)} | FALLO_REPETIDO_JOVEN_V1: {len(Rf)} | APALANCADO_V1: {len(Ra)} | MOMENTUM_REGIMEN_V1: {len(Rm) if Rm is not None else '—'}")

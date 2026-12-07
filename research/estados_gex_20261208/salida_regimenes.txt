@@ -1,0 +1,15 @@
+[universo con opciones: 1283 valores en Massive; valor-días líquidos 463961]
+días por régimen y año:
+col_0  SPY↑ vol alta  SPY↑ vol baja  SPY↓ vol alta  SPY↓ vol baja
+row_0                                                            
+1                 15             90              3              3
+2                 77            101             44             27
+
+=== 5 sesiones: 275 celdas-régimen; descubiertas 0; CONFIRMADAS 0 ===
+
+=== 20 sesiones: 275 celdas-régimen; descubiertas 7; CONFIRMADAS 0 ===
+
+=== 60 sesiones: 275 celdas-régimen; descubiertas 41; CONFIRMADAS 3 ===
+  [SPY↑ vol baja] +1…+3σ · hundido                     año 1 -3.59% (t -3.4, n 1154) | año 2 -3.09% (t -4.1, n 1044)
+  [SPY↑ vol baja] plano · vol 0,8–2×                   año 1 -0.60% (t -7.7, n 39002) | año 2 -0.16% (t -2.4, n 30046)
+  [SPY↑ vol baja] vol 2–3× · fuerte                    año 1 +3.27% (t +4.8, n 866) | año 2 +2.87% (t +2.1, n 756)
