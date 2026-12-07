@@ -1,0 +1,20 @@
+[universo con opciones: 1283 valores en Massive; valor-días líquidos 463961]
+valores con ETF asignado (mapa del año 1): 848 de 1122 | {'XLP': 77, 'ARKK': 44, 'SMH': 42, 'SOXX': 41, 'ARKF': 41, 'XRT': 40, 'XOP': 32, 'XLE': 30}
+
+Robustez: momentum con volumen con SPY y sector alcistas tranquilos
+base (20 % mejor tendencia + volumen 2–3×)                 n=  739  5d +0.59% (t +0.5; +0.3/+1.1; med -0.21)  20d +2.64% (t +0.7; +2.4/+3.2; med +1.17)  40d +2.97% (t +0.8; +3.1/+2.7; med -0.65)  60d +6.14% (t +3.8; +4.9/+9.4; med +0.64)
+solo momentum (sin condición de volumen)                   n=17038  5d +0.29% (t +0.7; +0.4/+0.2; med -0.16)  20d +0.79% (t +0.2; +1.0/+0.4; med -1.20)  40d +3.06% (t +1.0; +3.3/+2.6; med -0.32)  60d +6.82% (t +1.9; +7.8/+4.1; med +1.42)
+momentum + volumen ≥ 2×                                    n= 1142  5d +0.18% (t -0.2; -0.3/+1.1; med -0.26)  20d +2.05% (t +0.8; +1.5/+3.3; med +0.39)  40d +2.08% (t +0.5; +1.9/+2.5; med -1.72)  60d +5.49% (t +2.1; +4.8/+7.3; med -0.49)
+momentum + volumen ≥ 3× (euforia)                          n=  403  5d -0.58% (t -2.2; -1.4/+1.2; med -0.55)  20d +0.96% (t +0.4; -0.2/+3.3; med -1.15)  40d +0.42% (t +0.0; -0.3/+2.1; med -2.65)  60d +4.26% (t +0.2; +4.8/+2.8; med -2.80)
+10 % mejor tendencia + volumen 2–3×                        n=  445  5d +0.39% (t -0.4; +0.5/+0.1; med -0.23)  20d +2.96% (t +0.8; +3.0/+3.0; med +1.90)  40d +4.01% (t +1.4; +4.6/+2.7; med -2.97)  60d +7.57% (t +3.4; +6.1/+11.3; med -0.29)
+tendencia 60–80 % + volumen 2–3× (placebo)                 n=  434  5d -0.65% (t -1.2; -0.7/-0.4; med -0.68)  20d -1.07% (t -1.6; -1.3/-0.5; med -1.68)  40d -0.37% (t -0.6; -0.0/-1.2; med -0.96)  60d +0.24% (t -0.7; +0.4/-0.4; med -2.32)
+todos los valores en doble régimen (base)                  n=14391  5d +0.07% (t +0.9; -0.0/+0.2; med -0.18)  20d +0.46% (t +0.3; +0.3/+0.8; med -0.79)  40d +1.25% (t +1.1; +1.1/+1.6; med -1.10)  60d +2.45% (t +4.1; +2.1/+3.3; med -1.15)
+una por valor cada 20 sesiones                             n=  509  5d +0.63% (t +0.4; +0.5/+0.9; med -0.36)  20d +2.76% (t +0.7; +2.0/+4.0; med +1.42)  40d +2.45% (t +0.4; +2.1/+3.2; med -0.20)  60d +6.29% (t +2.8; +5.4/+8.4; med +1.48)
+absoluto 60 ses. (una por valor): media +14.7 %, mediana +7.7 %, sube 63 % (n 457)
+por trimestre (60 ses.):
+q       2025Q2  2025Q3  2025Q4  2026Q1  2026Q2
+count     77.0   358.0    71.0   112.0    61.0
+mean       1.5     7.9     0.3    13.9    -5.8
+median    -6.3     2.2    -5.3    10.1   -11.0
+por sector (60 ses.): SOXX 152: +22.2%, ARKK 93: -13.8%, ARKF 50: -16.4%, SMH 39: +25.6%, XLK 37: +27.1%, XAR 35: +3.7%, ARKG 30: -4.5%, XBI 24: +24.7%, XME 24: +6.4%, URA 20: +17.2%
+10 valores que más suman: 99 % ['SNDK', 'AAOI', 'BE', 'IREN', 'ICHR', 'FLNC', 'FORM', 'AEHR', 'UUUU', 'CIFR']

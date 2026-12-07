@@ -1,0 +1,24 @@
+[universo con opciones: 1283 valores en Massive; valor-días líquidos 463961]
+valores con ETF asignado (mapa del año 1): 848 de 1122 | {'XLP': 77, 'ARKK': 44, 'SMH': 42, 'SOXX': 41, 'ARKF': 41, 'XRT': 40, 'XOP': 32, 'XLE': 30}
+
+P1 momentum con volumen según régimen (exceso frente a pares con opciones)
+SPY↑ tranquilo · sector↑ tranquilo                         n=  739  5d +0.59% (t +0.5; +0.3/+1.1; med -0.21)  20d +2.64% (t +0.7; +2.4/+3.2; med +1.17)  40d +2.97% (t +0.8; +3.1/+2.7; med -0.65)  60d +6.14% (t +3.8; +4.9/+9.4; med +0.64)
+SPY↑ tranquilo · sector no                                 n=  653  5d +1.45% (t +3.5; +1.7/+1.3; med +0.41)  20d +2.45% (t +2.1; -0.9/+4.2; med +0.21)  40d +1.15% (t +0.7; -0.2/+1.9; med -2.79)  60d +1.28% (t +0.8; +2.5/+0.5; med -3.15)
+SPY no · sector↑ tranquilo                                 n=  153  5d +4.05% (t +2.6; +1.5/+4.4; med +1.69)  20d +1.29% (t +0.8; +3.1/+1.0; med -0.97)  40d +0.54% (t +0.1; +4.1/-0.1; med -0.57)  60d -4.55% (t -0.3; +3.3/-6.0; med -7.32)
+SPY no · sector no                                         n=  757  5d +0.53% (t +0.9; +1.8/+0.3; med -0.10)  20d +2.12% (t +0.8; +1.0/+2.4; med -1.05)  40d +3.04% (t +1.3; +4.1/+2.8; med -0.53)  60d +1.46% (t +0.6; +11.1/-0.6; med -4.70)
+
+P2 líder de su sector (tendencia relativa a su ETF en el 20 % alto)
+líder · sector alcista tranquilo                           n=17891  5d +0.24% (t -0.4; +0.3/+0.2; med -0.20)  20d +0.26% (t -1.5; +0.7/-0.3; med -1.46)  40d +2.21% (t -0.4; +3.2/+0.6; med -1.13)  60d +4.72% (t -0.1; +6.5/+1.5; med -0.88)
+líder · sector no tranquilo/bajista                        n=38737  5d +0.05% (t +1.4; +0.3/-0.0; med -0.27)  20d +0.59% (t +1.9; +0.4/+0.7; med -0.94)  40d +1.38% (t +1.9; +0.4/+1.7; med -1.42)  60d +2.16% (t +2.5; +3.0/+1.9; med -2.72)
+rezagado (20 % bajo) · sector alcista tranquilo            n=17998  5d -0.00% (t +2.0; -0.3/+0.3; med -0.40)  20d +0.37% (t +1.4; +0.1/+0.8; med -1.23)  40d +0.10% (t +0.1; -0.0/+0.3; med -3.11)  60d -0.49% (t -1.3; -1.2/+0.7; med -4.84)
+
+P3 contagio: día fuerte del ETF y el valor se queda atrás
+ETF sube fuerte, valor rezagado · sector tranquilo         n= 1139  5d -0.30% (t -0.3; +0.2/-0.9; med -0.34)  20d -0.65% (t -1.7; +0.4/-2.0; med -1.19)  40d -0.68% (t -0.5; +1.4/-3.8; med -2.00)  60d -0.51% (t -0.6; +1.4/-3.6; med -1.91)
+ETF sube fuerte, valor rezagado · resto                    n= 2376  5d +0.11% (t +1.5; +0.1/+0.1; med +0.04)  20d +0.33% (t +1.4; -0.0/+0.4; med -0.16)  40d +0.42% (t +1.7; -1.0/+0.8; med -1.58)  60d +0.33% (t +2.0; -0.9/+0.7; med -1.92)
+ETF cae fuerte, valor aguanta · sector tranquilo           n=  499  5d +0.07% (t -0.5; +0.2/-0.2; med +0.07)  20d +0.31% (t -0.8; +0.9/-0.5; med -1.39)  40d +1.02% (t +0.4; +3.0/-2.3; med -2.36)  60d +4.12% (t +0.9; +5.8/+0.5; med -0.68)
+ETF cae fuerte, valor aguanta · resto                      n= 2399  5d -0.08% (t -0.1; +0.0/-0.1; med -0.18)  20d -0.10% (t +0.1; +0.2/-0.2; med -0.71)  40d -0.17% (t -0.1; -0.0/-0.2; med -1.71)  60d -0.08% (t -0.2; -1.8/+0.7; med -2.37)
+
+P4 cambio de tendencia del sector: el ETF recupera su media de 50 tras ≥ 20 sesiones por debajo
+valores del sector el día del cambio                       n= 2282  5d -0.08% (t -1.1; -0.9/+0.3; med -0.08)  20d -0.13% (t -1.3; -0.2/-0.1; med -0.56)  40d +0.39% (t +0.6; +0.7/+0.2; med -0.92)  60d -0.03% (t +0.7; +0.8/-0.5; med -0.99)
+   · con momentum propio (20 % mejor tendencia)            n=  505  5d -0.70% (t -0.5; -1.7/-0.1; med -0.67)  20d -0.07% (t +0.2; -0.9/+0.5; med -1.65)  40d +0.14% (t +1.6; +1.0/-0.5; med -2.06)  60d -0.96% (t +0.8; +1.8/-3.3; med -3.67)
+valores del sector cuando el ETF PIERDE su media tras ≥ 20 sobre ella n= 3185  5d +0.30% (t +2.1; +0.7/-0.0; med -0.02)  20d +0.60% (t +1.4; +1.8/-0.4; med -0.14)  40d +1.77% (t +1.2; +3.8/-0.2; med -0.81)  60d +1.80% (t +0.7; +3.5/-0.1; med -2.57)

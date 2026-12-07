@@ -242,6 +242,27 @@ def run(mdir: str, repo_root: str, out_dir: str = "out") -> None:
             REGM = pd.DataFrame(np.broadcast_to(regime.fillna(False).values[:, None], C.shape), index=C.index, columns=C.columns)
             ev_mom = (q20 >= 0.8) & (vr >= 2) & (vr < 3) & lu & REGM
             Rm = evaluate(C, sig, liq, lr, vr, cl, ev_mom, key, version="MOMENTUM_REGIMEN_V1")
+            # Marca (no cambia la regla): ETF de sector de cada señal (el de la lista del bot que más correlaciona con el
+            # valor en exceso del SPY, ≥ 0,3) y si ese sector estaba alcista y tranquilo ese día. Estudio: con sector alcista
+            # tranquilo +6,1 % a 60 sesiones (mediana +0,6 %) frente a +1,3 % sin él, pero concentrado en semis/IA.
+            try:
+                SECTOR_ETFS = ["XLK", "XLF", "XLE", "XLV", "XLY", "XLP", "XLI", "XLB", "XLU", "XLRE", "XLC", "SMH", "SOXX", "IGV",
+                               "HACK", "CIBR", "KBE", "KRE", "XBI", "IBB", "OIH", "XOP", "XRT", "XHB", "ITB", "JETS", "ITA", "XAR",
+                               "XME", "SLX", "GDX", "GDXJ", "TAN", "ARKK", "ARKG", "ARKF", "BOTZ", "ROBO", "URA", "COPX", "LIT",
+                               "REMX", "MJ"]
+                etfs = [e for e in SECTOR_ETFS if e in C.columns]
+                ex = lr.sub(lr["SPY"], axis=0).iloc[-250:]
+                tick = sorted(set(Rm.ticker))
+                Zs = (ex[tick] - ex[tick].mean()) / ex[tick].std(); Ze = (ex[etfs] - ex[etfs].mean()) / ex[etfs].std()
+                corr = (Zs.fillna(0).T @ Ze.fillna(0)) / (ex[tick].notna().sum().values[:, None] - 1).clip(1)
+                best = corr.idxmax(axis=1).where(corr.max(axis=1) >= 0.3)
+                Ce = C[etfs]; v20e = np.log(Ce).diff().rolling(20).std()
+                reg_e = (Ce > Ce.rolling(50).mean()) & (v20e < v20e.rolling(250, min_periods=120).median())
+                Rm["sector_etf"] = Rm.ticker.map(best)
+                Rm["sector_tranquilo"] = [("sí" if bool(reg_e.at[d, e]) else "no") if isinstance(e, str) and d in reg_e.index else "sin sector"
+                                          for d, e in zip(Rm.date, Rm.sector_etf)]
+            except Exception as ex_:
+                print(f"MOMENTUM_REGIMEN_V1: sin marca de sector ({type(ex_).__name__}: {str(ex_)[:100]})")
             Rm.to_csv(os.path.join("ledger", "momentum_regimen.csv"), index=False)
             estado = "ACTIVO" if bool(regime.iloc[-1]) else "APAGADO (SPY bajo su media de 50 o volatilidad alta)"
             md7, sb7 = markdown(Rm, last_day, f"último día {last_day}; régimen hoy: {estado}", "MOMENTUM_REGIMEN_V1",
@@ -249,6 +270,17 @@ def run(mdir: str, repo_root: str, out_dir: str = "out") -> None:
                                 "media de 50 y volatilidad baja. Estudio 2 años: +2,4 % a 20 sesiones y +3,0 % a 60 (t 4,3); en "
                                 "absoluto +8 % de media a 60 (sube el 56 %). Fuera de ese régimen no funciona.", bullish=True)
             md7 = md7.replace("PAPEL, lectura ALCISTA", f"PAPEL, régimen {estado.split(' ')[0]}, lectura ALCISTA")
+            if "sector_tranquilo" in Rm.columns:
+                tb = ["### MOMENTUM_REGIMEN_V1 según el régimen de su sector", "",
+                      "| Modo | Sector alcista tranquilo | Cerrados | Exceso medio 20 ses. | Mediana | Aciertos | Abiertos |", "|---|---|---:|---:|---:|---:|---:|"]
+                for mode in ("PROSPECTIVE", "HISTORICAL"):
+                    for v in ("sí", "no", "sin sector"):
+                        x = Rm[(Rm["mode"] == mode) & (Rm.sector_tranquilo == v)]; c_ = x[x.status == "CERRADO"]
+                        if len(x):
+                            tb.append(f"| {mode} | {v} | {len(c_)} | " + (f"{c_.excess20.mean()*100:+.2f} % | {c_.excess20.median()*100:+.2f} % | "
+                                      f"{(c_.excess20 > 0).mean()*100:.0f} % |" if len(c_) else "— | — | — |") + f" {int((x.status != 'CERRADO').sum())} |")
+                tb += ["", "Estudio (2 años, a 60 sesiones): con sector alcista tranquilo +6,1 % (mediana +0,6 %) frente a +1,3 %; casi todo de semis/IA."]
+                sb7 = sb7 + "\n\n" + "\n".join(tb)
         else:
             md7 = sb7 = ""
             print("MOMENTUM_REGIMEN_V1: sin caché de historia o sin SPY; se omite")
