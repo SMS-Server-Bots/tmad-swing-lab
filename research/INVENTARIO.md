@@ -15,6 +15,7 @@ tamaño, dos ventanas (descubrir/confirmar) o dos años, placebo cuando aplica. 
 | Tipos de noticia oficial (items de 8-K) | SEC + Massive 2 años | Todo bajista y de financiación: **PIPE (3.02) −6,5 % a 20 ses. (t 7,6), jóvenes −11 %**; acuerdos (1.01) jóvenes −5 %; exclusión de bolsa, auditor, derechos −13 a −15 % a 60; resultados ≈ 0; nada alcista | Hecho |
 | **Universo con opciones (desde 07/12 el foco)** | Massive 2 años, 1.283 valores | Familias bajistas casi desaparecen (SOBREEXT −1,8 %); mapa: 0 celdas confirmadas a 5 y 20 sesiones | Hecho |
 | Posicionamiento en opciones antes de resultados | SEC + TMAD, 1.486 resultados | Dirección: nada (una correlación de −0,3 era una trampa del precio); deriva 20 ses. tras resultados débilmente contraria al flujo de calls (−0,1) | Candidata débil |
+| Etiquetas exactas del escáner con entrada intradía (caso VXX de Alessio) | 93 sesiones intradía | La de VXX (Call Buying + High Call GEX) sale ~22 veces al día: −0,3 % al día siguiente, −1,1 % a 5 ses., sube el 37 %; ninguna etiqueta tiene ventaja | Cerrado |
 | Mapa exhaustivo precio × volumen × VWAP × hueco × tendencia | Massive 2 años | 12 celdas confirman, todas bajistas | Hecho (mapa_2y) |
 | Valor hundido + CALL SURGE | Scanner 4 meses | Alcista (+2,4 %), se repite en dos ventanas | En papel (REBOTE_CALLS) |
 | CALL FADE | Scanner 4 meses | Bajista (−1,3 %), dos ventanas | En papel |
