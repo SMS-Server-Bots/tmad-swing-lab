@@ -1,0 +1,21 @@
+resultados con reacción medible: 1486 | valores: 847 | |reacción| media 2.38σ
+
+Correlación de rango con la reacción (dirección) y con su tamaño (|reacción|), por temporada
+dato                         n |  dir T1  dir T2 |  tam T1  tam T2 | deriva20 T1     T2
+otm_call_volume_z          918 |  +0.004  -0.054 |  -0.133  -0.008 |      -0.106 -0.060
+otm_put_volume_z           918 |  -0.031  +0.054 |  -0.074  -0.010 |      -0.000 +0.093
+call_menos_put_z           918 |  +0.016  -0.084 |  -0.071  -0.018 |      -0.081 -0.115
+pc_ratio                   922 |  +0.042  +0.009 |  +0.075  -0.019 |      +0.038 +0.135
+put_call_ratio               0 |    +nan    +nan |    +nan    +nan |        +nan   +nan
+iv_z_spread                919 |  -0.012  -0.011 |  -0.067  +0.054 |      -0.062 -0.012
+iv_change                  919 |  -0.013  +0.039 |  -0.080  +0.011 |      +0.017 -0.052
+momentum_score             946 |  -0.139  +0.024 |  +0.098  -0.054 |      -0.005 +0.170
+long_score                 931 |  -0.072  +0.010 |  +0.020  -0.076 |      +0.044 +0.041
+gex_change                 919 |  -0.032  -0.003 |  -0.006  +0.029 |      -0.010 -0.138
+rvol                       944 |  +0.025  +0.036 |  +0.114  +0.068 |      -0.032 -0.025
+d_call_oi                  195 |  -0.116  -0.026 |  -0.024  -0.015 |      +0.103 -0.078
+d_put_oi                   195 |  -0.009  -0.042 |  +0.037  +0.005 |      +0.067 +0.037
+d_call_menos_put           195 |  -0.058  +0.030 |  +0.036  -0.021 |      -0.112 -0.124
+d_otm_call_menos_put       195 |  -0.118  +0.008 |  +0.009  -0.030 |      +0.213 -0.016
+
+(con ~600–800 casos por temporada, |correlación| < 0,08 es ruido; buscar el mismo signo y > 0,08 en las dos)

@@ -1,0 +1,10 @@
+[universo con opciones: 1283 valores en Massive; valor-días líquidos 463961]
+valor-días en el mapa: 463942
+
+=== 5 sesiones: 297 celdas; descubiertas 3; CONFIRMADAS 0 ===
+
+=== 20 sesiones: 297 celdas; descubiertas 14; CONFIRMADAS 0 ===
+
+=== 60 sesiones: 297 celdas; descubiertas 32; CONFIRMADAS 2 ===
+  plano · vol 2–3× · hundido                                   año 1 -4.80% (t -3.2, n 636) | año 2 -2.49% (t -2.1, n 553)
+  vol<0,8× · bajo VWAP · hundido                               año 1 -3.23% (t -3.2, n 7755) | año 2 -1.32% (t -2.1, n 9011)
