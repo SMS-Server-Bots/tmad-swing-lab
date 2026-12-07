@@ -12,3 +12,9 @@ media 2,4σ. Datos previos al anuncio: escáner EOD del día anterior y OI de la
   a puts el día previo −0,08 / −0,12; cambio de OI de calls menos puts −0,11 / −0,12 (n 195). Mucho posicionamiento en calls
   antes de resultados → peor después. Va en la línea de H3 y CALL_FADE; candidata débil, no regla.
 Script: posicionamiento.py (eventos.csv con todos los casos).
+
+## Calendario de resultados ene–mar 2027 (calendario.py → ops/calendario_resultados_2027_T1.csv)
+Fecha prevista = fecha oficial del mismo trimestre de 2026 (8-K 2.02) + 364 días. Validado prediciendo oct–nov 2026 desde
+oct–nov 2025 (774 valores): exacta 52 %, ±3 días 74 %, ±7 días 92 %; misma hora (antes de la apertura / después del cierre)
+91 %. 784 valores del universo; el grueso del 25/01 al 28/02. Las empresas confirman fecha 2–4 semanas antes: es provisional.
+Siguiente: en la temporada, medir el movimiento implícito (IV por contrato del mapa de calor de TMAD) frente al real.

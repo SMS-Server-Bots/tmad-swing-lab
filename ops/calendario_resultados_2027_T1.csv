@@ -1,0 +1,785 @@
+ticker,fecha_2026,fecha_prevista_2027,momento
+SATS,2026-01-05,2027-01-04,antes de la apertura
+ASST,2026-01-05,2027-01-04,antes de la apertura
+LCID,2026-01-05,2027-01-04,antes de la apertura
+WEC,2026-01-05,2027-01-04,después del cierre
+MCHP,2026-01-05,2027-01-04,después del cierre
+CLMT,2026-01-05,2027-01-04,después del cierre
+MUR,2026-01-06,2027-01-05,después del cierre
+PENG,2026-01-06,2027-01-05,después del cierre
+PRAX,2026-01-06,2027-01-05,después del cierre
+GMED,2026-01-07,2027-01-06,después del cierre
+APLD,2026-01-07,2027-01-06,después del cierre
+CALM,2026-01-07,2027-01-06,antes de la apertura
+COMP,2026-01-07,2027-01-06,antes de la apertura
+MBLY,2026-01-07,2027-01-06,después del cierre
+STZ,2026-01-07,2027-01-06,después del cierre
+ABBV,2026-01-07,2027-01-06,después del cierre
+JEF,2026-01-07,2027-01-06,después del cierre
+OLN,2026-01-08,2027-01-07,después del cierre
+GS,2026-01-08,2027-01-07,después del cierre
+TLRY,2026-01-08,2027-01-07,después del cierre
+AEHR,2026-01-08,2027-01-07,después del cierre
+AXTI,2026-01-09,2027-01-08,antes de la apertura
+RYTM,2026-01-09,2027-01-08,antes de la apertura
+TEVA,2026-01-12,2027-01-11,antes de la apertura
+GH,2026-01-12,2027-01-11,antes de la apertura
+TEM,2026-01-12,2027-01-11,antes de la apertura
+NB,2026-01-12,2027-01-11,antes de la apertura
+VG,2026-01-12,2027-01-11,antes de la apertura
+DUOL,2026-01-12,2027-01-11,antes de la apertura
+REGN,2026-01-12,2027-01-11,antes de la apertura
+VCYT,2026-01-12,2027-01-11,antes de la apertura
+SMMT,2026-01-12,2027-01-11,antes de la apertura
+DXCM,2026-01-12,2027-01-11,antes de la apertura
+ALNY,2026-01-12,2027-01-11,antes de la apertura
+NVAX,2026-01-12,2027-01-11,antes de la apertura
+AXSM,2026-01-12,2027-01-11,antes de la apertura
+MRNA,2026-01-12,2027-01-11,antes de la apertura
+AXGN,2026-01-12,2027-01-11,antes de la apertura
+FIGR,2026-01-12,2027-01-11,antes de la apertura
+USFD,2026-01-12,2027-01-11,antes de la apertura
+BBIO,2026-01-12,2027-01-11,después del cierre
+BEAM,2026-01-12,2027-01-11,antes de la apertura
+NTRA,2026-01-12,2027-01-11,después del cierre
+DFTX,2026-01-12,2027-01-11,antes de la apertura
+CAI,2026-01-12,2027-01-11,antes de la apertura
+DHR,2026-01-12,2027-01-11,antes de la apertura
+GRAL,2026-01-12,2027-01-11,antes de la apertura
+SRPT,2026-01-12,2027-01-11,antes de la apertura
+TXG,2026-01-12,2027-01-11,antes de la apertura
+FANG,2026-01-12,2027-01-11,después del cierre
+JAZZ,2026-01-12,2027-01-11,antes de la apertura
+BFLY,2026-01-12,2027-01-11,antes de la apertura
+CRGY,2026-01-12,2027-01-11,después del cierre
+CCI,2026-01-12,2027-01-11,después del cierre
+DGX,2026-01-12,2027-01-11,después del cierre
+BMRN,2026-01-12,2027-01-11,después del cierre
+EOG,2026-01-12,2027-01-11,después del cierre
+KNSA,2026-01-12,2027-01-11,después del cierre
+BLLN,2026-01-12,2027-01-11,antes de la apertura
+EXEL,2026-01-12,2027-01-11,después del cierre
+JPM,2026-01-13,2027-01-12,antes de la apertura
+BIIB,2026-01-13,2027-01-12,después del cierre
+PKE,2026-01-13,2027-01-12,después del cierre
+ILMN,2026-01-13,2027-01-12,antes de la apertura
+LASR,2026-01-13,2027-01-12,antes de la apertura
+BHC,2026-01-13,2027-01-12,antes de la apertura
+RCAT,2026-01-13,2027-01-12,antes de la apertura
+ACHC,2026-01-13,2027-01-12,antes de la apertura
+PDYN,2026-01-13,2027-01-12,antes de la apertura
+DAL,2026-01-13,2027-01-12,antes de la apertura
+ICHR,2026-01-13,2027-01-12,antes de la apertura
+WFC,2026-01-14,2027-01-13,antes de la apertura
+BAC,2026-01-14,2027-01-13,antes de la apertura
+RILY,2026-01-14,2027-01-13,después del cierre
+C,2026-01-14,2027-01-13,antes de la apertura
+ISRG,2026-01-14,2027-01-13,antes de la apertura
+JBHT,2026-01-15,2027-01-14,después del cierre
+PRU,2026-01-15,2027-01-14,después del cierre
+IBRX,2026-01-15,2027-01-14,antes de la apertura
+QXO,2026-01-15,2027-01-14,después del cierre
+BLK,2026-01-15,2027-01-14,antes de la apertura
+FHN,2026-01-15,2027-01-14,antes de la apertura
+MS,2026-01-15,2027-01-14,antes de la apertura
+ONDS,2026-01-16,2027-01-15,antes de la apertura
+PNC,2026-01-16,2027-01-15,antes de la apertura
+RF,2026-01-16,2027-01-15,antes de la apertura
+Q,2026-01-16,2027-01-15,antes de la apertura
+ENVX,2026-01-20,2027-01-19,antes de la apertura
+KEY,2026-01-20,2027-01-19,antes de la apertura
+DHI,2026-01-20,2027-01-19,antes de la apertura
+USB,2026-01-20,2027-01-19,antes de la apertura
+OXY,2026-01-20,2027-01-19,antes de la apertura
+MMM,2026-01-20,2027-01-19,antes de la apertura
+ZION,2026-01-20,2027-01-19,después del cierre
+ERAS,2026-01-20,2027-01-19,después del cierre
+NFLX,2026-01-20,2027-01-19,después del cierre
+APA,2026-01-20,2027-01-19,después del cierre
+IBKR,2026-01-20,2027-01-19,después del cierre
+UAL,2026-01-20,2027-01-19,después del cierre
+JNJ,2026-01-21,2027-01-20,antes de la apertura
+CFG,2026-01-21,2027-01-20,antes de la apertura
+TFC,2026-01-21,2027-01-20,antes de la apertura
+HAL,2026-01-21,2027-01-20,antes de la apertura
+ALLY,2026-01-21,2027-01-20,antes de la apertura
+SCHW,2026-01-21,2027-01-20,después del cierre
+KMI,2026-01-21,2027-01-20,después del cierre
+PLD,2026-01-21,2027-01-20,antes de la apertura
+RRC,2026-01-21,2027-01-20,después del cierre
+ADTN,2026-01-21,2027-01-20,después del cierre
+KRMN,2026-01-21,2027-01-20,después del cierre
+FCX,2026-01-22,2027-01-21,antes de la apertura
+GE,2026-01-22,2027-01-21,antes de la apertura
+LTH,2026-01-22,2027-01-21,antes de la apertura
+HBAN,2026-01-22,2027-01-21,antes de la apertura
+PG,2026-01-22,2027-01-21,antes de la apertura
+ABT,2026-01-22,2027-01-21,antes de la apertura
+NG,2026-01-22,2027-01-21,antes de la apertura
+INTC,2026-01-22,2027-01-21,después del cierre
+AA,2026-01-22,2027-01-21,después del cierre
+COF,2026-01-22,2027-01-21,después del cierre
+ALK,2026-01-22,2027-01-21,después del cierre
+CSX,2026-01-22,2027-01-21,después del cierre
+BAH,2026-01-23,2027-01-22,antes de la apertura
+SLB,2026-01-23,2027-01-22,antes de la apertura
+USAR,2026-01-26,2027-01-25,antes de la apertura
+TTD,2026-01-26,2027-01-25,antes de la apertura
+IONQ,2026-01-26,2027-01-25,antes de la apertura
+HL,2026-01-26,2027-01-25,antes de la apertura
+BKR,2026-01-26,2027-01-25,antes de la apertura
+AGNC,2026-01-26,2027-01-25,después del cierre
+PUMP,2026-01-26,2027-01-25,después del cierre
+TROX,2026-01-26,2027-01-25,después del cierre
+NUE,2026-01-26,2027-01-25,después del cierre
+WAL,2026-01-26,2027-01-25,después del cierre
+SANM,2026-01-26,2027-01-25,después del cierre
+GM,2026-01-27,2027-01-26,antes de la apertura
+UNH,2026-01-27,2027-01-26,antes de la apertura
+UPS,2026-01-27,2027-01-26,antes de la apertura
+JBLU,2026-01-27,2027-01-26,antes de la apertura
+KMB,2026-01-27,2027-01-26,antes de la apertura
+NOC,2026-01-27,2027-01-26,antes de la apertura
+RTX,2026-01-27,2027-01-26,antes de la apertura
+AAL,2026-01-27,2027-01-26,antes de la apertura
+BA,2026-01-27,2027-01-26,antes de la apertura
+NEE,2026-01-27,2027-01-26,antes de la apertura
+UNP,2026-01-27,2027-01-26,antes de la apertura
+PCAR,2026-01-27,2027-01-26,antes de la apertura
+STLD,2026-01-27,2027-01-26,antes de la apertura
+TXN,2026-01-27,2027-01-26,después del cierre
+NXT,2026-01-27,2027-01-26,después del cierre
+STX,2026-01-27,2027-01-26,después del cierre
+LOGI,2026-01-27,2027-01-26,después del cierre
+SARO,2026-01-27,2027-01-26,después del cierre
+SYY,2026-01-27,2027-01-26,antes de la apertura
+PPG,2026-01-27,2027-01-26,después del cierre
+LRCX,2026-01-28,2027-01-27,después del cierre
+VFC,2026-01-28,2027-01-27,antes de la apertura
+GEV,2026-01-28,2027-01-27,antes de la apertura
+T,2026-01-28,2027-01-27,antes de la apertura
+HALO,2026-01-28,2027-01-27,antes de la apertura
+ADP,2026-01-28,2027-01-27,antes de la apertura
+APH,2026-01-28,2027-01-27,antes de la apertura
+SBUX,2026-01-28,2027-01-27,antes de la apertura
+GD,2026-01-28,2027-01-27,antes de la apertura
+MSFT,2026-01-28,2027-01-27,después del cierre
+PGR,2026-01-28,2027-01-27,antes de la apertura
+META,2026-01-28,2027-01-27,después del cierre
+GLW,2026-01-28,2027-01-27,antes de la apertura
+TXT,2026-01-28,2027-01-27,antes de la apertura
+LUV,2026-01-28,2027-01-27,después del cierre
+ELV,2026-01-28,2027-01-27,antes de la apertura
+CLS,2026-01-28,2027-01-27,después del cierre
+IBM,2026-01-28,2027-01-27,después del cierre
+LVS,2026-01-28,2027-01-27,después del cierre
+NOW,2026-01-28,2027-01-27,después del cierre
+NLY,2026-01-28,2027-01-27,después del cierre
+CHRW,2026-01-28,2027-01-27,después del cierre
+VIAV,2026-01-28,2027-01-27,después del cierre
+FICO,2026-01-28,2027-01-27,después del cierre
+HXL,2026-01-28,2027-01-27,después del cierre
+URI,2026-01-28,2027-01-27,después del cierre
+TSLA,2026-01-28,2027-01-27,después del cierre
+WM,2026-01-28,2027-01-27,después del cierre
+SCCO,2026-01-28,2027-01-27,después del cierre
+LBRT,2026-01-28,2027-01-27,después del cierre
+CP,2026-01-28,2027-01-27,después del cierre
+VLY,2026-01-29,2027-01-28,antes de la apertura
+DOW,2026-01-29,2027-01-28,antes de la apertura
+CAT,2026-01-29,2027-01-28,antes de la apertura
+RCL,2026-01-29,2027-01-28,antes de la apertura
+VIRT,2026-01-29,2027-01-28,antes de la apertura
+BX,2026-01-29,2027-01-28,antes de la apertura
+DOV,2026-01-29,2027-01-28,antes de la apertura
+LHX,2026-01-29,2027-01-28,antes de la apertura
+PH,2026-01-29,2027-01-28,antes de la apertura
+ALGM,2026-01-29,2027-01-28,antes de la apertura
+SHW,2026-01-29,2027-01-28,antes de la apertura
+CMCSA,2026-01-29,2027-01-28,antes de la apertura
+IP,2026-01-29,2027-01-28,antes de la apertura
+PHM,2026-01-29,2027-01-28,antes de la apertura
+LMT,2026-01-29,2027-01-28,antes de la apertura
+MRSH,2026-01-29,2027-01-28,antes de la apertura
+HON,2026-01-29,2027-01-28,antes de la apertura
+MO,2026-01-29,2027-01-28,antes de la apertura
+TMO,2026-01-29,2027-01-28,antes de la apertura
+NSC,2026-01-29,2027-01-28,antes de la apertura
+MA,2026-01-29,2027-01-28,antes de la apertura
+LPLA,2026-01-29,2027-01-28,después del cierre
+VLO,2026-01-29,2027-01-28,antes de la apertura
+RMD,2026-01-29,2027-01-28,después del cierre
+V,2026-01-29,2027-01-28,después del cierre
+MXL,2026-01-29,2027-01-28,después del cierre
+KLAC,2026-01-29,2027-01-28,después del cierre
+DECK,2026-01-29,2027-01-28,después del cierre
+AAPL,2026-01-29,2027-01-28,después del cierre
+OSK,2026-01-29,2027-01-28,antes de la apertura
+WY,2026-01-29,2027-01-28,después del cierre
+CRS,2026-01-29,2027-01-28,después del cierre
+WDC,2026-01-29,2027-01-28,después del cierre
+EMN,2026-01-29,2027-01-28,después del cierre
+EQT,2026-01-29,2027-01-28,después del cierre
+LPG,2026-01-29,2027-01-28,después del cierre
+DAR,2026-01-29,2027-01-28,antes de la apertura
+SNDK,2026-01-29,2027-01-28,después del cierre
+FLG,2026-01-30,2027-01-29,antes de la apertura
+CVX,2026-01-30,2027-01-29,antes de la apertura
+VZ,2026-01-30,2027-01-29,antes de la apertura
+LYB,2026-01-30,2027-01-29,antes de la apertura
+AON,2026-01-30,2027-01-29,antes de la apertura
+AXP,2026-01-30,2027-01-29,antes de la apertura
+SOFI,2026-01-30,2027-01-29,antes de la apertura
+APD,2026-01-30,2027-01-29,antes de la apertura
+CL,2026-01-30,2027-01-29,antes de la apertura
+CHTR,2026-01-30,2027-01-29,antes de la apertura
+HOOD,2026-01-30,2027-01-29,después del cierre
+JOBY,2026-02-02,2027-02-01,después del cierre
+RMBS,2026-02-02,2027-02-01,después del cierre
+DIS,2026-02-02,2027-02-01,antes de la apertura
+TSN,2026-02-02,2027-02-01,antes de la apertura
+HROW,2026-02-02,2027-02-01,antes de la apertura
+PLTR,2026-02-02,2027-02-01,después del cierre
+SPG,2026-02-02,2027-02-01,después del cierre
+DOC,2026-02-02,2027-02-01,después del cierre
+FN,2026-02-02,2027-02-01,después del cierre
+SEZL,2026-02-02,2027-02-01,después del cierre
+PEP,2026-02-02,2027-02-01,después del cierre
+EPD,2026-02-02,2027-02-01,después del cierre
+ADM,2026-02-03,2027-02-02,antes de la apertura
+NXPI,2026-02-03,2027-02-02,antes de la apertura
+SWKS,2026-02-03,2027-02-02,después del cierre
+MPC,2026-02-03,2027-02-02,antes de la apertura
+RITM,2026-02-03,2027-02-02,antes de la apertura
+ETN,2026-02-03,2027-02-02,antes de la apertura
+PFE,2026-02-03,2027-02-02,antes de la apertura
+GLXY,2026-02-03,2027-02-02,antes de la apertura
+ATI,2026-02-03,2027-02-02,antes de la apertura
+TER,2026-02-03,2027-02-02,antes de la apertura
+BR,2026-02-03,2027-02-02,antes de la apertura
+ITW,2026-02-03,2027-02-02,antes de la apertura
+MLI,2026-02-03,2027-02-02,antes de la apertura
+AME,2026-02-03,2027-02-02,antes de la apertura
+CRUS,2026-02-03,2027-02-02,después del cierre
+MRCY,2026-02-03,2027-02-02,después del cierre
+MRK,2026-02-03,2027-02-02,antes de la apertura
+APPS,2026-02-03,2027-02-02,después del cierre
+SMCI,2026-02-03,2027-02-02,después del cierre
+PYPL,2026-02-03,2027-02-02,antes de la apertura
+AMGN,2026-02-03,2027-02-02,después del cierre
+MTCH,2026-02-03,2027-02-02,después del cierre
+VRNS,2026-02-03,2027-02-02,después del cierre
+CMG,2026-02-03,2027-02-02,después del cierre
+CLX,2026-02-03,2027-02-02,después del cierre
+LITE,2026-02-03,2027-02-02,después del cierre
+AMCR,2026-02-03,2027-02-02,después del cierre
+TTWO,2026-02-03,2027-02-02,después del cierre
+LUMN,2026-02-03,2027-02-02,después del cierre
+MDLZ,2026-02-03,2027-02-02,después del cierre
+POWL,2026-02-03,2027-02-02,después del cierre
+RKT,2026-02-03,2027-02-02,después del cierre
+CTVA,2026-02-03,2027-02-02,después del cierre
+ENPH,2026-02-03,2027-02-02,después del cierre
+AMD,2026-02-03,2027-02-02,después del cierre
+HPQ,2026-02-03,2027-02-02,después del cierre
+EMR,2026-02-03,2027-02-02,después del cierre
+SYM,2026-02-04,2027-02-03,después del cierre
+NYT,2026-02-04,2027-02-03,antes de la apertura
+UBER,2026-02-04,2027-02-03,antes de la apertura
+BSX,2026-02-04,2027-02-03,antes de la apertura
+ARCC,2026-02-04,2027-02-03,antes de la apertura
+BG,2026-02-04,2027-02-03,antes de la apertura
+YUM,2026-02-04,2027-02-03,antes de la apertura
+YUMC,2026-02-04,2027-02-03,antes de la apertura
+CTSH,2026-02-04,2027-02-03,antes de la apertura
+JCI,2026-02-04,2027-02-03,antes de la apertura
+FOXA,2026-02-04,2027-02-03,antes de la apertura
+CME,2026-02-04,2027-02-03,antes de la apertura
+TTMI,2026-02-04,2027-02-03,después del cierre
+VSH,2026-02-04,2027-02-03,antes de la apertura
+PSX,2026-02-04,2027-02-03,antes de la apertura
+MGM,2026-02-04,2027-02-03,antes de la apertura
+QCOM,2026-02-04,2027-02-03,después del cierre
+GOOGL,2026-02-04,2027-02-03,después del cierre
+WDAY,2026-02-04,2027-02-03,después del cierre
+FLEX,2026-02-04,2027-02-03,antes de la apertura
+LLY,2026-02-04,2027-02-03,antes de la apertura
+FORM,2026-02-04,2027-02-03,después del cierre
+COHR,2026-02-04,2027-02-03,después del cierre
+TENB,2026-02-04,2027-02-03,después del cierre
+GOOG,2026-02-04,2027-02-03,después del cierre
+ENS,2026-02-04,2027-02-03,después del cierre
+MAA,2026-02-04,2027-02-03,después del cierre
+ELF,2026-02-04,2027-02-03,después del cierre
+PTC,2026-02-04,2027-02-03,después del cierre
+FLNC,2026-02-04,2027-02-03,después del cierre
+AMSC,2026-02-04,2027-02-03,después del cierre
+SITM,2026-02-04,2027-02-03,después del cierre
+SNAP,2026-02-04,2027-02-03,después del cierre
+ATEN,2026-02-04,2027-02-03,después del cierre
+EZPW,2026-02-04,2027-02-03,después del cierre
+SLGN,2026-02-04,2027-02-03,después del cierre
+MOD,2026-02-04,2027-02-03,después del cierre
+WOLF,2026-02-04,2027-02-03,después del cierre
+RBRK,2026-02-04,2027-02-03,después del cierre
+FMC,2026-02-04,2027-02-03,después del cierre
+MET,2026-02-04,2027-02-03,después del cierre
+XEL,2026-02-04,2027-02-03,después del cierre
+ARES,2026-02-04,2027-02-03,después del cierre
+NTGR,2026-02-04,2027-02-03,después del cierre
+MCK,2026-02-04,2027-02-03,después del cierre
+OWL,2026-02-05,2027-02-04,antes de la apertura
+ROK,2026-02-05,2027-02-04,antes de la apertura
+PTON,2026-02-05,2027-02-04,antes de la apertura
+CI,2026-02-05,2027-02-04,antes de la apertura
+KKR,2026-02-05,2027-02-04,antes de la apertura
+XPO,2026-02-05,2027-02-04,antes de la apertura
+IQV,2026-02-05,2027-02-04,antes de la apertura
+CARR,2026-02-05,2027-02-04,antes de la apertura
+BMY,2026-02-05,2027-02-04,antes de la apertura
+OCUL,2026-02-05,2027-02-04,antes de la apertura
+RRX,2026-02-05,2027-02-04,antes de la apertura
+MTSI,2026-02-05,2027-02-04,antes de la apertura
+COP,2026-02-05,2027-02-04,antes de la apertura
+LIN,2026-02-05,2027-02-04,antes de la apertura
+BTU,2026-02-05,2027-02-04,antes de la apertura
+CMI,2026-02-05,2027-02-04,antes de la apertura
+SIRI,2026-02-05,2027-02-04,antes de la apertura
+EL,2026-02-05,2027-02-04,antes de la apertura
+RL,2026-02-05,2027-02-04,antes de la apertura
+MPWR,2026-02-05,2027-02-04,después del cierre
+ITT,2026-02-05,2027-02-04,antes de la apertura
+MGY,2026-02-05,2027-02-04,después del cierre
+HSY,2026-02-05,2027-02-04,antes de la apertura
+GOLD,2026-02-05,2027-02-04,después del cierre
+TEAM,2026-02-05,2027-02-04,después del cierre
+AFRM,2026-02-05,2027-02-04,después del cierre
+CLSK,2026-02-05,2027-02-04,después del cierre
+ARWR,2026-02-05,2027-02-04,después del cierre
+FTNT,2026-02-05,2027-02-04,después del cierre
+RBLX,2026-02-05,2027-02-04,después del cierre
+RDDT,2026-02-05,2027-02-04,después del cierre
+IREN,2026-02-05,2027-02-04,después del cierre
+DLR,2026-02-05,2027-02-04,después del cierre
+AOSL,2026-02-05,2027-02-04,después del cierre
+SYNA,2026-02-05,2027-02-04,después del cierre
+MITK,2026-02-05,2027-02-04,después del cierre
+MOH,2026-02-05,2027-02-04,después del cierre
+BE,2026-02-05,2027-02-04,después del cierre
+AMZN,2026-02-05,2027-02-04,después del cierre
+VSAT,2026-02-05,2027-02-04,después del cierre
+CG,2026-02-05,2027-02-04,después del cierre
+BILL,2026-02-05,2027-02-04,después del cierre
+CNC,2026-02-05,2027-02-04,después del cierre
+COUR,2026-02-05,2027-02-04,después del cierre
+MSTR,2026-02-05,2027-02-04,después del cierre
+PM,2026-02-06,2027-02-05,antes de la apertura
+UI,2026-02-06,2027-02-05,antes de la apertura
+NVT,2026-02-06,2027-02-05,antes de la apertura
+UAA,2026-02-06,2027-02-05,antes de la apertura
+UA,2026-02-06,2027-02-05,antes de la apertura
+ROIV,2026-02-06,2027-02-05,antes de la apertura
+DUK,2026-02-09,2027-02-08,después del cierre
+ON,2026-02-09,2027-02-08,después del cierre
+AMKR,2026-02-09,2027-02-08,después del cierre
+CRDO,2026-02-09,2027-02-08,después del cierre
+CRBG,2026-02-09,2027-02-08,después del cierre
+PGY,2026-02-09,2027-02-08,antes de la apertura
+APO,2026-02-09,2027-02-08,antes de la apertura
+CLF,2026-02-09,2027-02-08,antes de la apertura
+KD,2026-02-09,2027-02-08,antes de la apertura
+KO,2026-02-10,2027-02-09,antes de la apertura
+CVS,2026-02-10,2027-02-09,antes de la apertura
+OSCR,2026-02-10,2027-02-09,antes de la apertura
+MAS,2026-02-10,2027-02-09,antes de la apertura
+ENTG,2026-02-10,2027-02-09,antes de la apertura
+TRMB,2026-02-10,2027-02-09,antes de la apertura
+SPGI,2026-02-10,2027-02-09,antes de la apertura
+GILD,2026-02-10,2027-02-09,después del cierre
+DDOG,2026-02-10,2027-02-09,antes de la apertura
+FISV,2026-02-10,2027-02-09,antes de la apertura
+ECL,2026-02-10,2027-02-09,antes de la apertura
+WMB,2026-02-10,2027-02-09,antes de la apertura
+INCY,2026-02-10,2027-02-09,antes de la apertura
+UPST,2026-02-10,2027-02-09,después del cierre
+VSTS,2026-02-10,2027-02-09,antes de la apertura
+LEU,2026-02-10,2027-02-09,después del cierre
+TDC,2026-02-10,2027-02-09,después del cierre
+DEI,2026-02-10,2027-02-09,después del cierre
+LSCC,2026-02-10,2027-02-09,después del cierre
+WPC,2026-02-10,2027-02-09,después del cierre
+LYFT,2026-02-10,2027-02-09,después del cierre
+F,2026-02-10,2027-02-09,después del cierre
+ALAB,2026-02-10,2027-02-09,después del cierre
+WELL,2026-02-10,2027-02-09,después del cierre
+Z,2026-02-10,2027-02-09,después del cierre
+NET,2026-02-10,2027-02-09,después del cierre
+AEIS,2026-02-10,2027-02-09,después del cierre
+AIG,2026-02-10,2027-02-09,después del cierre
+EW,2026-02-10,2027-02-09,después del cierre
+NOG,2026-02-10,2027-02-09,después del cierre
+UPXI,2026-02-10,2027-02-09,después del cierre
+PEGA,2026-02-10,2027-02-09,después del cierre
+HUM,2026-02-11,2027-02-10,antes de la apertura
+HLT,2026-02-11,2027-02-10,antes de la apertura
+SOLS,2026-02-11,2027-02-10,antes de la apertura
+VPG,2026-02-11,2027-02-10,antes de la apertura
+PSN,2026-02-11,2027-02-10,antes de la apertura
+TGT,2026-02-11,2027-02-10,antes de la apertura
+SAIC,2026-02-11,2027-02-10,antes de la apertura
+GNRC,2026-02-11,2027-02-10,antes de la apertura
+U,2026-02-11,2027-02-10,antes de la apertura
+SHOP,2026-02-11,2027-02-10,antes de la apertura
+KHC,2026-02-11,2027-02-10,antes de la apertura
+PURR,2026-02-11,2027-02-10,antes de la apertura
+TMUS,2026-02-11,2027-02-10,antes de la apertura
+MCD,2026-02-11,2027-02-10,después del cierre
+VRT,2026-02-11,2027-02-10,antes de la apertura
+FSLY,2026-02-11,2027-02-10,después del cierre
+CXW,2026-02-11,2027-02-10,después del cierre
+BWA,2026-02-11,2027-02-10,antes de la apertura
+VKTX,2026-02-11,2027-02-10,después del cierre
+MSI,2026-02-11,2027-02-10,después del cierre
+PCG,2026-02-11,2027-02-10,después del cierre
+APP,2026-02-11,2027-02-10,después del cierre
+PAYC,2026-02-11,2027-02-10,después del cierre
+WCN,2026-02-11,2027-02-10,después del cierre
+HUBS,2026-02-11,2027-02-10,después del cierre
+EQIX,2026-02-11,2027-02-10,después del cierre
+AUR,2026-02-11,2027-02-10,después del cierre
+CSCO,2026-02-11,2027-02-10,después del cierre
+ALB,2026-02-11,2027-02-10,después del cierre
+IFF,2026-02-11,2027-02-10,después del cierre
+CGNX,2026-02-11,2027-02-10,después del cierre
+AR,2026-02-11,2027-02-10,después del cierre
+ALMU,2026-02-11,2027-02-10,después del cierre
+LPTH,2026-02-11,2027-02-10,después del cierre
+QS,2026-02-11,2027-02-10,después del cierre
+ASTS,2026-02-11,2027-02-10,después del cierre
+LNC,2026-02-12,2027-02-11,antes de la apertura
+GEO,2026-02-12,2027-02-11,antes de la apertura
+QSR,2026-02-12,2027-02-11,antes de la apertura
+IRM,2026-02-12,2027-02-11,antes de la apertura
+IRDM,2026-02-12,2027-02-11,antes de la apertura
+EXC,2026-02-12,2027-02-11,antes de la apertura
+PBF,2026-02-12,2027-02-11,antes de la apertura
+CBRE,2026-02-12,2027-02-11,antes de la apertura
+AEP,2026-02-12,2027-02-11,antes de la apertura
+ZTS,2026-02-12,2027-02-11,antes de la apertura
+SPHR,2026-02-12,2027-02-11,antes de la apertura
+ZBRA,2026-02-12,2027-02-11,antes de la apertura
+ETR,2026-02-12,2027-02-11,antes de la apertura
+HWM,2026-02-12,2027-02-11,antes de la apertura
+TRIP,2026-02-12,2027-02-11,antes de la apertura
+EXPE,2026-02-12,2027-02-11,después del cierre
+PINS,2026-02-12,2027-02-11,después del cierre
+CRSP,2026-02-12,2027-02-11,después del cierre
+RIVN,2026-02-12,2027-02-11,después del cierre
+AMAT,2026-02-12,2027-02-11,después del cierre
+VRTX,2026-02-12,2027-02-11,después del cierre
+HCC,2026-02-12,2027-02-11,después del cierre
+WYNN,2026-02-12,2027-02-11,después del cierre
+BROS,2026-02-12,2027-02-11,después del cierre
+COIN,2026-02-12,2027-02-11,después del cierre
+COHU,2026-02-12,2027-02-11,después del cierre
+ANET,2026-02-12,2027-02-11,después del cierre
+FRT,2026-02-12,2027-02-11,después del cierre
+TWLO,2026-02-12,2027-02-11,después del cierre
+TOST,2026-02-12,2027-02-11,después del cierre
+NCLH,2026-02-12,2027-02-11,después del cierre
+ABNB,2026-02-12,2027-02-11,después del cierre
+FROG,2026-02-12,2027-02-11,después del cierre
+ENB,2026-02-13,2027-02-12,antes de la apertura
+DKNG,2026-02-13,2027-02-12,antes de la apertura
+AAP,2026-02-13,2027-02-12,antes de la apertura
+TRT,2026-02-13,2027-02-12,antes de la apertura
+WEN,2026-02-13,2027-02-12,antes de la apertura
+LDOS,2026-02-17,2027-02-16,antes de la apertura
+MDT,2026-02-17,2027-02-16,antes de la apertura
+APG,2026-02-17,2027-02-16,antes de la apertura
+BLDR,2026-02-17,2027-02-16,antes de la apertura
+FLR,2026-02-17,2027-02-16,antes de la apertura
+EXE,2026-02-17,2027-02-16,después del cierre
+ALLE,2026-02-17,2027-02-16,antes de la apertura
+LPX,2026-02-17,2027-02-16,antes de la apertura
+SON,2026-02-17,2027-02-16,antes de la apertura
+CDNS,2026-02-17,2027-02-16,después del cierre
+DVN,2026-02-17,2027-02-16,después del cierre
+ET,2026-02-17,2027-02-16,antes de la apertura
+HRL,2026-02-17,2027-02-16,después del cierre
+CE,2026-02-17,2027-02-16,después del cierre
+TOL,2026-02-17,2027-02-16,después del cierre
+PANW,2026-02-17,2027-02-16,después del cierre
+CZR,2026-02-17,2027-02-16,después del cierre
+RSI,2026-02-17,2027-02-16,después del cierre
+MCO,2026-02-18,2027-02-17,antes de la apertura
+ADI,2026-02-18,2027-02-17,antes de la apertura
+SEDG,2026-02-18,2027-02-17,antes de la apertura
+WING,2026-02-18,2027-02-17,antes de la apertura
+INVH,2026-02-18,2027-02-17,después del cierre
+EBAY,2026-02-18,2027-02-17,después del cierre
+CVNA,2026-02-18,2027-02-17,después del cierre
+FIG,2026-02-18,2027-02-17,después del cierre
+DINO,2026-02-18,2027-02-17,antes de la apertura
+EIX,2026-02-18,2027-02-17,después del cierre
+CAR,2026-02-18,2027-02-17,después del cierre
+BKNG,2026-02-18,2027-02-17,después del cierre
+RELY,2026-02-18,2027-02-17,después del cierre
+GRMN,2026-02-18,2027-02-17,antes de la apertura
+CRH,2026-02-18,2027-02-17,después del cierre
+DASH,2026-02-18,2027-02-17,después del cierre
+AMPL,2026-02-18,2027-02-17,después del cierre
+ETSY,2026-02-18,2027-02-17,después del cierre
+COKE,2026-02-18,2027-02-17,después del cierre
+OMC,2026-02-18,2027-02-17,después del cierre
+HST,2026-02-18,2027-02-17,después del cierre
+TPL,2026-02-18,2027-02-17,después del cierre
+CDE,2026-02-18,2027-02-17,después del cierre
+CF,2026-02-18,2027-02-17,después del cierre
+LMND,2026-02-18,2027-02-17,después del cierre
+JXN,2026-02-18,2027-02-17,después del cierre
+AWK,2026-02-18,2027-02-17,después del cierre
+WMT,2026-02-19,2027-02-18,antes de la apertura
+FTI,2026-02-19,2027-02-18,antes de la apertura
+W,2026-02-19,2027-02-18,antes de la apertura
+ULS,2026-02-19,2027-02-18,antes de la apertura
+PWR,2026-02-19,2027-02-18,antes de la apertura
+INSM,2026-02-19,2027-02-18,antes de la apertura
+MDGL,2026-02-19,2027-02-18,antes de la apertura
+BAND,2026-02-19,2027-02-18,antes de la apertura
+SO,2026-02-19,2027-02-18,antes de la apertura
+FIX,2026-02-19,2027-02-18,después del cierre
+APPN,2026-02-19,2027-02-18,antes de la apertura
+CNP,2026-02-19,2027-02-18,antes de la apertura
+TRGP,2026-02-19,2027-02-18,antes de la apertura
+DE,2026-02-19,2027-02-18,antes de la apertura
+CENX,2026-02-19,2027-02-18,después del cierre
+RNG,2026-02-19,2027-02-18,después del cierre
+NEM,2026-02-19,2027-02-18,después del cierre
+FIVN,2026-02-19,2027-02-18,después del cierre
+MPT,2026-02-19,2027-02-18,antes de la apertura
+HLIT,2026-02-19,2027-02-18,después del cierre
+AKAM,2026-02-19,2027-02-18,después del cierre
+LYV,2026-02-19,2027-02-18,después del cierre
+ONTO,2026-02-19,2027-02-18,después del cierre
+VAL,2026-02-19,2027-02-18,después del cierre
+VICR,2026-02-19,2027-02-18,después del cierre
+CC,2026-02-19,2027-02-18,después del cierre
+RIG,2026-02-19,2027-02-18,después del cierre
+SFM,2026-02-19,2027-02-18,después del cierre
+OPEN,2026-02-19,2027-02-18,después del cierre
+WU,2026-02-20,2027-02-19,antes de la apertura
+FRPT,2026-02-23,2027-02-22,antes de la apertura
+D,2026-02-23,2027-02-22,antes de la apertura
+DFH,2026-02-23,2027-02-22,antes de la apertura
+VNOM,2026-02-23,2027-02-22,después del cierre
+HIMS,2026-02-23,2027-02-22,después del cierre
+KEYS,2026-02-23,2027-02-22,después del cierre
+ADEA,2026-02-23,2027-02-22,después del cierre
+BHF,2026-02-23,2027-02-22,después del cierre
+AESI,2026-02-23,2027-02-22,después del cierre
+PRIM,2026-02-23,2027-02-22,después del cierre
+KTOS,2026-02-23,2027-02-22,después del cierre
+BWXT,2026-02-23,2027-02-22,después del cierre
+OVV,2026-02-23,2027-02-22,después del cierre
+OKE,2026-02-23,2027-02-22,después del cierre
+CIFR,2026-02-24,2027-02-23,antes de la apertura
+ZETA,2026-02-24,2027-02-23,después del cierre
+HD,2026-02-24,2027-02-23,antes de la apertura
+CEG,2026-02-24,2027-02-23,antes de la apertura
+DOCN,2026-02-24,2027-02-23,antes de la apertura
+NRG,2026-02-24,2027-02-23,antes de la apertura
+KDP,2026-02-24,2027-02-23,antes de la apertura
+PTLO,2026-02-24,2027-02-23,antes de la apertura
+MELI,2026-02-24,2027-02-23,después del cierre
+CSGP,2026-02-24,2027-02-23,después del cierre
+TMDX,2026-02-24,2027-02-23,después del cierre
+AMT,2026-02-24,2027-02-23,antes de la apertura
+CAVA,2026-02-24,2027-02-23,después del cierre
+MTDR,2026-02-24,2027-02-23,después del cierre
+MOS,2026-02-24,2027-02-23,después del cierre
+CCC,2026-02-24,2027-02-23,después del cierre
+CYTK,2026-02-24,2027-02-23,después del cierre
+PARR,2026-02-24,2027-02-23,después del cierre
+NVTS,2026-02-24,2027-02-23,después del cierre
+FSLR,2026-02-24,2027-02-23,después del cierre
+O,2026-02-24,2027-02-23,después del cierre
+SLDP,2026-02-24,2027-02-23,después del cierre
+ABCL,2026-02-24,2027-02-23,después del cierre
+AXON,2026-02-24,2027-02-23,después del cierre
+DDS,2026-02-24,2027-02-23,después del cierre
+SEI,2026-02-24,2027-02-23,después del cierre
+FLYW,2026-02-24,2027-02-23,después del cierre
+LOW,2026-02-25,2027-02-24,antes de la apertura
+ASPN,2026-02-25,2027-02-24,antes de la apertura
+RXRX,2026-02-25,2027-02-24,antes de la apertura
+UTHR,2026-02-25,2027-02-24,antes de la apertura
+STWD,2026-02-25,2027-02-24,antes de la apertura
+IEP,2026-02-25,2027-02-24,antes de la apertura
+HUT,2026-02-25,2027-02-24,antes de la apertura
+RVMD,2026-02-25,2027-02-24,después del cierre
+A,2026-02-25,2027-02-24,después del cierre
+ZM,2026-02-25,2027-02-24,después del cierre
+PRCT,2026-02-25,2027-02-24,después del cierre
+STRL,2026-02-25,2027-02-24,después del cierre
+CRCL,2026-02-25,2027-02-24,antes de la apertura
+CRM,2026-02-25,2027-02-24,después del cierre
+TJX,2026-02-25,2027-02-24,antes de la apertura
+YOU,2026-02-25,2027-02-24,antes de la apertura
+PLAB,2026-02-25,2027-02-24,antes de la apertura
+P,2026-02-25,2027-02-24,después del cierre
+SNOW,2026-02-25,2027-02-24,después del cierre
+ROOT,2026-02-25,2027-02-24,después del cierre
+SNPS,2026-02-25,2027-02-24,después del cierre
+SDGR,2026-02-25,2027-02-24,después del cierre
+NTNX,2026-02-25,2027-02-24,después del cierre
+AI,2026-02-25,2027-02-24,después del cierre
+MIAX,2026-02-25,2027-02-24,después del cierre
+FTAI,2026-02-25,2027-02-24,después del cierre
+VICI,2026-02-25,2027-02-24,después del cierre
+LIFE,2026-02-25,2027-02-24,después del cierre
+RDW,2026-02-25,2027-02-24,después del cierre
+NVDA,2026-02-25,2027-02-24,después del cierre
+ORA,2026-02-25,2027-02-24,después del cierre
+LXU,2026-02-25,2027-02-24,después del cierre
+METC,2026-02-25,2027-02-24,después del cierre
+ALKT,2026-02-25,2027-02-24,después del cierre
+QBTS,2026-02-26,2027-02-25,antes de la apertura
+INSW,2026-02-26,2027-02-25,antes de la apertura
+VST,2026-02-26,2027-02-25,antes de la apertura
+PENN,2026-02-26,2027-02-25,antes de la apertura
+WRBY,2026-02-26,2027-02-25,antes de la apertura
+VISN,2026-02-26,2027-02-25,antes de la apertura
+CERT,2026-02-26,2027-02-25,antes de la apertura
+PRMB,2026-02-26,2027-02-25,antes de la apertura
+BKSY,2026-02-26,2027-02-25,antes de la apertura
+CELH,2026-02-26,2027-02-25,antes de la apertura
+EOSE,2026-02-26,2027-02-25,antes de la apertura
+GCT,2026-02-26,2027-02-25,antes de la apertura
+HTZ,2026-02-26,2027-02-25,antes de la apertura
+MP,2026-02-26,2027-02-25,después del cierre
+PACS,2026-02-26,2027-02-25,después del cierre
+INTU,2026-02-26,2027-02-25,después del cierre
+PEG,2026-02-26,2027-02-25,antes de la apertura
+TGTX,2026-02-26,2027-02-25,antes de la apertura
+SRE,2026-02-26,2027-02-25,antes de la apertura
+NTLA,2026-02-26,2027-02-25,antes de la apertura
+IBP,2026-02-26,2027-02-25,antes de la apertura
+LNG,2026-02-26,2027-02-25,antes de la apertura
+VERA,2026-02-26,2027-02-25,antes de la apertura
+XYZ,2026-02-26,2027-02-25,después del cierre
+NTAP,2026-02-26,2027-02-25,después del cierre
+CRWV,2026-02-26,2027-02-25,después del cierre
+ALHC,2026-02-26,2027-02-25,después del cierre
+MARA,2026-02-26,2027-02-25,después del cierre
+AEVA,2026-02-26,2027-02-25,después del cierre
+DELL,2026-02-26,2027-02-25,después del cierre
+RKLB,2026-02-26,2027-02-25,después del cierre
+PCT,2026-02-26,2027-02-25,después del cierre
+WULF,2026-02-26,2027-02-25,después del cierre
+ZS,2026-02-26,2027-02-25,después del cierre
+TLN,2026-02-26,2027-02-25,después del cierre
+FLUT,2026-02-26,2027-02-25,después del cierre
+ADSK,2026-02-26,2027-02-25,después del cierre
+AAOI,2026-02-26,2027-02-25,después del cierre
+RUN,2026-02-26,2027-02-25,después del cierre
+SOUN,2026-02-26,2027-02-25,después del cierre
+CPNG,2026-02-26,2027-02-25,después del cierre
+DEC,2026-02-26,2027-02-25,después del cierre
+SMR,2026-02-26,2027-02-25,después del cierre
+DNA,2026-02-26,2027-02-25,después del cierre
+SG,2026-02-26,2027-02-25,después del cierre
+MNST,2026-02-26,2027-02-25,después del cierre
+AMBA,2026-02-26,2027-02-25,después del cierre
+MTZ,2026-02-26,2027-02-25,después del cierre
+GRND,2026-02-26,2027-02-25,después del cierre
+INOD,2026-02-26,2027-02-25,después del cierre
+SBAC,2026-02-26,2027-02-25,después del cierre
+REAL,2026-02-26,2027-02-25,después del cierre
+FIGS,2026-02-26,2027-02-25,después del cierre
+ESTC,2026-02-26,2027-02-25,después del cierre
+ABR,2026-02-27,2027-02-26,antes de la apertura
+GSAT,2026-02-27,2027-02-26,antes de la apertura
+CGON,2026-02-27,2027-02-26,antes de la apertura
+BTSG,2026-02-27,2027-02-26,antes de la apertura
+DJT,2026-02-27,2027-02-26,después del cierre
+HE,2026-02-27,2027-02-26,después del cierre
+SOC,2026-02-27,2027-02-26,después del cierre
+ASTH,2026-03-02,2027-03-01,antes de la apertura
+URGN,2026-03-02,2027-03-01,antes de la apertura
+ACHR,2026-03-02,2027-03-01,después del cierre
+MDB,2026-03-02,2027-03-01,después del cierre
+TYRA,2026-03-02,2027-03-01,después del cierre
+ASAN,2026-03-02,2027-03-01,después del cierre
+CORZ,2026-03-02,2027-03-01,después del cierre
+DAVE,2026-03-02,2027-03-01,después del cierre
+PSIX,2026-03-02,2027-03-01,después del cierre
+QUBT,2026-03-02,2027-03-01,después del cierre
+OUST,2026-03-02,2027-03-01,después del cierre
+BBAI,2026-03-02,2027-03-01,después del cierre
+RIOT,2026-03-02,2027-03-01,después del cierre
+QURE,2026-03-02,2027-03-01,antes de la apertura
+INGM,2026-03-02,2027-03-01,después del cierre
+ADT,2026-03-02,2027-03-01,antes de la apertura
+ROST,2026-03-03,2027-03-02,después del cierre
+HYMC,2026-03-03,2027-03-02,antes de la apertura
+AZO,2026-03-03,2027-03-02,antes de la apertura
+BBY,2026-03-03,2027-03-02,antes de la apertura
+GTLB,2026-03-03,2027-03-02,después del cierre
+BOX,2026-03-03,2027-03-02,después del cierre
+CRWD,2026-03-03,2027-03-02,después del cierre
+IMNM,2026-03-03,2027-03-02,después del cierre
+BW,2026-03-04,2027-03-03,antes de la apertura
+BBWI,2026-03-04,2027-03-03,antes de la apertura
+ANF,2026-03-04,2027-03-03,antes de la apertura
+VEEV,2026-03-04,2027-03-03,después del cierre
+GO,2026-03-04,2027-03-03,después del cierre
+OKTA,2026-03-04,2027-03-03,después del cierre
+RGTI,2026-03-04,2027-03-03,después del cierre
+MRAM,2026-03-04,2027-03-03,después del cierre
+ALTO,2026-03-04,2027-03-03,después del cierre
+AVGO,2026-03-04,2027-03-03,después del cierre
+CBRL,2026-03-04,2027-03-03,después del cierre
+AMPX,2026-03-04,2027-03-03,después del cierre
+AEO,2026-03-04,2027-03-03,después del cierre
+STUB,2026-03-04,2027-03-03,después del cierre
+PLPC,2026-03-04,2027-03-03,después del cierre
+LQDA,2026-03-05,2027-03-04,antes de la apertura
+MRVL,2026-03-05,2027-03-04,después del cierre
+KR,2026-03-05,2027-03-04,antes de la apertura
+CIEN,2026-03-05,2027-03-04,antes de la apertura
+COST,2026-03-05,2027-03-04,después del cierre
+BURL,2026-03-05,2027-03-04,antes de la apertura
+GDYN,2026-03-05,2027-03-04,después del cierre
+IOT,2026-03-05,2027-03-04,después del cierre
+GAP,2026-03-05,2027-03-04,después del cierre
+MEI,2026-03-05,2027-03-04,después del cierre
+RUM,2026-03-05,2027-03-04,después del cierre
+GWRE,2026-03-05,2027-03-04,después del cierre
+FCEL,2026-03-09,2027-03-08,antes de la apertura
+UMAC,2026-03-09,2027-03-08,antes de la apertura
+SBET,2026-03-09,2027-03-08,antes de la apertura
+ZVRA,2026-03-09,2027-03-08,después del cierre
+HPE,2026-03-09,2027-03-08,después del cierre
+VOYG,2026-03-09,2027-03-08,después del cierre
+CASY,2026-03-09,2027-03-08,después del cierre
+ORCL,2026-03-10,2027-03-09,después del cierre
+GRPN,2026-03-10,2027-03-09,después del cierre
+KSS,2026-03-10,2027-03-09,antes de la apertura
+UEC,2026-03-10,2027-03-09,después del cierre
+AVAV,2026-03-10,2027-03-09,después del cierre
+TH,2026-03-11,2027-03-10,antes de la apertura
+SERV,2026-03-11,2027-03-10,antes de la apertura
+TSSI,2026-03-11,2027-03-10,antes de la apertura
+CPB,2026-03-11,2027-03-10,antes de la apertura
+PATH,2026-03-11,2027-03-10,después del cierre
+GPUS,2026-03-11,2027-03-10,después del cierre
+LEN,2026-03-12,2027-03-11,después del cierre
+DG,2026-03-12,2027-03-11,antes de la apertura
+ULTA,2026-03-12,2027-03-11,después del cierre
+S,2026-03-12,2027-03-11,después del cierre
+OCC,2026-03-12,2027-03-11,después del cierre
+KODK,2026-03-12,2027-03-11,después del cierre
+ADBE,2026-03-12,2027-03-11,después del cierre
+CRVS,2026-03-12,2027-03-11,después del cierre
+OPTT,2026-03-13,2027-03-12,después del cierre
