@@ -1,0 +1,11 @@
+fotos: 27530
+valor-sesiones: 9827 (16 sesiones, 931 valores)
+realizada 5 d / IV 30 d: mediana 0.88 | se mueve más de lo implícito el 41 %
+
+Correlación de rango por sesión con (realizada/IV) — media, t entre sesiones; y cociente mediano del quintil alto vs bajo
+vrp      n  9827 | IC medio +0.230 (t +7.3; 14 sesiones) | quintil alto 1.02 vs bajo 0.77
+pend     n  8713 | IC medio +0.119 (t +5.0; 14 sesiones) | quintil alto 0.99 vs bajo 0.86
+iv30     n  9827 | IC medio +0.118 (t +2.3; 14 sesiones) | quintil alto 0.95 vs bajo 0.81
+tilt     n  5506 | IC medio -0.034 (t -0.8; 14 sesiones) | quintil alto 0.90 vs bajo 0.88
+oi_cp    n  9827 | IC medio +0.069 (t +2.7; 14 sesiones) | quintil alto 0.93 vs bajo 0.87
+rv20     n  9827 | IC medio +0.211 (t +3.9; 14 sesiones) | quintil alto 1.04 vs bajo 0.79

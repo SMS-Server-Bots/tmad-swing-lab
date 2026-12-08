@@ -19,6 +19,7 @@ tamaño, dos ventanas (descubrir/confirmar) o dos años, placebo cuando aplica. 
 | Estados de GEX/OI de varios días (calentamiento, cambios de gamma) | GEX/OI por strike 92 días | Ninguno confirma; régimen no validable con 4 meses | Cerrado (por ahora) |
 | **Momentum en mercado alcista tranquilo** (universo con opciones) | Massive 2 años | Fuerte 20 d + volumen 2–3× con SPY↑ y vol baja: +2,4 % a 20 ses., **+3,0 % a 60 (t 4,3, los dos años)**; fuera del régimen no funciona | En papel (MOMENTUM_REGIMEN, hoy apagado) |
 | Régimen del SECTOR (módulo de contagio) | Massive 2 años, universo con opciones | Momentum con SPY y sector alcistas tranquilos +6,1 % a 60 ses. (mediana +0,6 %), pero el 99 % lo aportan 10 valores de semis/IA; contagio de rezagados: no | Marcado en papel (sector en MOMENTUM_REGIMEN) |
+| Movimiento implícito frente a real (IV del mapa de calor) | 16 sesiones, 931 valores; 76 resultados | Resultados: real = 0,68 × implícito (opciones caras); fuera de resultados la realizada reciente / IV anticipa si se moverá más de lo implícito (IC +0,23, t 7,3): ahí las opciones salen a precio justo, en el resto caras; el GEX no ayuda | Piloto; repetir en enero |
 | Mapa exhaustivo precio × volumen × VWAP × hueco × tendencia | Massive 2 años | 12 celdas confirman, todas bajistas | Hecho (mapa_2y) |
 | Valor hundido + CALL SURGE | Scanner 4 meses | Alcista (+2,4 %), se repite en dos ventanas | En papel (REBOTE_CALLS) |
 | CALL FADE | Scanner 4 meses | Bajista (−1,3 %), dos ventanas | En papel |

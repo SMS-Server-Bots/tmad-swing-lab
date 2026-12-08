@@ -1,0 +1,14 @@
+fotos de opciones: 27486 | sesiones: ['2026-10-16', '2026-11-06', '2026-11-09'] … ['2026-12-01', '2026-12-02', '2026-12-03']
+
+resultados con foto de opciones: 76 (75 valores), 2026-11-11 → 2026-12-02
+movimiento implícito mediano 10.8 % | real mediano 6.6 % | real/implícito: mediana 0.68, media 0.87
+se mueve MÁS de lo implícito: 30 % de las veces
+
+con histórico de reacciones (≥ 2 anteriores): 74
+                           n  hist_impl  real_impl_mediana  mas_que_implicito
+q                                                                            
+Q1 histórico ≪ implícito  19       0.41               0.78              36.84
+Q2                        18       0.66               0.55              22.22
+Q3                        18       0.95               0.80              44.44
+Q4 histórico ≫ implícito  19       1.17               0.58              21.05
+corr de rango (histórico/implícito) vs (real/implícito): 0.01
