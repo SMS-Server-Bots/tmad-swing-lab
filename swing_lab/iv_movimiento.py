@@ -48,16 +48,25 @@ def _mean(xs) -> float:
 
 def features_from_db(db_path: str, Cl: pd.DataFrame, sessions: set | None = None) -> pd.DataFrame:
     """Filas (S, ticker, IV30, IV corta, RV20, cociente previo) de una base de flujo (en vivo o semanal), solo lectura."""
-    con = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
-    try:
-        q = "select ticker, side, session_date, contracts_blob from option_heatmap_snapshots"
-        snaps = {}
-        for t, side, sd, blob in con.execute(q):
-            if sessions is not None and sd not in sessions:
-                continue
-            snaps[(t, sd, side)] = blob
-    finally:
-        con.close()
+    q = "select ticker, side, session_date, contracts_blob from option_heatmap_snapshots"
+    snaps = {}
+    last_err = None
+    for uri in (f"file:{db_path}?mode=ro", f"file:{db_path}?mode=ro&immutable=1"):   # 2.º intento si el WAL no deja leer
+        try:
+            con = sqlite3.connect(uri, uri=True)
+            try:
+                for t, side, sd, blob in con.execute(q):
+                    if sessions is not None and sd not in sessions:
+                        continue
+                    snaps[(t, sd, side)] = blob
+            finally:
+                con.close()
+            last_err = None
+            break
+        except sqlite3.Error as ex:
+            last_err = ex; snaps = {}
+    if last_err is not None:
+        raise last_err
     lr = np.log(Cl).diff()
     rv20 = lr.rolling(20).std() * np.sqrt(252)
     rows = []
