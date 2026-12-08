@@ -23,3 +23,11 @@ mediana 0,88; más que lo implícito el 41 %. Correlación de rango por sesión 
 Lectura: la IV se queda corta cuando el valor YA viene moviéndose más de lo que la IV dice (la volatilidad persiste); ahí las
 opciones salen a precio justo (cociente ~1), y en el resto están caras (0,77–0,88). El GEX no ayuda. Solo 16 sesiones (con la
 caída y el rebote de noviembre): confirmar con más semanas.
+
+## En papel: MOV_IV_V1 (08/12/2026)
+swing_lab/iv_movimiento.py, dentro del paso REBOTE del laboratorio (su sección y su marcador se añaden a los de REBOTE; si falla,
+no cambia el código de salida). Cada noche lee en solo lectura la foto diaria del mapa de calor del bot
+(03_DATOS\data_bot\db\live\tmad_flow_live.db, 14 días de retención), guarda IV 30 d, RV 20 d y el cociente en
+ledger/iv_movimiento.csv, y mide la realizada de los 5 días siguientes. Histórico precalculado de W46–W49 en
+swing_lab/seed/iv_movimiento_historico.csv (19 sesiones). Marcador histórico: correlación +0,24 (t 8,2), Q5 1,05 vs Q1 0,78,
+Q5 supera lo implícito el 54 % frente al 31 %. Revisión con ≥ 20 sesiones PROSPECTIVE.

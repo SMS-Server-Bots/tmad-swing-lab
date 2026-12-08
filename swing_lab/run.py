@@ -222,6 +222,17 @@ def main():
     if a.cmd == "rebote":
         from . import rebound as RB
         RB.run(_EOD_CACHE["eod"], a.massive_dir or os.path.join(os.getcwd(), "massive_daily"), OUT)
+        # MOV_IV_V1 (08/12/2026) va en este paso para no depender de un cambio del .ps1: su sección y su marcador se
+        # añaden al final de los de REBOTE. Si falla, no cambia el código de salida de REBOTE.
+        try:
+            from . import iv_movimiento as IVM
+            md, sb = IVM.run(a.data_root, a.massive_dir or os.path.join(os.getcwd(), "massive_daily"), OUT)
+            if md:
+                for fn, txt in (("rebote_calls.md", md), ("rebote_calls_scoreboard.md", sb)):
+                    with open(os.path.join(OUT, fn), "a", encoding="utf-8") as fh:
+                        fh.write("\n\n" + txt)
+        except Exception as ex:
+            print(f"MOV_IV_V1: fallo {type(ex).__name__}: {str(ex)[:200]}")
         return
     if a.cmd == "gexstrike":
         from . import history as HIST, gex_strike_track as GS
