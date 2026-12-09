@@ -31,3 +31,27 @@ Ninguna llega a t 2 salvo una:
 A 7 sesiones, en el universo con opciones, elegir «lo que más se va a mover» y ponerse del lado del mercado no tiene
 ventaja en 18 meses, ni con las marcas. Lo que sí tiene evidencia (dilución en jóvenes, momentum en mercado tranquilo,
 REBOTE_CALLS) actúa a 20–60 sesiones, no a 7. La lista EOD útil es la de esas situaciones, con su plazo.
+
+## 3. «Válido hasta que cambie la situación» (Raul, 10/12 00:02) — `hasta_que_cambie.py`
+Libro de posiciones (un valor no se reabre mientras está dentro), entrada en la apertura siguiente, salida en la
+apertura siguiente al cierre en que cambia la situación, tope 60 sesiones, coste 0,2 %. Reglas fijadas antes de mirar.
+| Regla | Salida | n | Media | Mediana | Sesiones | Exceso sobre beta × SPY |
+|---|---|---:|---:|---:|---:|---:|
+| MOVE_TREND | SPY cruza su media 20 | 5.426 | −0,4 % | −2,2 % | 5 | +0,1 % (t 0,4) |
+| MOVE_TREND | el valor cruza su media 10 | 7.808 | −0,1 % | −1,9 % | 2 | +0,1 % |
+| MOVE_TREND | lo primero de los dos | 9.610 | −0,4 % | −1,6 % | 1 | −0,1 % |
+| MOMENTUM_REGIMEN | se apaga el régimen o cierra bajo su media 20 | 1.281 | +2,5 % | −1,2 % | 7 | +2,3 % (t 1,1) |
+| MOMENTUM_REGIMEN | **solo cuando se apaga el régimen** | 1.179 | **+6,2 %** | +0,4 % | 10 | +5,3 % (t 1,8) |
+| MOMENTUM_REGIMEN | plazo fijo 20 sesiones (referencia) | 1.211 | +4,2 % | +2,0 % | 20 | +2,7 % (t 1,7) |
+| Corto joven + dilución tras fallo | cierra sobre su media 20 o el máximo de la señal | 83 | −1,1 % | +0,8 % | 1 | −0,7 % |
+| Corto joven + dilución tras fallo | plazo fijo 20 sesiones (referencia) | 74 | +4,0 % | +8,3 % | 20 | +6,8 % (t 1,7) |
+
+Robustez de MOMENTUM_REGIMEN con salida por régimen: primera mitad (jun 2025–ene 2026) +14,6 % por operación,
+segunda mitad (2026) −2,1 %; con plazo fijo 20, +8,2 % y −0,6 %. Sin el 5 % mejor de las operaciones: +1,7 %.
+Lo aportan unos pocos valores del auge de 2025 (QURE, IREN, BE, GRAL, AEHR, SNDK…).
+
+Lectura: cuando la «situación» es el precio del propio valor, la salida salta enseguida (1–5 sesiones) y en el peor
+momento; cuando es el régimen del mercado, la idea mejora el plazo fijo (+6,2 % frente a +4,2 %), pero todo sale del
+segundo semestre de 2025: en 2026 el momentum en mercado tranquilo no ha funcionado ni con salida por régimen ni con
+plazo fijo. La forma de la idea es la buena (salir cuando cambia el régimen, no el precio), pero ninguna de las
+situaciones que tenemos aguanta en 2025 y en 2026 a la vez.

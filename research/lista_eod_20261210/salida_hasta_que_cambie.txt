@@ -1,0 +1,20 @@
+A) MOVE_TREND hasta que cambie la situación
+  salida: mercado (SPY cruza su media 20)                      n  5426 | media  -0.42 % | mediana  -2.22 % | gana  41 % | sesiones 5 | exceso  +0.07 % (t meses +0.4, 7/19 meses +)
+  salida: valor (cruza su media 10)                            n  7808 | media  -0.08 % | mediana  -1.94 % | gana  38 % | sesiones 2 | exceso  +0.14 % (t meses -0.3, 7/19 meses +)
+  salida: lo primero de los dos                                n  9610 | media  -0.38 % | mediana  -1.63 % | gana  39 % | sesiones 1 | exceso  -0.06 % (t meses +0.0, 10/19 meses +)
+     mercado (SPY cruza su media  CORTO: n 2552 media -1.12 % exceso +0.05 % (t -0.0) sesiones 3
+     mercado (SPY cruza su media  LARGO: n 2874 media +0.20 % exceso +0.09 % (t -0.1) sesiones 8
+     valor (cruza su media 10)    CORTO: n 2964 media -1.17 % exceso +0.12 % (t +0.7) sesiones 3
+     valor (cruza su media 10)    LARGO: n 4844 media +0.58 % exceso +0.15 % (t -0.5) sesiones 1
+     lo primero de los dos        CORTO: n 3784 media -1.25 % exceso -0.22 % (t -0.6) sesiones 1
+     lo primero de los dos        LARGO: n 5826 media +0.18 % exceso +0.05 % (t -0.1) sesiones 1
+  lo primero de los dos, largos solo en mercado tranquilo      n  7849 | media  -0.61 % | mediana  -1.74 % | gana  39 % | sesiones 1 | exceso  -0.04 % (t meses +0.4, 9/18 meses +)
+
+B) MOMENTUM_REGIMEN hasta que cambie la situación
+  salida: se apaga el régimen o cierra bajo su media 20        n  1281 | media  +2.47 % | mediana  -1.20 % | gana  43 % | sesiones 7 | exceso  +2.28 % (t meses +1.1, 8/16 meses +)
+  salida: solo cuando se apaga el régimen                      n  1179 | media  +6.23 % | mediana  +0.40 % | gana  52 % | sesiones 10 | exceso  +5.25 % (t meses +1.8, 9/16 meses +)
+  referencia: plazo fijo 20 sesiones                           n  1211 | media  +4.22 % | mediana  +2.03 % | gana  55 % | sesiones 20 | exceso  +2.72 % (t meses +1.7, 9/16 meses +)
+
+C) Cortos en jóvenes con dilución tras una subida que falla
+  salida: cierra sobre su media 20 o sobre el máximo de la señal n    83 | media  -1.12 % | mediana  +0.84 % | gana  54 % | sesiones 1 | exceso  -0.66 % (t meses -0.7, 6/16 meses +)
+  referencia: plazo fijo 20 sesiones                           n    74 | media  +4.04 % | mediana  +8.26 % | gana  62 % | sesiones 20 | exceso  +6.80 % (t meses +1.7, 11/16 meses +)

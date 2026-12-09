@@ -1,0 +1,13 @@
+D) Robustez: MOMENTUM_REGIMEN con salida cuando se apaga el régimen
+  tope 60 sesiones                                             n  1179 | media  +6.23 % | mediana  +0.40 % | gana  52 % | sesiones 10 | exceso  +5.25 % (t meses +1.8, 9/16 meses +)
+  tope 120 sesiones                                            n  1156 | media  +6.96 % | mediana  +0.36 % | gana  52 % | sesiones 10 | exceso  +6.10 % (t meses +1.8, 9/16 meses +)
+  primera mitad: n 586 media +14.64 % mediana +6.69 % exceso +11.57 %
+  segunda mitad: n 593 media -2.09 % mediana -1.83 % exceso -0.99 %
+  sin el 1 % mejor: media +4.72 %  | sin el 5 % mejor: +1.74 %
+  episodios de régimen (entradas por mes): {'2025-06': 72, '2025-07': 123, '2025-08': 68, '2025-09': 113, '2025-10': 39, '2025-11': 40, '2025-12': 95, '2026-01': 193, '2026-02': 37, '2026-04': 22, '2026-05': 159, '2026-06': 21, '2026-07': 6, '2026-08': 23, '2026-09': 111, '2026-10': 57}
+  resultado medio por mes de entrada: {'2025-06': 27.1, '2025-07': 22.8, '2025-08': 13.6, '2025-09': 14.9, '2025-10': -2.7, '2025-11': -5.4, '2025-12': 12.8, '2026-01': -3.8, '2026-02': 1.0, '2026-04': 0.8, '2026-05': 2.2, '2026-06': -6.6, '2026-07': -2.8, '2026-08': -1.8, '2026-09': -1.5, '2026-10': -4.1}
+  valores que más aportan (suma): {'QURE': 241.0, 'IREN': 222.0, 'BE': 192.0, 'GRAL': 160.0, 'AEHR': 151.0, 'SNDK': 146.0, 'WGMI': 142.0, 'UUUU': 140.0, 'NBIS': 139.0, 'SATS': 126.0}
+E) Plazo fijo 20 sesiones por mitades (referencia)
+  plazo fijo 20                                                n  1211 | media  +4.22 % | mediana  +2.03 % | gana  55 % | sesiones 20 | exceso  +2.72 % (t meses +1.7, 9/16 meses +)
+  primera mitad (< 2026-01-08): n 668 media +8.18 % mediana +4.97 % exceso +5.10 %
+  segunda mitad: n 543 media -0.64 % mediana -1.73 % exceso -0.21 %
