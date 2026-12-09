@@ -1,0 +1,94 @@
+
+A) SIN RESULTADOS — todos (straddle: % del crédito; iron fly: % del riesgo máximo)
+  coste  0 % | straddle | n  5031 | media  -38.4 % | mediana  -19.6 % | gana  43 % | peor 1 %  -316.3 % | sesiones + 9/18 | t -1.5
+  coste  0 % | iron fly | n  5031 | media  -21.9 % | mediana  -22.3 % | gana  39 % | peor 1 %  -100.0 % | sesiones + 8/18 | t -1.4
+  coste  5 % | straddle | n  5031 | media  -43.4 % | mediana  -24.6 % | gana  40 % | peor 1 %  -321.3 % | sesiones + 8/18 | t -1.8
+  coste  5 % | iron fly | n  5031 | media  -25.4 % | mediana  -25.6 % | gana  37 % | peor 1 %  -100.0 % | sesiones + 7/18 | t -2.0
+  coste 10 % | straddle | n  5031 | media  -48.4 % | mediana  -29.6 % | gana  38 % | peor 1 %  -326.3 % | sesiones + 6/18 | t -2.2
+  coste 10 % | iron fly | n  5031 | media  -28.6 % | mediana  -28.7 % | gana  34 % | peor 1 %  -100.0 % | sesiones + 5/18 | t -2.5
+
+A1) quintil BAJO de RV20/IV (más caras)
+  coste  0 % | straddle | n  1015 | media  -30.5 % | mediana   -9.3 % | gana  46 % | peor 1 %  -327.2 % | sesiones + 8/18 | t -1.2
+  coste  0 % | iron fly | n  1015 | media  -16.0 % | mediana  -12.9 % | gana  42 % | peor 1 %  -100.0 % | sesiones + 10/18 | t -0.5
+  coste  5 % | straddle | n  1015 | media  -35.5 % | mediana  -14.3 % | gana  43 % | peor 1 %  -332.2 % | sesiones + 7/18 | t -1.6
+  coste  5 % | iron fly | n  1015 | media  -20.0 % | mediana  -16.5 % | gana  39 % | peor 1 %  -100.0 % | sesiones + 8/18 | t -1.1
+  coste 10 % | straddle | n  1015 | media  -40.5 % | mediana  -19.3 % | gana  39 % | peor 1 %  -337.2 % | sesiones + 6/18 | t -2.0
+  coste 10 % | iron fly | n  1015 | media  -23.5 % | mediana  -20.3 % | gana  35 % | peor 1 %  -100.0 % | sesiones + 6/18 | t -1.7
+
+A2) quintil BAJO y sin riesgo de desplome
+  coste  0 % | straddle | n   847 | media  -29.5 % | mediana   -7.6 % | gana  47 % | peor 1 %  -297.1 % | sesiones + 9/18 | t -1.0
+  coste  0 % | iron fly | n   847 | media  -15.2 % | mediana  -12.6 % | gana  43 % | peor 1 %  -100.0 % | sesiones + 10/18 | t -0.4
+  coste  5 % | straddle | n   847 | media  -34.5 % | mediana  -12.6 % | gana  44 % | peor 1 %  -302.1 % | sesiones + 9/18 | t -1.3
+  coste  5 % | iron fly | n   847 | media  -19.1 % | mediana  -16.3 % | gana  40 % | peor 1 %  -100.0 % | sesiones + 9/18 | t -1.0
+  coste 10 % | straddle | n   847 | media  -39.5 % | mediana  -17.6 % | gana  40 % | peor 1 %  -307.1 % | sesiones + 9/18 | t -1.7
+  coste 10 % | iron fly | n   847 | media  -22.6 % | mediana  -19.8 % | gana  36 % | peor 1 %  -100.0 % | sesiones + 8/18 | t -1.6
+
+A3) quintil ALTO de RV20/IV
+  coste  0 % | straddle | n  1009 | media  -48.5 % | mediana  -26.9 % | gana  40 % | peor 1 %  -371.0 % | sesiones + 5/18 | t -2.3
+  coste  0 % | iron fly | n  1009 | media  -26.5 % | mediana  -29.0 % | gana  36 % | peor 1 %  -100.0 % | sesiones + 5/18 | t -2.4
+  coste  5 % | straddle | n  1009 | media  -53.5 % | mediana  -31.9 % | gana  38 % | peor 1 %  -376.0 % | sesiones + 5/18 | t -2.6
+  coste  5 % | iron fly | n  1009 | media  -29.8 % | mediana  -32.6 % | gana  33 % | peor 1 %  -100.0 % | sesiones + 5/18 | t -2.8
+  coste 10 % | straddle | n  1009 | media  -58.5 % | mediana  -36.9 % | gana  36 % | peor 1 %  -381.0 % | sesiones + 4/18 | t -2.8
+  coste 10 % | iron fly | n  1009 | media  -32.8 % | mediana  -35.7 % | gana  32 % | peor 1 %  -100.0 % | sesiones + 4/18 | t -3.3
+
+A4) solo con riesgo de desplome
+  coste  0 % | straddle | n   867 | media  -33.7 % | mediana  -16.8 % | gana  43 % | peor 1 %  -294.3 % | sesiones + 7/18 | t -1.1
+  coste  0 % | iron fly | n   867 | media  -20.8 % | mediana  -20.5 % | gana  39 % | peor 1 %  -100.0 % | sesiones + 7/18 | t -1.1
+  coste  5 % | straddle | n   867 | media  -38.7 % | mediana  -21.8 % | gana  41 % | peor 1 %  -299.3 % | sesiones + 6/18 | t -1.4
+  coste  5 % | iron fly | n   867 | media  -24.5 % | mediana  -24.1 % | gana  36 % | peor 1 %  -100.0 % | sesiones + 6/18 | t -1.7
+  coste 10 % | straddle | n   867 | media  -43.7 % | mediana  -26.8 % | gana  38 % | peor 1 %  -304.3 % | sesiones + 6/18 | t -1.8
+  coste 10 % | iron fly | n   867 | media  -27.8 % | mediana  -27.2 % | gana  34 % | peor 1 %  -100.0 % | sesiones + 5/18 | t -2.2
+
+A5) entradas 09/11–16/11 (vencen en la caída)
+  coste  0 % | straddle | n  2688 | media  -82.2 % | mediana  -78.9 % | gana  23 % | peor 1 %  -344.8 % | sesiones + 1/6 | t -3.6
+  coste  0 % | iron fly | n  2688 | media  -48.3 % | mediana  -64.2 % | gana  20 % | peor 1 %  -100.0 % | sesiones + 1/6 | t -4.1
+  coste  5 % | straddle | n  2688 | media  -87.2 % | mediana  -83.9 % | gana  21 % | peor 1 %  -349.8 % | sesiones + 1/6 | t -3.8
+  coste  5 % | iron fly | n  2688 | media  -50.6 % | mediana  -65.8 % | gana  19 % | peor 1 %  -100.0 % | sesiones + 1/6 | t -4.6
+  coste 10 % | straddle | n  2688 | media  -92.2 % | mediana  -88.9 % | gana  20 % | peor 1 %  -354.8 % | sesiones + 1/6 | t -4.1
+  coste 10 % | iron fly | n  2688 | media  -52.7 % | mediana  -67.2 % | gana  17 % | peor 1 %  -100.0 % | sesiones + 0/6 | t -5.1
+
+A6) entradas 17/11–03/12
+  coste  0 % | straddle | n  2343 | media  +11.8 % | mediana  +27.0 % | gana  65 % | peor 1 %  -223.8 % | sesiones + 8/12 | t -0.1
+  coste  0 % | iron fly | n  2343 | media   +8.4 % | mediana  +15.7 % | gana  60 % | peor 1 %  -100.0 % | sesiones + 7/12 | t +0.1
+  coste  5 % | straddle | n  2343 | media   +6.8 % | mediana  +22.0 % | gana  62 % | peor 1 %  -228.8 % | sesiones + 7/12 | t -0.5
+  coste  5 % | iron fly | n  2343 | media   +3.5 % | mediana  +10.5 % | gana  57 % | peor 1 %  -100.0 % | sesiones + 6/12 | t -0.6
+  coste 10 % | straddle | n  2343 | media   +1.8 % | mediana  +17.0 % | gana  60 % | peor 1 %  -233.8 % | sesiones + 5/12 | t -1.0
+  coste 10 % | iron fly | n  2343 | media   -1.0 % | mediana   +5.8 % | gana  54 % | peor 1 %  -100.0 % | sesiones + 5/12 | t -1.3
+
+B) RESULTADOS — todos
+  coste  0 % | straddle | n    50 | media   +8.6 % | mediana  +36.7 % | gana  62 % | peor 1 %  -201.9 % | sesiones + 6/10 | t +0.4
+  coste  0 % | iron fly | n    50 | media   +5.7 % | mediana  +21.8 % | gana  62 % | peor 1 %  -100.0 % | sesiones + 6/10 | t +0.2
+  coste  5 % | straddle | n    50 | media   +3.6 % | mediana  +31.7 % | gana  62 % | peor 1 %  -206.9 % | sesiones + 6/10 | t +0.0
+  coste  5 % | iron fly | n    50 | media   +0.8 % | mediana  +15.9 % | gana  62 % | peor 1 %  -100.0 % | sesiones + 4/10 | t -0.2
+  coste 10 % | straddle | n    50 | media   -1.4 % | mediana  +26.7 % | gana  62 % | peor 1 %  -211.9 % | sesiones + 4/10 | t -0.4
+  coste 10 % | iron fly | n    50 | media   -3.7 % | mediana  +10.6 % | gana  60 % | peor 1 %  -100.0 % | sesiones + 3/10 | t -0.7
+
+B1) RESULTADOS sin riesgo de desplome
+  coste  0 % | straddle | n    36 | media   +5.0 % | mediana  +30.8 % | gana  61 % | peor 1 %  -208.3 % | sesiones + 5/9 | t +1.1
+  coste  0 % | iron fly | n    36 | media   +4.8 % | mediana  +19.4 % | gana  61 % | peor 1 %  -100.0 % | sesiones + 5/9 | t +1.2
+  coste  5 % | straddle | n    36 | media   +0.0 % | mediana  +25.8 % | gana  61 % | peor 1 %  -213.3 % | sesiones + 5/9 | t +0.7
+  coste  5 % | iron fly | n    36 | media   -0.1 % | mediana  +13.7 % | gana  61 % | peor 1 %  -100.0 % | sesiones + 5/9 | t +0.7
+  coste 10 % | straddle | n    36 | media   -5.0 % | mediana  +20.8 % | gana  61 % | peor 1 %  -218.3 % | sesiones + 5/9 | t +0.3
+  coste 10 % | iron fly | n    36 | media   -4.5 % | mediana   +8.6 % | gana  58 % | peor 1 %  -100.0 % | sesiones + 5/9 | t +0.2
+
+resultados: z=|R|/(σ√T) mediana 0.57 | n 50 | sesiones 10
+por sesión (normal) mediana |R|/(σ√T), justo 0,67:
+S
+2026-11-09    0.64
+2026-11-10    1.20
+2026-11-11    1.58
+2026-11-12    1.51
+2026-11-13    1.65
+2026-11-16    1.37
+2026-11-17    0.36
+2026-11-18    0.40
+2026-11-19    0.52
+2026-11-20    0.83
+2026-11-23    0.69
+2026-11-24    0.65
+2026-11-25    0.60
+2026-11-27    0.54
+2026-11-30    0.50
+2026-12-01    0.90
+2026-12-02    0.87
+2026-12-03    0.93

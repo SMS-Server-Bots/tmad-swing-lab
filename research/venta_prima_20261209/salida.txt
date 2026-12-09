@@ -1,0 +1,12 @@
+fotos: 27484
+operaciones: 5081 {'normal': 5031, 'resultados': 50} sesiones 18 | riesgo de desplome: 881
+
+movimiento real / implícito (mediana): 1.21 normal | 0.72 resultados
+Traceback (most recent call last):
+  File "/home/claude/tmad-swing-lab/research/venta_prima_20261209/venta_prima.py", line 150, in <module>
+    resumen(N, "A) SIN RESULTADOS — todos (straddle: % del crédito; iron fly: % del riesgo máximo)")
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/claude/tmad-swing-lab/research/venta_prima_20261209/venta_prima.py", line 143, in resumen
+    f"gana {(r > 0).mean()*100:3.0f} % | peor 1 % {np.percentile(r, 1)*100:+7.1f} % | t sesiones {nw_t(g.values):+.1f} ({len(g)})")
+                                                                                                  ~~~~^^^^^^^^^^
+TypeError: nw_t() missing 1 required positional argument: 'lag'

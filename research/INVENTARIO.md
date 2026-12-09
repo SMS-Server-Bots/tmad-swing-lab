@@ -1,4 +1,4 @@
-# Inventario de hipótesis investigadas (actualizado 03/12/2026)
+# Inventario de hipótesis investigadas (actualizado 09/12/2026)
 
 Método común desde el 03/12: eventos con mecanismo, entrada en la apertura siguiente, referencia de igual volatilidad y
 tamaño, dos ventanas (descubrir/confirmar) o dos años, placebo cuando aplica. Detalle en cada carpeta de research/.
@@ -20,6 +20,7 @@ tamaño, dos ventanas (descubrir/confirmar) o dos años, placebo cuando aplica. 
 | **Momentum en mercado alcista tranquilo** (universo con opciones) | Massive 2 años | Fuerte 20 d + volumen 2–3× con SPY↑ y vol baja: +2,4 % a 20 ses., **+3,0 % a 60 (t 4,3, los dos años)**; fuera del régimen no funciona | En papel (MOMENTUM_REGIMEN, hoy apagado) |
 | Régimen del SECTOR (módulo de contagio) | Massive 2 años, universo con opciones | Momentum con SPY y sector alcistas tranquilos +6,1 % a 60 ses. (mediana +0,6 %), pero el 99 % lo aportan 10 valores de semis/IA; contagio de rezagados: no | Marcado en papel (sector en MOMENTUM_REGIMEN) |
 | Movimiento implícito frente a real (IV del mapa de calor) | 16 sesiones, 931 valores; 76 resultados | Resultados: real = 0,68 × implícito (opciones caras); fuera de resultados la realizada reciente / IV anticipa si se moverá más de lo implícito (IC +0,23, t 7,3): ahí las opciones salen a precio justo, en el resto caras; el GEX no ayuda | En papel (MOV_IV_V1); resultados: repetir en enero |
+| **Vender opciones caras (straddle / iron fly semanal)** | Mapa de calor 18 ses. (5.031 ventas) + 50 resultados | Pierde: iron fly −25 % del capital en riesgo por operación con 5 % de costes; todo lo pierde la caída del 20/11 (−51 %), las sesiones tranquilas +3,5 %. El quintil «caro» y el filtro de desplome no lo arreglan. Resultados: gana el 62 %, mediana +16 %, media ≈ 0 (n 50). Todo el periodo en régimen apagado | Resultados: temporada de enero; venta en régimen tranquilo: sin datos aún (research/venta_prima_20261209) |
 | Mapa exhaustivo precio × volumen × VWAP × hueco × tendencia | Massive 2 años | 12 celdas confirman, todas bajistas | Hecho (mapa_2y) |
 | Valor hundido + CALL SURGE | Scanner 4 meses | Alcista (+2,4 %), se repite en dos ventanas | En papel (REBOTE_CALLS) |
 | CALL FADE | Scanner 4 meses | Bajista (−1,3 %), dos ventanas | En papel |
