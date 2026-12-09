@@ -1,0 +1,20 @@
+
+todos los del decil, 3 sesiones: girar siempre -0.17 % (t -1.2) | seguir siempre -0.23 %
+  ventana 20 días: adaptativa -0.10 % por operación (t -0.7; 45 % días +; gira el 42 % de los días) | 1ª mitad -0.10 % | 2ª -0.10 %
+  ventana 40 días: adaptativa -0.16 % por operación (t -1.2; 44 % días +; gira el 37 % de los días) | 1ª mitad -0.15 % | 2ª -0.18 %
+  ventana 60 días: adaptativa -0.07 % por operación (t -0.5; 46 % días +; gira el 37 % de los días) | 1ª mitad -0.07 % | 2ª -0.07 %
+
+todos los del decil, 5 sesiones: girar siempre -0.01 % (t -0.0) | seguir siempre -0.39 %
+  ventana 20 días: adaptativa -0.28 % por operación (t -1.6; 47 % días +; gira el 46 % de los días) | 1ª mitad +0.07 % | 2ª -0.63 %
+  ventana 40 días: adaptativa -0.26 % por operación (t -1.5; 47 % días +; gira el 50 % de los días) | 1ª mitad +0.04 % | 2ª -0.56 %
+  ventana 60 días: adaptativa -0.35 % por operación (t -2.0; 47 % días +; gira el 57 % de los días) | 1ª mitad -0.23 % | 2ª -0.47 %
+
+día a favor de la tendencia, 3 sesiones: girar siempre -0.39 % (t -1.3) | seguir siempre -0.01 %
+  ventana 20 días: adaptativa -0.18 % por operación (t -0.7; 48 % días +; gira el 38 % de los días) | 1ª mitad -0.11 % | 2ª -0.26 %
+  ventana 40 días: adaptativa +0.04 % por operación (t +0.1; 50 % días +; gira el 38 % de los días) | 1ª mitad +0.41 % | 2ª -0.32 %
+  ventana 60 días: adaptativa +0.25 % por operación (t +0.9; 53 % días +; gira el 39 % de los días) | 1ª mitad +0.62 % | 2ª -0.11 %
+
+día a favor de la tendencia, 5 sesiones: girar siempre -0.43 % (t -1.0) | seguir siempre +0.03 %
+  ventana 20 días: adaptativa -0.18 % por operación (t -0.5; 48 % días +; gira el 47 % de los días) | 1ª mitad -0.11 % | 2ª -0.25 %
+  ventana 40 días: adaptativa +0.02 % por operación (t +0.1; 49 % días +; gira el 44 % de los días) | 1ª mitad +0.11 % | 2ª -0.06 %
+  ventana 60 días: adaptativa -0.18 % por operación (t -0.4; 48 % días +; gira el 39 % de los días) | 1ª mitad +0.59 % | 2ª -0.96 %

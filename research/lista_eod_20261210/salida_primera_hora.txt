@@ -1,0 +1,41 @@
+sesiones con foto de la 1ª hora: 83
+valor-días: 59259 | del decil alto: 6950 | sesiones: 81
+
+Seguir la dirección de la 1ª hora: resultado / exceso sobre beta×SPY, en % por operación (entrada 10:37 ET)
+decil alto (los que más se mueven)             n   6950 | 1d -0.28/-0.44 (t -4.3) | 3d -0.76/-0.94 (t -2.8) | 5d -1.02/-1.15 (t -2.6) | 7d -0.35/-0.36 (t -0.9)
+resto del universo (referencia)                n  52309 | 1d -0.21/-0.24 (t -9.1) | 3d -0.28/-0.30 (t -3.4) | 5d -0.33/-0.36 (t -3.3) | 7d -0.27/-0.24 (t -2.1)
+  arranque 0–0.25 ATR                          n   3242 | 1d -0.30/-0.36 (t -5.0) | 3d -0.40/-0.47 (t -2.5) | 5d -0.41/-0.51 (t -1.5) | 7d +0.08/+0.08 (t +0.5)
+  arranque 0.25–0.5 ATR                        n   2102 | 1d -0.33/-0.47 (t -3.4) | 3d -0.69/-0.89 (t -2.4) | 5d -0.81/-0.99 (t -2.1) | 7d -0.39/-0.37 (t -0.5)
+  arranque 0.5–1 ATR                           n   1333 | 1d -0.28/-0.55 (t -2.2) | 3d -1.51/-1.81 (t -1.8) | 5d -2.37/-2.39 (t -1.7) | 7d -0.85/-0.80 (t +0.3)
+  arranque 1–99 ATR                            n    273 | 1d +0.33/-0.63 (t +1.3) | 3d -1.98/-2.77 (t +0.1) | 5d -3.29/-3.93 (t -0.5) | 7d -2.58/-3.17 (t -0.8)
+  arranque al alza                             n   3354 | 1d -0.16/-0.27 (t -0.3) | 3d -1.34/-1.09 (t -1.2) | 5d -2.40/-1.74 (t -1.5) | 7d -2.66/-1.63 (t -1.2)
+  arranque a la baja                           n   3596 | 1d -0.40/-0.60 (t -2.7) | 3d -0.22/-0.81 (t -0.7) | 5d +0.25/-0.61 (t -0.0) | 7d +1.72/+0.77 (t +1.4)
+  a favor de la tendencia del SPY (media 20)   n   3583 | 1d -0.60/-0.61 (t -2.5) | 3d -2.08/-1.97 (t -3.0) | 5d -2.30/-2.47 (t -3.0) | 7d -1.56/-1.40 (t -2.0)
+  en contra de la tendencia del SPY            n   3367 | 1d +0.06/-0.26 (t -0.1) | 3d +0.64/+0.15 (t +1.0) | 5d +0.32/+0.23 (t +0.8) | 7d +0.96/+0.77 (t +1.2)
+  igual que la 1ª hora del SPY                 n   4181 | 1d -0.33/-0.52 (t -2.4) | 3d -1.33/-1.60 (t -3.1) | 5d -1.49/-1.74 (t -2.6) | 7d -0.88/-0.43 (t -0.8)
+  contraria a la 1ª hora del SPY               n   2769 | 1d -0.20/-0.32 (t -0.8) | 3d +0.09/+0.06 (t +0.7) | 5d -0.31/-0.27 (t +0.2) | 7d +0.46/-0.25 (t +0.5)
+  arranque ≥ 0,5 ATR y a favor de la tendencia n    843 | 1d -0.64/-0.99 (t -1.4) | 3d -3.30/-3.32 (t -1.4) | 5d -5.14/-4.46 (t -1.7) | 7d -3.15/-2.24 (t -0.3)
+  arranque ≥ 0,5 ATR y contra el SPY del día   n    531 | 1d -0.20/-0.38 (t +0.0) | 3d -0.91/-0.90 (t +0.7) | 5d -2.59/-1.77 (t +0.1) | 7d -0.74/-0.85 (t +0.6)
+  File "<stdin>", line 9
+    ("en contra tendencia", T[~T.con_tend]))):
+                                            ^
+SyntaxError: unmatched ')'
+
+ROBUSTEZ — operar AL REVÉS de la 1ª hora (exceso con costes), decil alto
+  todo                     n  6950 | 3d +0.54 % (t +1.6, 43/77 días +) | 5d +0.75 % (t +1.7, 47/76 días +)
+  jul–sep                  n  3878 | 3d +0.39 % (t +1.0, 23/40 días +) | 5d +0.42 % (t +0.9, 23/40 días +)
+  oct–dic                  n  3072 | 3d +0.74 % (t +1.3, 20/37 días +) | 5d +1.19 % (t +1.5, 24/36 días +)
+  a favor tendencia SPY    n  3583 | 3d +1.57 % (t +2.2, 49/77 días +) | 5d +2.07 % (t +2.4, 45/76 días +)
+    jul–sep                n  1915 | 3d +1.05 % (t +1.4, 26/40 días +) | 5d +1.40 % (t +1.5, 22/40 días +)
+    oct–dic                n  1668 | 3d +2.18 % (t +1.8, 23/37 días +) | 5d +2.88 % (t +2.0, 23/36 días +)
+  en contra tendencia      n  3367 | 3d -0.55 % (t -1.9, 34/77 días +) | 5d -0.63 % (t -1.3, 34/76 días +)
+
+Por mes (fade 5d, a favor de la tendencia):
+          mean  size
+mes                 
+2026-07  10.00   155
+2026-08  -0.57   921
+2026-09   1.97   839
+2026-10   2.13   597
+2026-11   3.27   981
+2026-12   6.30    90

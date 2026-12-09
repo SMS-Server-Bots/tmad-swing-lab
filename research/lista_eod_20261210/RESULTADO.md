@@ -55,3 +55,27 @@ momento; cuando es el régimen del mercado, la idea mejora el plazo fijo (+6,2 %
 segundo semestre de 2025: en 2026 el momentum en mercado tranquilo no ha funcionado ni con salida por régimen ni con
 plazo fijo. La forma de la idea es la buena (salir cuando cambia el régimen, no el precio), pero ninguna de las
 situaciones que tenemos aguanta en 2025 y en 2026 a la vez.
+
+## 4. Primera hora en los que más se mueven (`primera_hora.py`, 81 sesiones intradía 22/07–03/12/2026)
+Decil alto de ATR; dirección = foto del Scanner de las ~10:37 ET frente a la apertura (fotos fuera del rango del día
+descartadas); entrada a ese precio. SEGUIR la primera hora pierde: exceso −0,4 % a 1 día (t −4,3), −0,9 % a 3, −1,2 %
+a 5. Cuando la primera hora va A FAVOR de la tendencia del SPY, GIRARLA gana +1,6 % a 3 sesiones y +2,1 % a 5
+(con costes, t 2,2–2,4; jul–sep +1,4 %, oct–dic +2,9 %; 5 de 6 meses +). Encontrado mirando: hipótesis, no regla.
+
+## 5. Confirmación con 18 meses de barras diarias (`giro_18m.py`; 428 días, 45.672 casos)
+Equivalente EOD (girar el movimiento del día desde el cierre, 3/5 sesiones): en total ≈ 0 (a favor de la tendencia
+−0,25 % a 5). Por trimestre cambia de signo: 2025 T2–T4 pierde (−1,1 % a −2,3 %: los movimientos continuaban),
+2026 T1 y T3 gana (+1,2 % y +2,1 %). El giro de la primera hora es propio del segundo semestre de 2026.
+
+## 6. ¿Se puede saber cuándo toca seguir y cuándo girar? (`adaptativo.py`, `por_regimen.py`)
+- Por el resultado reciente de girar (ventanas de 20/40/60 días, solo operaciones cerradas): no; −0,3 % a +0,25 %.
+- Por el régimen fijado de antemano (seguir en mercado alcista tranquilo, girar fuera), días a favor de la tendencia:
+  tranquilo → seguir +1,1 % a 5 (t 1,6), girar −1,5 % (t −2,2); no tranquilo → girar +0,5 %, seguir −0,9 % (t −1,8).
+  Regla combinada +0,75 % por operación a 5 sesiones (t 1,8), pero 1ª mitad +1,5 % y 2ª (2026) 0,0 %.
+
+## Lectura de la noche
+Los valores que más se mueven alternan entre etapas en que el movimiento continúa (2025) y etapas en que se da la vuelta
+(2026), y no hemos encontrado una forma de saber de antemano en cuál estamos: ni por el resultado reciente ni por el
+régimen del mercado aguanta los dos años. La forma de la idea de Raul (situación de mercado y salida cuando cambia) es
+la buena; lo que falta es un indicador de situación que funcione en los dos años. Candidato vivo para seguir en papel
+desde hoy: girar la primera hora a favor de la tendencia (funciona en los 4 meses más recientes).

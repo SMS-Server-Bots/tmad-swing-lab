@@ -1,0 +1,13 @@
+todos los del decil          3d | no tranquilo | girar -0.14 % (t -0.7) | seguir -0.26 % (t -1.3) | días 238
+todos los del decil          3d | tranquilo    | girar -0.19 % (t -1.1) | seguir -0.21 % (t -1.1) | días 190
+todos los del decil          5d | no tranquilo | girar +0.11 % (t +0.6) | seguir -0.51 % (t -2.6) | días 238
+todos los del decil          5d | tranquilo    | girar -0.15 % (t -0.5) | seguir -0.25 % (t -0.9) | días 190
+día a favor de la tendencia  3d | no tranquilo | girar +0.06 % (t +0.2) | seguir -0.46 % (t -1.2) | días 238
+día a favor de la tendencia  3d | tranquilo    | girar -0.94 % (t -1.9) | seguir +0.54 % (t +1.1) | días 190
+día a favor de la tendencia  5d | no tranquilo | girar +0.46 % (t +1.0) | seguir -0.86 % (t -1.8) | días 238
+día a favor de la tendencia  5d | tranquilo    | girar -1.52 % (t -2.2) | seguir +1.12 % (t +1.6) | días 190
+Regla combinada fijada: SEGUIR en mercado tranquilo, GIRAR fuera (días a favor de la tendencia)
+  3d: +0.27 % por operación (t +0.9; 51 % días +) | 1ª mitad +0.63 % | 2ª -0.09 %
+     por trimestre: {'2025Q1': -0.65, '2025Q2': -0.78, '2025Q3': 0.97, '2025Q4': 1.83, '2026Q1': 0.71, '2026Q2': -0.79, '2026Q3': 0.35, '2026Q4': -0.66}
+  5d: +0.75 % por operación (t +1.8; 54 % días +) | 1ª mitad +1.53 % | 2ª -0.02 %
+     por trimestre: {'2025Q1': 6.51, '2025Q2': -0.47, '2025Q3': 1.72, '2025Q4': 2.83, '2026Q1': 1.38, '2026Q2': -1.25, '2026Q3': 0.76, '2026Q4': -0.71}
