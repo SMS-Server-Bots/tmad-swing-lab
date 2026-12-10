@@ -233,6 +233,22 @@ def main():
                         fh.write("\n\n" + txt)
         except Exception as ex:
             print(f"MOV_IV_V1: fallo {type(ex).__name__}: {str(ex)[:200]}")
+        try:
+            from . import giro_1h as G1
+            if a.history_cache:
+                print(G1.run(a.history_cache, a.massive_dir or os.path.join(os.getcwd(), "massive_daily"), OUT))
+        except Exception as ex:
+            print(f"GIRO_1H_V1: fallo {type(ex).__name__}: {str(ex)[:200]}")
+        try:
+            from . import resultados_iv as RIV
+            print(RIV.run(a.data_root, a.massive_dir or os.path.join(os.getcwd(), "massive_daily"), OUT))
+        except Exception as ex:
+            print(f"RESULTADOS_IV_V1: fallo {type(ex).__name__}: {str(ex)[:200]}")
+        try:
+            from . import lista_principal as LP
+            print(LP.run(a.massive_dir or os.path.join(os.getcwd(), "massive_daily"), OUT))
+        except Exception as ex:
+            print(f"LISTA_PRINCIPAL: fallo {type(ex).__name__}: {str(ex)[:200]}")
         return
     if a.cmd == "gexstrike":
         from . import history as HIST, gex_strike_track as GS
