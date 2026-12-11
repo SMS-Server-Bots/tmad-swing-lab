@@ -96,3 +96,18 @@ Con el perfil de opciones a favor del arranque (calls activas si sube, puts si b
 (Primera pasada con barras diarias daba −1,3 % a −2 %: el día de entrada contaba mínimos/máximos que pudieron ser
 anteriores a la entrada; corregido.)
 Lectura: que el movimiento arranque en una dirección no dice dónde termina; llega al límite como lo haría una moneda.
+
+## 8. «Subirse a la ola» (Raul, 11/12 12:24) — `ola.py`
+Mismos arranques de §7, separados según vayan en la dirección del mercado (SPY sobre/bajo su media 20; también con los
+últimos 5 días; largos con mercado alcista tranquilo; cortos con mercado bajista).
+| Versión (límite 1σ de 5 días) | n | Media | 
+|---|---:|---:|
+| 18 meses, a favor de la ola | 17.593 | −0,1 % a −0,2 % (t −1,9 a −2,3) |
+| 18 meses, en contra de la ola | 19.447 | +0,2 % a +0,3 % |
+| 18 meses, largos con ola alcista y mercado tranquilo | 7.406 | +0,5 % a +0,7 % (t ≈ 0) |
+| 18 meses, cortos con ola bajista | 6.260 | −0,6 % a −0,7 % |
+| 96 sesiones horario, a favor de la ola | 3.051 | −0,1 % |
+| 96 sesiones horario, largos con ola alcista y tranquilo | 455 | −1,9 % (t −2,1) |
+Con límite 5 %: igual (a favor −0,5 % a +0,1 %; en contra −0,2 % a +0,3 %). Subirse a la ola del mercado en los que más
+se mueven no mejora nada a días vista; si acaso empeora (el movimiento con el mercado se pasa y se da la vuelta, como en
+GIRO_1H). La ola sí funcionó a escala lenta (semanas, régimen tranquilo, MOMENTUM_REGIMEN) en 2025, no en 2026.

@@ -1,0 +1,46 @@
+
+18 MESES (barras diarias)
+  límite 1σ 5 d opt
+    todos los arranques                              n 37040 | media +0.09 % (t +0.4) | gana 45 %
+    a favor de la ola (SPY vs media 20)              n 17593 | media -0.13 % (t -1.9) | gana 44 %
+    en contra de la ola (media 20)                   n 19447 | media +0.30 % (t -0.6) | gana 46 %
+    a favor (media 20 Y últimos 5 días)              n 14144 | media -0.16 % (t -1.6) | gana 44 %
+    largos con ola alcista y mercado tranquilo       n  7406 | media +0.66 % (t +0.3) | gana 48 %
+    cortos con ola bajista                           n  6260 | media -0.59 % (t -1.1) | gana 42 %
+  límite 1σ 5 d pes
+    todos los arranques                              n 37040 | media -0.00 % (t -0.2) | gana 44 %
+    a favor de la ola (SPY vs media 20)              n 17593 | media -0.24 % (t -2.3) | gana 43 %
+    en contra de la ola (media 20)                   n 19447 | media +0.22 % (t -0.9) | gana 46 %
+    a favor (media 20 Y últimos 5 días)              n 14144 | media -0.28 % (t -1.9) | gana 43 %
+    largos con ola alcista y mercado tranquilo       n  7406 | media +0.50 % (t -0.2) | gana 47 %
+    cortos con ola bajista                           n  6260 | media -0.66 % (t -1.2) | gana 41 %
+  límite 5 % opt
+    todos los arranques                              n 27608 | media +0.21 % (t +3.4) | gana 61 %
+    a favor de la ola (SPY vs media 20)              n 12572 | media +0.12 % (t -1.8) | gana 60 %
+    en contra de la ola (media 20)                   n 15036 | media +0.28 % (t +0.1) | gana 62 %
+    a favor (media 20 Y últimos 5 días)              n  9987 | media +0.17 % (t -1.6) | gana 61 %
+    largos con ola alcista y mercado tranquilo       n  5257 | media +0.25 % (t -0.7) | gana 60 %
+    cortos con ola bajista                           n  4407 | media +0.06 % (t -1.5) | gana 61 %
+  límite 5 % pes
+    todos los arranques                              n 27608 | media -0.36 % (t -5.3) | gana 52 %
+    a favor de la ola (SPY vs media 20)              n 12572 | media -0.49 % (t -4.7) | gana 49 %
+    en contra de la ola (media 20)                   n 15036 | media -0.24 % (t -4.4) | gana 53 %
+    a favor (media 20 Y últimos 5 días)              n  9987 | media -0.44 % (t -4.0) | gana 51 %
+    largos con ola alcista y mercado tranquilo       n  5257 | media -0.34 % (t -5.3) | gana 50 %
+    cortos con ola bajista                           n  4407 | media -0.64 % (t -2.8) | gana 50 %
+
+96 SESIONES (recorrido horario)
+  límite 1σ 5 d —
+    todos los arranques                              n  6795 | media +0.37 % (t +0.9) | gana 54 %
+    a favor de la ola (SPY vs media 20)              n  3051 | media -0.06 % (t +0.1) | gana 51 %
+    en contra de la ola (media 20)                   n  3744 | media +0.72 % (t +0.3) | gana 57 %
+    a favor (media 20 Y últimos 5 días)              n  2257 | media -0.50 % (t +0.2) | gana 49 %
+    largos con ola alcista y mercado tranquilo       n   455 | media -1.90 % (t -2.1) | gana 38 %
+    cortos con ola bajista                           n  1776 | media +1.10 % (t +0.8) | gana 58 %
+  límite 5 % —
+    todos los arranques                              n  8677 | media -0.06 % (t -0.2) | gana 57 %
+    a favor de la ola (SPY vs media 20)              n  3789 | media +0.08 % (t -1.8) | gana 58 %
+    en contra de la ola (media 20)                   n  4888 | media -0.17 % (t -0.8) | gana 57 %
+    a favor (media 20 Y últimos 5 días)              n  2779 | media +0.29 % (t -0.8) | gana 60 %
+    largos con ola alcista y mercado tranquilo       n   679 | media -0.95 % (t -7.1) | gana 45 %
+    cortos con ola bajista                           n  2168 | media +0.60 % (t +0.2) | gana 64 %
