@@ -1,0 +1,5 @@
+los que más se mueven (decil alto de ATR)      valor-días    41529 | varianza del hueco   39 % | días ≥ 2σ:   2388, hecho en la apertura   36 %
+   … sin resultados                            valor-días    40565 | varianza del hueco   38 % | días ≥ 2σ:   2191, hecho en la apertura   33 %
+   … día de resultados                         valor-días      964 | varianza del hueco   61 % | días ≥ 2σ:    197, hecho en la apertura   63 %
+los que menos se mueven (mitad baja)           valor-días   208284 | varianza del hueco   42 % | días ≥ 2σ:  15017, hecho en la apertura   39 %
+todos                                          valor-días   416607 | varianza del hueco   39 % | días ≥ 2σ:  28579, hecho en la apertura   38 %
