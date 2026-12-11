@@ -1,0 +1,21 @@
+(versión corregida: el día de entrada sin hueco solo cuenta el cierre)
+periodo 2025-06-20 – 2026-12-02
+mueven   límite 1σ 5 d  opt | n  37040 | media +0.09 % (t +0.4) | llega al objetivo ~41 % | gana 45 % | largos +0.11 % cortos +0.08 %
+mueven   límite 1σ 5 d  pes | n  37040 | media -0.00 % (t -0.2) | llega al objetivo ~41 % | gana 44 % | largos -0.02 % cortos +0.02 %
+mueven   límite 5 %     opt | n  27608 | media +0.21 % (t +3.4) | llega al objetivo ~45 % | gana 61 % | largos +0.05 % cortos +0.36 %
+mueven   límite 5 %     pes | n  27608 | media -0.36 % (t -5.3) | llega al objetivo ~39 % | gana 52 % | largos -0.52 % cortos -0.20 %
+quietos  límite 1σ 5 d  opt | n  34333 | media -0.19 % (t -5.9) | llega al objetivo ~39 % | gana 44 % | largos -0.13 % cortos -0.25 %
+quietos  límite 1σ 5 d  pes | n  34333 | media -0.23 % (t -7.2) | llega al objetivo ~38 % | gana 43 % | largos -0.17 % cortos -0.29 %
+quietos  límite 5 %     opt | n  32593 | media -0.23 % (t -6.6) | llega al objetivo ~38 % | gana 43 % | largos -0.11 % cortos -0.36 %
+quietos  límite 5 %     pes | n  32593 | media -0.26 % (t -7.4) | llega al objetivo ~37 % | gana 42 % | largos -0.14 % cortos -0.39 %
+
+Por trimestre (mueven, límite 5 %, pesimista / optimista):
+mode     opt   pes
+tri               
+2025Q2  0.27 -0.26
+2025Q3  0.36 -0.12
+2025Q4  0.36 -0.25
+2026Q1  0.39 -0.26
+2026Q2  0.11 -0.55
+2026Q3  0.14 -0.31
+2026Q4 -0.20 -0.76

@@ -1,0 +1,14 @@
+límite 1σ 5 d
+  todos                                        n  5975 | media +0.33 % (t +0.7) | llega al objetivo 42 %
+  flujo de opciones a favor del arranque       n  1395 | media +0.52 % (t +0.9) | llega al objetivo 42 %
+  flujo en contra                              n  1318 | media +0.95 % (t +0.2) | llega al objetivo 45 %
+  flujo neutro                                 n  3528 | media +0.03 % (t +0.8) | llega al objetivo 41 %
+  GEX total positivo                           n  4798 | media +0.40 % (t +0.8) | llega al objetivo 41 %
+  GEX total negativo                           n  1177 | media +0.02 % (t +0.8) | llega al objetivo 43 %
+límite 5 %
+  todos                                        n  7479 | media -0.08 % (t -0.3) | llega al objetivo 36 %
+  flujo de opciones a favor del arranque       n  1762 | media +0.22 % (t +0.3) | llega al objetivo 39 %
+  flujo en contra                              n  1700 | media -0.27 % (t -0.8) | llega al objetivo 35 %
+  flujo neutro                                 n  4367 | media -0.13 % (t -0.5) | llega al objetivo 36 %
+  GEX total positivo                           n  5997 | media -0.09 % (t -0.2) | llega al objetivo 37 %
+  GEX total negativo                           n  1482 | media -0.02 % (t -0.3) | llega al objetivo 36 %

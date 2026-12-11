@@ -1,0 +1,3 @@
+sesiones con fotos horarias: 96 2026-07-22 – 2026-12-10
+límite 1σ 5 d  | n  6795 (91 días) | media +0.37 % (t +0.9) | llega al objetivo 41 % | gana 54 % | largos -1.09 % cortos +1.61 %
+límite 5 %     | n  8677 (91 días) | media -0.06 % (t -0.2) | llega al objetivo 36 % | gana 57 % | largos -0.50 % cortos +0.32 %

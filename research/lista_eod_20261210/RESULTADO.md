@@ -79,3 +79,20 @@ Los valores que más se mueven alternan entre etapas en que el movimiento contin
 régimen del mercado aguanta los dos años. La forma de la idea de Raul (situación de mercado y salida cuando cambia) es
 la buena; lo que falta es un indicador de situación que funcione en los dos años. Candidato vivo para seguir en papel
 desde hoy: girar la primera hora a favor de la tendencia (funciona en los 4 meses más recientes).
+
+## 7. «Esperar a que arranque y entrar a favor con objetivo en el límite» (Raul, 11/12 11:11)
+`arranque_objetivo.py` (18 meses, barras diarias), `arranque_horario.py` (96 sesiones con fotos horarias del Scanner),
+`arranque_perfil.py`. Decil alto de ATR; arranque = el precio recorre el 40 % del límite desde el cierre de la señal en
+las 5 sesiones siguientes; entrada a favor; objetivo = el límite; stop = vuelta al punto de partida; tope 10 sesiones;
+coste 0,2 %. Con esas distancias, un movimiento al azar llega al objetivo el 40 % de las veces y deja 0.
+| Versión | Operaciones | Llega al objetivo | Media por operación |
+|---|---:|---:|---:|
+| Límite 1σ de 5 días, 18 meses (diario) | 37.040 | 41 % | 0,0 % a +0,1 % |
+| Límite 5 %, 18 meses (diario; depende del orden dentro del día) | 27.608 | 39–45 % | −0,4 % a +0,2 % |
+| Límite 1σ, 96 sesiones con recorrido horario | 6.795 | 41 % | +0,4 % (t 0,9) |
+| Límite 5 %, recorrido horario | 8.677 | 36 % | −0,1 % |
+| Valores que no se mueven (referencia, diario) | 34.333 | 38 % | −0,2 % |
+Con el perfil de opciones a favor del arranque (calls activas si sube, puts si baja) o el GEX positivo: igual (n.s.).
+(Primera pasada con barras diarias daba −1,3 % a −2 %: el día de entrada contaba mínimos/máximos que pudieron ser
+anteriores a la entrada; corregido.)
+Lectura: que el movimiento arranque en una dirección no dice dónde termina; llega al límite como lo haría una moneda.
