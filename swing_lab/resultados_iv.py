@@ -239,8 +239,11 @@ def markdown(L: pd.DataFrame) -> tuple[str, str]:
     L = L.assign(mode=np.where(L.R > FREEZE, "PROSPECTIVE", "HISTORICAL"))
     for mode, g in L.groupby("mode"):
         r = g[g.ratio.notna()]; c = g[g.status == "CERRADO"]
-        sb.append(f"| {mode} | {len(r)} | {r.ratio.median():.2f} | {(r.ratio > 1).mean()*100:.0f} % | {len(c)} | "
-                  f"{c.straddle.mean()*100:+.1f} % | {c.iron_fly.mean()*100:+.1f} % | {(c.iron_fly > 0).mean()*100:.0f} % |" if len(r) else f"| {mode} | 0 | — | — | 0 | — | — | — |")
+        if not len(r):
+            sb.append(f"| {mode} | 0 | — | — | 0 | — | — | — |"); continue
+        cs = (f"{c.straddle.mean()*100:+.1f} % | {c.iron_fly.mean()*100:+.1f} % | {(c.iron_fly > 0).mean()*100:.0f} %"
+              if len(c) else "— | — | —")
+        sb.append(f"| {mode} | {len(r)} | {r.ratio.median():.2f} | {(r.ratio > 1).mean()*100:.0f} % | {len(c)} | {cs} |")
     return "\n".join(md), "\n".join(sb)
 
 
