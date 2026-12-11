@@ -1,0 +1,19 @@
+sesiones del Scanner: 84 2026-07-22 – 2026-11-27
+
+1) Índices: días con PUT SURGE (z ≥ 2) frente al resto; resultado del propio índice
+  SPY: surge 6 días (hoy -0.2 % de media) | 1d surge -0.27 % vs resto -0.09 % | 3d surge +0.43 % vs resto -0.14 % | 5d surge -0.16 % vs resto -0.16 %
+       surge tras caer > 1 %: 2 días → 1d +0.26 % (sube 100 %) | 3d +0.83 % (sube 100 %) | 5d +0.02 % (sube 50 %)  · 2026-07-23, 2026-10-16
+  QQQ: surge 6 días (hoy -0.0 % de media) | 1d surge -0.51 % vs resto -0.19 % | 3d surge -1.07 % vs resto -0.22 % | 5d surge -1.86 % vs resto -0.27 %
+       surge tras caer > 1 %: 1 días → 1d +0.49 % (sube 100 %) | 3d -0.54 % (sube 0 %) | 5d -2.62 % (sube 0 %)  · 2026-10-08
+  DIA: surge 6 días (hoy +0.4 % de media) | 1d surge -0.06 % vs resto -0.10 % | 3d surge +0.59 % vs resto -0.16 % | 5d surge -0.04 % vs resto -0.20 %
+  IWM: surge 9 días (hoy -0.3 % de media) | 1d surge -0.18 % vs resto -0.18 % | 3d surge +0.48 % vs resto -0.36 % | 5d surge -0.11 % vs resto -0.44 %
+       surge tras caer > 1 %: 3 días → 1d +1.06 % (sube 33 %) | 3d +0.49 % (sube 67 %) | 5d -0.26 % (sube 33 %)  · 2026-10-07, 2026-11-12, 2026-11-20
+
+2) «En todo el mercado»: % de valores del Scanner con PUT SURGE ese día → SPY después
+  días con amplitud en el 10 % alto (≥ 16.0 % de valores con surge): 9; SPY ese día +0.22 %
+   1d: alta amplitud -0.37 % (sube 11 %) vs resto -0.07 % | correlación amplitud→SPY -0.01 (con el día de hoy -0.02)
+   3d: alta amplitud -0.24 % (sube 44 %) vs resto -0.08 % | correlación amplitud→SPY -0.09 (con el día de hoy -0.02)
+   5d: alta amplitud -0.47 % (sube 22 %) vs resto -0.12 % | correlación amplitud→SPY -0.07 (con el día de hoy -0.02)
+   fechas de amplitud alta: 2026-08-07 (+0.6 %→-0.0 %), 2026-08-19 (+0.2 %→-0.8 %), 2026-08-21 (+0.4 %→-0.3 %), 2026-08-31 (-0.3 %→-0.7 %), 2026-09-11 (+0.9 %→-0.4 %), 2026-10-07 (-0.2 %→-0.4 %), 2026-10-08 (-0.4 %→+0.6 %), 2026-10-09 (+0.6 %→-0.1 %), 2026-10-15 (+0.3 %→-1.1 %)
+
+3) Solo días en que el SPY cayó > 1 % (10): amplitud de surge alta vs baja → SPY 1d +0.38 % vs -0.40 %; 5d +1.70 % vs -0.59 %
