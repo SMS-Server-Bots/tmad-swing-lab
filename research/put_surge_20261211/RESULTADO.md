@@ -24,3 +24,16 @@ de referencia (subieron más que el mercado). Muestra demasiado corta y dentro d
 La intuición va en la dirección correcta: un put surge fuerte sin que el precio se haya movido va seguido de algo peor que
 el mercado (−0,6 % a 3 sesiones con z ≥ 3), pero el efecto es pequeño, no anticipa caídas grandes y no sale todos los
 meses. Lo de vencimiento corto no se puede medir todavía (19 sesiones). Candidato para seguir en papel.
+
+## 4. Espejo con CALL SURGE (`call_surge.py`, `corto_plazo.py call`)
+| Grupo | n | 1 ses. | 3 ses. | 5 ses. | 10 ses. |
+|---|---:|---:|---:|---:|---:|
+| Call surge sin movimiento | 2.785 | +0,13 % (t 1,2) | +0,06 % | −0,03 % | +0,36 % |
+| … con z ≥ 3 | 1.195 | +0,12 % | +0,10 % | 0,00 % | +0,44 % |
+| … y puts sin surge | 2.385 | +0,18 % (t 1,5) | +0,08 % | −0,02 % | +0,58 % |
+| Call surge tras subida | 1.158 | +0,05 % | +0,13 % | +0,14 % | +1,24 % (t 1,0) |
+| Call surge tras caída | 991 | +0,20 % | +0,26 % | +0,54 % | −0,48 % |
+Referencia ≈ −0,1 %. Nada con t ≥ 2; tampoco más subidas grandes (≥ 2σ en 5 sesiones: 3,2 % frente a 3,4 %).
+Vencimiento corto (19 sesiones): calls OTM ≤ 7 días anómalas sin movimiento +0,8 % a 5 sesiones frente a +1,2 % de
+referencia (208 casos): nada. Asimetría: la compra de puts sin movimiento lleva algo de información (pequeña); la de calls,
+no. La única pista alcista con calls sigue siendo REBOTE_CALLS (call surge en valores hundidos, +2,4 % a 20 sesiones).

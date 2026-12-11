@@ -8,15 +8,17 @@ import numpy as np, pandas as pd
 sys.path.insert(0, "/home/claude/tmad-swing-lab")
 from swing_lab.gex_strike_track import nw_t
 
+SIDE = sys.argv[1] if len(sys.argv) > 1 else 'put'
+print('lado:', SIDE)
 rows = []
 for f in sorted(glob.glob("/home/claude/flowdata/2026-W*/flow_*.sqlite")):
     con = sqlite3.connect(f"file:{f}?mode=ro", uri=True)
-    for t, sd, blob in con.execute("select ticker, session_date, contracts_blob from option_heatmap_snapshots where side='put' and session_date >= '2026-11-06'"):
+    for t, sd, blob in con.execute("select ticker, session_date, contracts_blob from option_heatmap_snapshots where side=? and session_date >= '2026-11-06'", (SIDE,)):
         d = json.loads(zlib.decompress(blob))
         dte = np.asarray(d.get("dte", []), float); vol = np.asarray(d.get("volume", []), float); otm = np.asarray(d.get("otm", []), float)
         if not len(dte): continue
         vol = np.nan_to_num(vol)
-        o = otm <= -0.03 if np.nanmin(otm) < 0 else otm >= 0.03          # puts OTM (por si el signo viene positivo)
+        o = (otm >= 0.03) if SIDE == 'call' else (otm <= -0.03 if np.nanmin(otm) < 0 else otm >= 0.03)   # OTM
         rows.append(dict(t=t, d=sd, corto=vol[(dte <= 7) & o].sum(), largo=vol[(dte > 20) & o].sum(), total=vol.sum()))
     con.close()
 P = pd.DataFrame(rows).drop_duplicates(["t", "d"], keep="last").sort_values(["t", "d"])
@@ -51,9 +53,9 @@ def line(g, et):
     return " | ".join(s)
 
 an_c = (X.cx >= 3) & (X.corto >= 500); an_l = (X.lx >= 3) & (X.largo >= 500)
-print(line(X[~an_c & X.cx.notna()], "referencia (sin anomalía en puts cortos)"))
-print(line(X[an_c & (X.z0.abs() < 0.5)], "puts CORTOS anómalos SIN movimiento"))
-print(line(X[an_c & (X.z0 <= -1)], "puts CORTOS anómalos tras CAÍDA"))
-print(line(X[an_c & (X.z0 >= 1)], "puts CORTOS anómalos tras SUBIDA"))
-print(line(X[an_l & (X.z0.abs() < 0.5)], "comparación: puts LARGOS (> 20 d) anómalos sin movimiento"))
-print(line(X[an_c & (X.z0.abs() < 0.5) & (X.cx >= 5)], "puts CORTOS ≥ 5× su mediana, sin movimiento"))
+print(line(X[~an_c & X.cx.notna()], f"referencia (sin anomalía en {SIDE}s cortos)"))
+print(line(X[an_c & (X.z0.abs() < 0.5)], f"{SIDE}s CORTOS anómalos SIN movimiento"))
+print(line(X[an_c & (X.z0 <= -1)], f"{SIDE}s CORTOS anómalos tras CAÍDA"))
+print(line(X[an_c & (X.z0 >= 1)], f"{SIDE}s CORTOS anómalos tras SUBIDA"))
+print(line(X[an_l & (X.z0.abs() < 0.5)], f"comparación: {SIDE}s LARGOS (> 20 d) anómalos sin movimiento"))
+print(line(X[an_c & (X.z0.abs() < 0.5) & (X.cx >= 5)], f"{SIDE}s CORTOS ≥ 5× su mediana, sin movimiento"))

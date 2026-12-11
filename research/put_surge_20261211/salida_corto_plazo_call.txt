@@ -1,0 +1,8 @@
+lado: call
+valor-sesiones: 13718 | sesiones: 19 2026-11-06 – 2026-12-03
+referencia (sin anomalía en calls cortos)                  n  6010 | 1d +0.23 % (t +1.4, 12 ses.) | 3d +0.52 % (t +1.0, 12 ses.) | 5d +1.24 % (t +2.0, 12 ses.)
+calls CORTOS anómalos SIN movimiento                       n   208 | 1d +0.79 % (t +1.3, 12 ses.) | 3d +1.68 % (t +1.5, 12 ses.) | 5d +0.80 % (t +1.0, 12 ses.)
+calls CORTOS anómalos tras CAÍDA                           n   100 | 1d +0.40 % (t +1.4, 10 ses.) | 3d +0.10 % (t +1.5, 10 ses.) | 5d +1.02 % (t +2.3, 10 ses.)
+calls CORTOS anómalos tras SUBIDA                          n   207 | 1d -0.04 % (t +0.6, 12 ses.) | 3d +0.46 % (t +0.9, 12 ses.) | 5d +0.95 % (t +0.8, 12 ses.)
+comparación: calls LARGOS (> 20 d) anómalos sin movimiento n   300 | 1d +0.72 % (t +1.3, 12 ses.) | 3d +1.88 % (t +1.6, 12 ses.) | 5d +2.54 % (t +1.9, 12 ses.)
+calls CORTOS ≥ 5× su mediana, sin movimiento               n   111 | 1d +0.44 % (t +0.0, 12 ses.) | 3d +0.20 % (t +0.0, 12 ses.) | 5d -0.75 % (t -0.8, 12 ses.)
