@@ -9,6 +9,10 @@ tamaño, dos ventanas (descubrir/confirmar) o dos años, placebo cuando aplica. 
 
 | Familia | Fuente de datos | Resultado | Estado |
 |---|---|---|---|
+| **20 combinaciones con mecanismo, dato definitivo** (22/12) | Scanner 8 meses | Nada por encima del azar. CALL SURGE con CORE recién ↑: −1,25 % a 20 ses. (llega tarde) | Cerrado (research/ventaja_20261222) |
+| **Volatilidad relativa (RV20/IV), acciones** (22/12) | Mapa de calor 5 vencimientos | Lista real 10 + 10: +0,9 % antes de costes | Descartado |
+| **Volatilidad relativa, ETF** (22/12) | Mapa de calor 5 vencimientos | +59 % bruto, 4 de 5 vencimientos, t 1,5; hallado mirando | Hipótesis VOL_ETF_V1 en papel |
+| Surge definitivo y tamaño del movimiento (22/12) | Scanner 8 meses | +3 % más de movimiento tras CALL SURGE; irrelevante | Cerrado |
 | Subida con volumen que no se sostiene (SPIKE_FADE, SOBREEXTENSION, DEBILIDAD) | Massive 2 años | **Robusto, bajista** (−3 % a −9 % a 20 ses.), pero SOLO en valores jóvenes (ver fila de edad) | En papel |
 | **Edad del valor × subida que no se sostiene** | Massive 2 años | **Jóvenes (salida a bolsa reciente o líquidos desde hace < 135 ses.): SOBREEXT −14 % (t 7,5), SPIKE −7,7 %, DEBILIDAD −5,4 %, incluso las subidas que aguantan −3 %; veteranos ≈ 0** | En papel (SOBREEXT_JOVEN) |
 | Resultados empresariales (detector propio de precio y volumen) | Massive 2 años | Mueven 2,9σ (3,9× un día normal); prima previa +0,6 % (mediana < 0); sin deriva después | Hecho; fechas exactas con EDGAR |

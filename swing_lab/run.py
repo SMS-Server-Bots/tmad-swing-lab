@@ -233,6 +233,15 @@ def main():
                         fh.write("\n\n" + txt)
         except Exception as ex:
             print(f"MOV_IV_V1: fallo {type(ex).__name__}: {str(ex)[:200]}")
+        try:   # señales con el dato definitivo (6.2.80 del Data Bot); sin tabla no hace nada
+            from . import definitivo as DEF
+            md, sb = DEF.run(a.data_root, a.massive_dir or os.path.join(os.getcwd(), "massive_daily"))
+            if md:
+                for fn, txt in (("rebote_calls.md", md), ("rebote_calls_scoreboard.md", sb)):
+                    with open(os.path.join(OUT, fn), "a", encoding="utf-8") as fh:
+                        fh.write("\n\n" + txt)
+        except Exception as ex:
+            print(f"DEFINITIVO_V1: fallo {type(ex).__name__}: {str(ex)[:200]}")
         try:
             from . import giro_1h as G1
             if a.history_cache:

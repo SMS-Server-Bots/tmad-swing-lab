@@ -1,6 +1,7 @@
 # Surge con la etiqueta DEFINITIVA de la app — 22/12/2026 (revisión de toda la línea de surge)
 
 > **Corrección (22/12, tarde; ver `research/auditoria_20261222`):** el CALL − PUT de +0,43 % se apaga por ventanas en la prueba de robustez (+0,75/+0,25/+0,10), con t 1,6 en unidades de volatilidad y 1,4 en mediana: pista débil, no efecto establecido. REBOTE_CALLS se recalculó con el momentum también corregido: +1,5 % a 20 sesiones frente a hundidos sin etiqueta (t 2,3), sensible al corte.
+> Medido como operación real (media por día, sin igualar por movimiento), CALL − PUT es +0,04 % (t 0,1): `research/ventaja_20261222`.
 
 ## 1. Qué fallaba
 - La app guarda un historial por sesión con la etiqueta definitiva (`/api/stock/{t}` → `history[]`). High = z 2–3, Very High ≥ 3, Low ≤ −2.
