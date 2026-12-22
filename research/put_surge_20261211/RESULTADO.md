@@ -1,5 +1,7 @@
 # PUT SURGE — 11/12/2026 (a raíz del tuit de Alessio y de la idea de Raul)
 
+> **Corrección 22/12/2026:** este estudio usa la z de la foto de cierre, no el estado nocturno que publica Alessio. Ver `research/surge_nocturno_20261222`.
+
 ## 1. Índices y amplitud (`put_surge.py`, 84 sesiones del Scanner, 22/07–27/11)
 PUT SURGE en SPY/QQQ/DIA/IWM: ~6–9 días cada uno, después sin dirección común. Tras una caída > 1 % del SPY, mucha
 amplitud de put surge fue seguida de rebote (+1,7 % a 5 sesiones frente a −0,6 %; 5 contra 5 días). Amplitud alta en
