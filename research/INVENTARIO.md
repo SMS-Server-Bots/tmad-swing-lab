@@ -3,6 +3,8 @@
 Método común desde el 03/12: eventos con mecanismo, entrada en la apertura siguiente, referencia de igual volatilidad y
 tamaño, dos ventanas (descubrir/confirmar) o dos años, placebo cuando aplica. Detalle en cada carpeta de research/.
 
+> **Revisión 22/12/2026:** los estudios con la z o la etiqueta de surge/fade de la foto de cierre medían a menudo la etiqueta de otra sesión. Con la definitiva hay un efecto pequeño (CALL − PUT en acciones +0,43 % a 5 sesiones, t 2,4, tres ventanas). Ver `research/surge_definitivo_20261222`. Las filas «CALL/PUT SURGE y FADE», «Etiquetas exactas», «519 parejas», «CALL FADE» y «Valor hundido + CALL SURGE» quedan REABIERTAS.
+
 | Familia | Fuente de datos | Resultado | Estado |
 |---|---|---|---|
 | Subida con volumen que no se sostiene (SPIKE_FADE, SOBREEXTENSION, DEBILIDAD) | Massive 2 años | **Robusto, bajista** (−3 % a −9 % a 20 ses.), pero SOLO en valores jóvenes (ver fila de edad) | En papel |
