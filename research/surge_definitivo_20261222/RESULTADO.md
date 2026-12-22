@@ -1,5 +1,7 @@
 # Surge con la etiqueta DEFINITIVA de la app — 22/12/2026 (revisión de toda la línea de surge)
 
+> **Corrección (22/12, tarde; ver `research/auditoria_20261222`):** el CALL − PUT de +0,43 % se apaga por ventanas en la prueba de robustez (+0,75/+0,25/+0,10), con t 1,6 en unidades de volatilidad y 1,4 en mediana: pista débil, no efecto establecido. REBOTE_CALLS se recalculó con el momentum también corregido: +1,5 % a 20 sesiones frente a hundidos sin etiqueta (t 2,3), sensible al corte.
+
 ## 1. Qué fallaba
 - La app guarda un historial por sesión con la etiqueta definitiva (`/api/stock/{t}` → `history[]`). High = z 2–3, Very High ≥ 3, Low ≤ −2.
 - La foto de cierre del Scanner no la lleva de forma fiable: del 22/07 al 15/10 recogía el 63 % de los surges de la sesión; después, 5 de 13 (muestra mínima). USO 17/12: definitivo CALL SURGE; en nuestras 7 pasadas solo aparece a las 17:35 y la foto de cierre da z 0,50.

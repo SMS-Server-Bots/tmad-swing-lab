@@ -1,7 +1,9 @@
-# Inventario de hipótesis investigadas (actualizado 09/12/2026)
+# Inventario de hipótesis investigadas (actualizado 22/12/2026)
 
 Método común desde el 03/12: eventos con mecanismo, entrada en la apertura siguiente, referencia de igual volatilidad y
 tamaño, dos ventanas (descubrir/confirmar) o dos años, placebo cuando aplica. Detalle en cada carpeta de research/.
+
+> **AUDITORÍA 22/12/2026 (manda sobre la tabla de abajo): `research/auditoria_20261222`.** La foto de cierre llevaba los valores del día anterior en momentum, long_score, option_signal y surge. Se mantienen las bajistas de valores jóvenes (reproducidas de forma independiente). Se retiran o recalculan todas las filas del Scanner; «cerrado» en ellas significa «sin efecto grande», no «sin efecto». La «deriva contraria» tras resultados queda cerrada y CALL_FADE no se repite.
 
 > **Revisión 22/12/2026:** los estudios con la z o la etiqueta de surge/fade de la foto de cierre medían a menudo la etiqueta de otra sesión. Con la definitiva hay un efecto pequeño (CALL − PUT en acciones +0,43 % a 5 sesiones, t 2,4, tres ventanas). Ver `research/surge_definitivo_20261222`. Las filas «CALL/PUT SURGE y FADE», «Etiquetas exactas», «519 parejas», «CALL FADE» y «Valor hundido + CALL SURGE» quedan REABIERTAS.
 
