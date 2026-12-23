@@ -60,6 +60,7 @@ def main() -> int:
     with open(base + ".json", "w", encoding="utf-8") as f:
         json.dump(estado, f)
     ok = sum(isinstance(v, int) and v > 0 for v in estado.values())
+    print("AVISO: la ultima sesion solo es definitiva si se captura despues de las 18:30 de Nueva York (00:30 Madrid)")
     print(f"HISTORIAL_DEFINITIVO {ok}/{len(tk)} valores, {n:,} filas")
     return 0 if ok >= 0.8 * len(tk) else 1
 

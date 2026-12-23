@@ -9,6 +9,7 @@ tamaño, dos ventanas (descubrir/confirmar) o dos años, placebo cuando aplica. 
 
 | Familia | Fuente de datos | Resultado | Estado |
 |---|---|---|---|
+| **COT (especuladores en extremo), solo y con surge contrario** (23/12) | CFTC, 32 mercados, 2 años | Contra el extremo +0,19 % a 20 ses. (t 0,7); con surge contrario −0,15 % (n 66) | Descartado (research/cot_20261223) |
 | **20 combinaciones con mecanismo, dato definitivo** (22/12) | Scanner 8 meses | Nada por encima del azar. CALL SURGE con CORE recién ↑: −1,25 % a 20 ses. (llega tarde) | Cerrado (research/ventaja_20261222) |
 | **Volatilidad relativa (RV20/IV), acciones** (22/12) | Mapa de calor 5 vencimientos | Lista real 10 + 10: +0,9 % antes de costes | Descartado |
 | **Volatilidad relativa, ETF** (22/12) | Mapa de calor 5 vencimientos | +59 % bruto, 4 de 5 vencimientos, t 1,5; hallado mirando | Hipótesis VOL_ETF_V1 en papel |
