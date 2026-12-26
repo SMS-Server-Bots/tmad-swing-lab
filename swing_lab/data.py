@@ -24,10 +24,12 @@ import numpy as np
 import pandas as pd
 
 REPO = "SMS-Server-Bots/tmad-dual-bot"
-NYSE_HOLIDAYS_2026 = {
+NYSE_HOLIDAYS = {
     "2026-01-01", "2026-01-19", "2026-02-16", "2026-04-03", "2026-05-25", "2026-06-19",
     "2026-07-03", "2026-09-07", "2026-11-26", "2026-12-25",
-}
+    "2027-01-01", "2027-01-18", "2027-02-15", "2027-03-26", "2027-05-31", "2027-06-18",
+    "2027-07-05", "2027-09-06", "2027-11-25", "2027-12-24",
+}   # calendario oficial NYSE; ampliar antes de enero de 2028
 NUMERIC = [
     "current_price", "change_percent", "total_gex", "gex_change", "gamma_flip", "rsi14", "rvol",
     "momentum_score", "iv_z_spread", "iv_change", "otm_call_volume_z", "otm_put_volume_z", "pc_ratio",
@@ -37,7 +39,7 @@ NUMERIC = [
 
 def sessions(start: str, end: str) -> list[str]:
     return [d.strftime("%Y-%m-%d") for d in pd.bdate_range(start, end)
-            if d.strftime("%Y-%m-%d") not in NYSE_HOLIDAYS_2026]
+            if d.strftime("%Y-%m-%d") not in NYSE_HOLIDAYS]
 
 
 # --------------------------------------------------------------------------- descarga
@@ -123,7 +125,7 @@ def load_eod(weekly_dir: str, live_db: str | None = None, extra: pd.DataFrame | 
         con = sqlite3.connect(f"file:{live_db}?mode=ro", uri=True)
         parts.append(_eod_part(con, False)); con.close()
     p = pd.concat([x for x in parts if len(x)], ignore_index=True)
-    p = p[~p.trade_date.isin(NYSE_HOLIDAYS_2026)]
+    p = p[~p.trade_date.isin(NYSE_HOLIDAYS)]
     p = p.sort_values("updated_at_utc").drop_duplicates(["ticker", "trade_date"], keep="last")
     for c in NUMERIC:
         if c in p:
@@ -145,7 +147,8 @@ def load_intraday(intraday_dir: str, live_db: str | None = None, extra: pd.DataF
     ts = pd.to_datetime(i.captured_at_utc, utc=True, format="ISO8601").dt.tz_convert("America/New_York")
     i["date"] = ts.dt.strftime("%Y-%m-%d")
     i["mins"] = ts.dt.hour * 60 + ts.dt.minute
-    return i[(i.mins >= 570) & (i.mins <= 960)].reset_index(drop=True)
+    # la app sigue dando precios en festivo: no son una sesión
+    return i[(i.mins >= 570) & (i.mins <= 960) & ~i.date.isin(NYSE_HOLIDAYS)].reset_index(drop=True)
 
 
 def daily_prices(eod: pd.DataFrame, intra: pd.DataFrame) -> pd.DataFrame:

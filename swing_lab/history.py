@@ -21,7 +21,7 @@ import zipfile
 import numpy as np
 import pandas as pd
 
-from .data import CANON_Q
+from .data import CANON_Q, NYSE_HOLIDAYS
 
 REPO = "SMS-Server-Bots/tmad-dual-bot"
 FIRST_MONTH = "2026-07"
@@ -251,7 +251,8 @@ def load_gx1(cache_dir: str) -> pd.DataFrame:
     try:
         if not con.execute("select 1 from sqlite_master where name='gx1'").fetchone():
             return pd.DataFrame()
-        return pd.read_sql("select * from gx1", con)
+        g = pd.read_sql("select * from gx1", con)
+        return g[~g.day.isin(NYSE_HOLIDAYS)].reset_index(drop=True)
     finally:
         con.close()
 
@@ -264,7 +265,8 @@ def load_oi(cache_dir: str) -> pd.DataFrame:
     try:
         if not con.execute("select 1 from sqlite_master where name='lv'").fetchone():
             return pd.DataFrame()
-        return pd.read_sql("select ticker, day, captured_at_utc, current_price, strike, call_oi, put_oi from lv", con)
+        o = pd.read_sql("select ticker, day, captured_at_utc, current_price, strike, call_oi, put_oi from lv", con)
+        return o[~o.day.isin(NYSE_HOLIDAYS)].reset_index(drop=True)
     finally:
         con.close()
 

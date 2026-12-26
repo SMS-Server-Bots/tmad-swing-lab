@@ -30,7 +30,7 @@ L = "ledger"
 REGLAS = [  # fichero, nombre, lectura (+1 alcista / −1 bajista), salida, evidencia
     ("momentum_regimen.csv", "MOMENTUM_REGIMEN", +1, "mientras el régimen siga encendido",
      "+2,4 % a 20 ses. en 2 años; con salida por régimen +6,2 %/op. (casi todo 2025)"),
-    ("rebote_calls.csv", "REBOTE_CALLS", +1, "20 sesiones", "+2,4 % a 20 ses. (t 3,7–4,5), pocos rebotes grandes"),
+    ("rebote_calls.csv", "REBOTE_CALLS", +1, "20 sesiones", "pista sin confirmar: +1,5 % a 20 ses. (t 2,3) con el dato definitivo; esta versión usa la foto del día anterior"),
     ("sobreext_joven.csv", "SOBREEXT_JOVEN", -1, "20 sesiones",
      "−14 % a 20 ses.; con dilución previa −26 % (casi todo fuera del universo con opciones)"),
     ("fallo_repetido_joven.csv", "FALLO_REPETIDO_JOVEN", -1, "20 sesiones", "−18 % a 20 ses.; con dilución previa −33 %"),
@@ -162,7 +162,7 @@ def build(mdir: str) -> tuple[str, str]:
         cf["date"] = cf["date"].astype(str)
         hoy = cf[cf.date == last].ticker.tolist()
         if hoy:
-            md += ["", f"**No comprar calls** (interés por las calls hundido, CALL_FADE): {', '.join(hoy)}."]
+            md += ["", f"**No comprar calls** (interés por las calls hundido, CALL_FADE; no se repitió en abr–jul): {', '.join(hoy)}."]
     if abiertos:
         A = pd.DataFrame(abiertos).sort_values("date", ascending=False)
         md += ["", f"Abiertas de estas situaciones: {len(A)} (las 15 más recientes; resultado a favor de la lectura)", "",
